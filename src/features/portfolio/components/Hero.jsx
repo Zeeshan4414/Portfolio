@@ -1,4 +1,9 @@
-// Phase 3.5 v3 — visual-regression fixes (PREPARATION ONLY).
+// Phase 3.5 v4 — throw-in name + tighter entrance (PREPARATION ONLY).
+// v4: letters thrown in with arc/squash/bounce (motion.js splitChar,
+// SplitReveal unmasked); paragraph/CTA/accent delays tightened
+// (0.35/0.42/0.5/0.58s, was 0.5-0.8s) to remove the transient
+// fade-in void seen in v3 QA. All v3 fixes below kept.
+// Phase 3.5 v3 — visual-regression fixes.
 // Base: Phase 3.5 v2 Hero.jsx (PR #4). User approved fixing the
 // preview issues in PR #4 on 2026-12-21. What changed in v3:
 // - Travelling avatar REMOVED. QA showed the sticky avatar covering
@@ -141,7 +146,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           </span>
         </h1>
         {/* Other roles as plain sub-copy (was the typewriter's word list) */}
-        <Reveal delay={0.5} y={16}>
+        <Reveal delay={0.35} y={16}>
           <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500">
             AI Enthusiast &middot; UI/UX Designer
           </p>
@@ -149,7 +154,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       </div>
 
       {/* Subdescription */}
-      <Reveal delay={0.6} y={16}>
+      <Reveal delay={0.42} y={16}>
         <p className="max-w-lg text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed">
           I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.
         </p>
@@ -157,7 +162,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
 
       {/* Action CTA Buttons — directly under the paragraph */}
       <Reveal
-        delay={0.7}
+        delay={0.5}
         y={16}
         className="flex flex-col sm:flex-row items-center gap-4 mt-2 w-full sm:w-auto"
       >
@@ -185,7 +190,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       {/* Accent switcher — centred group under the CTAs, readable
           label aligned with the dots. Dots are visually 28px inside
           44px touch targets; selected ring is accent-coloured. */}
-      <Reveal delay={0.8} y={16} className="flex w-full items-center justify-center gap-1">
+      <Reveal delay={0.58} y={16} className="flex w-full items-center justify-center gap-1">
         <span className="mr-2 text-sm font-semibold text-gray-600 dark:text-gray-300">
           Accent
         </span>
