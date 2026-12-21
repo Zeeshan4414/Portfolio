@@ -1,29 +1,24 @@
+// Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Source: main @ e2df5c36, src/features/portfolio/components/About.jsx.
+// Changes vs main:
+// - Deleted the duplicated containerVariants / cardVariants and every
+//   motion.div. The grid is now one <Reveal> (its motion.div carries the
+//   grid classes, so layout is unchanged); the four cards are plain divs.
+// - Card hover lift is now CSS-only: hover:-translate-y-1 (transform-only).
+//   The old whileHover also animated borderColor — dropped, per plan
+//   (no border-color in motion props). The per-card stagger is gone with
+//   the shared Reveal; the whole grid fades in once, together.
+// - Text, numbers ("15+", "9+", "5+"), skills lists and all other classes
+//   are unchanged. The invalid text-gray-650 / border-gray-450 classes are
+//   left as-is — they are Phase 4 scope, not Phase 3.
+
 import React from "react";
 import Profile from "../../../assets/My.png";
 import Head from "../../../components/ui/Head";
 import { FaCode, FaUserCheck, FaLaptopCode, FaTools, FaDatabase, FaLayerGroup } from "react-icons/fa";
-import { motion } from 'framer-motion';
+import Reveal from "../../../components/ui/Reveal";
 
 const About = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const cardVariants = {
-    hidden: { y: 25, opacity: 0 },
-    show: { 
-      y: 0, 
-      opacity: 1, 
-      transition: { type: "spring", stiffness: 90, damping: 14 } 
-    }
-  };
-
   const skillsData = [
     { category: "Frontend", icon: <FaLayerGroup className="text-cyan-400" />, list: ["React.js", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Bootstrap"] },
     { category: "Backend", icon: <FaDatabase className="text-emerald-400" />, list: ["Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs"] },
@@ -39,18 +34,12 @@ const About = () => {
       <Head name="About Me" width="md:w-[320px]" />
 
       {/* Bento Grid Layout */}
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
+      <Reveal
         className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full max-w-6xl"
       >
         {/* Card 1: Biography (col-span-8) */}
-        <motion.div
-          variants={cardVariants}
-          whileHover={{ y: -4, borderColor: "rgba(255, 255, 255, 0.25)" }}
-          className="md:col-span-8 p-8 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center transition-all duration-300"
+        <div
+          className="md:col-span-8 p-8 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center transition-all duration-300 hover:-translate-y-1"
         >
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">My Story</h3>
           <div className="flex flex-col gap-4 text-sm sm:text-base text-gray-650 dark:text-gray-300 leading-relaxed text-justify">
@@ -58,32 +47,28 @@ const About = () => {
               Hi, I'm a dedicated MERN Stack Developer and AI enthusiast. I specialize in building modern, responsive, and high-performance web applications that merge user-centric frontend experiences with clean, secure backend architectures.
             </p>
             <p>
-              Whether crafting custom admin panels, developing AI-driven automation components, or optimizing database endpoints, I focus on delivering clean code structures and high-speed responsiveness. 
+              Whether crafting custom admin panels, developing AI-driven automation components, or optimizing database endpoints, I focus on delivering clean code structures and high-speed responsiveness.
             </p>
             <p>
               I'm currently serving as a <strong>Junior MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Card 2: Profile Picture (col-span-4) */}
-        <motion.div
-          variants={cardVariants}
-          whileHover={{ y: -4, borderColor: "rgba(255, 255, 255, 0.25)" }}
-          className="md:col-span-4 p-4 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex items-center justify-center overflow-hidden transition-all duration-300"
+        <div
+          className="md:col-span-4 p-4 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex items-center justify-center overflow-hidden transition-all duration-300 hover:-translate-y-1"
         >
           <img
             src={Profile}
             alt="My Profile"
             className="rounded-2xl w-full h-[250px] md:h-full object-cover bg-sky-100 hover:scale-105 transition-transform duration-500 cursor-pointer"
           />
-        </motion.div>
+        </div>
 
         {/* Card 3: Skills Categories (col-span-8) */}
-        <motion.div
-          variants={cardVariants}
-          whileHover={{ y: -4, borderColor: "rgba(255, 255, 255, 0.25)" }}
-          className="md:col-span-8 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl transition-all duration-300"
+        <div
+          className="md:col-span-8 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl transition-all duration-300 hover:-translate-y-1"
         >
           <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Technical Capabilities</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -95,7 +80,7 @@ const About = () => {
                 </div>
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {category.list.map((skill, sIdx) => (
-                    <span 
+                    <span
                       key={sIdx}
                       className="text-xs bg-gray-500/10 dark:bg-white/5 border border-gray-450/10 dark:border-white/5 text-gray-700 dark:text-gray-300 px-2 py-1 rounded-md"
                     >
@@ -106,13 +91,11 @@ const About = () => {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Card 4: Quick Achievements (col-span-4) */}
-        <motion.div
-          variants={cardVariants}
-          whileHover={{ y: -4, borderColor: "rgba(255, 255, 255, 0.25)" }}
-          className="md:col-span-4 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center gap-5 transition-all duration-300"
+        <div
+          className="md:col-span-4 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center gap-5 transition-all duration-300 hover:-translate-y-1"
         >
           {[
             { icon: <FaLaptopCode size={20} className="text-sky-400" />, number: "15+", label: "Projects Completed" },
@@ -133,8 +116,8 @@ const About = () => {
               </div>
             </div>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </Reveal>
     </div>
   );
 };

@@ -1,7 +1,21 @@
+// Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Source: main @ e2df5c36, src/features/portfolio/components/Contact.jsx.
+// Changes vs main:
+// - The two side panels' motion.divs (initial x: -40 / +40 slides) are now
+//   the shared <Reveal> (delays 0 / 0.1), same classes otherwise.
+// - The submit motion.button (whileHover scale 1.03 / whileTap 0.98) is
+//   now a plain <button> with hover:scale-[1.03] active:scale-[0.98]
+//   (transform-only, same values, CSS instead of JS animation).
+// - The sending icon's animate-pulse gets motion-reduce:animate-none, so
+//   it is static under prefers-reduced-motion (the index.css baseline
+//   also covers it).
+// - EmailJS call, form logic, alert() feedback, text and all other
+//   classes are UNCHANGED — EmailJS is Phase 4 scope, not Phase 3.
+
 import React, { useRef, useState } from "react";
 import Head from "../../../components/ui/Head";
 import emailjs from "emailjs-com";
-import { motion } from "framer-motion";
+import Reveal from "../../../components/ui/Reveal";
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane } from "react-icons/fa";
 
 const ContactForm = ({ theme }) => {
@@ -50,11 +64,8 @@ const ContactForm = ({ theme }) => {
 
       <div className="w-full max-w-5xl mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         {/* Left Side: Contact Information Cards */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <Reveal
+          delay={0}
           className="md:col-span-5 flex flex-col gap-6 w-full"
         >
           <div className="p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-lg">
@@ -97,14 +108,11 @@ const ContactForm = ({ theme }) => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </Reveal>
 
         {/* Right Side: Contact Form Card */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <Reveal
+          delay={0.1}
           className="md:col-span-7 w-full p-8 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl"
         >
           <form ref={form} onSubmit={handleSubmit} className="space-y-6">
@@ -172,19 +180,17 @@ const ContactForm = ({ theme }) => {
             </div>
 
             <div className="pt-2 text-right">
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-semibold py-3 px-8 rounded-2xl shadow-lg transition duration-300 disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-semibold py-3 px-8 rounded-2xl shadow-lg transition duration-300 disabled:opacity-60 hover:scale-[1.03] active:scale-[0.98]"
               >
                 <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-                <FaPaperPlane size={14} className={isSubmitting ? "animate-pulse" : ""} />
-              </motion.button>
+                <FaPaperPlane size={14} className={isSubmitting ? "animate-pulse motion-reduce:animate-none" : ""} />
+              </button>
             </div>
           </form>
-        </motion.div>
+        </Reveal>
       </div>
     </div>
   );
