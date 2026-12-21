@@ -52,22 +52,29 @@ export const fadeOnly = {
 // rest of this module, so the Phase 4 motion/react migration still
 // touches only this file and Reveal.jsx.
 
-// Lift 1 (v3, contained): one character of the hero name. QA on v2:
-// letters started oversized/tilted outside their final box, comma
-// detached, layout shifted. v3 keeps the stagger clearly visible
-// but contained: masked rise y 90% -> 0 (mask clips it), rotation
-// 8deg -> 0, scale 0.85 -> 1 (never larger than final size beyond a
-// ~1% spring overshoot), spring stiffness 200 / damping 16.
-// Opacity still starts at 0.85 (no LCP delay). SplitReveal staggers
-// 45ms/char; 14 chars + settle lands at ~1.1s total, then still.
+// Lift 1 (v4, throw-in): one character of the hero name, thrown in
+// like the section headings (user request 2026-12-21). Each letter
+// arcs in from up-left (x -0.35em, y -0.9em, rotate -14deg), falls
+// to its slot, lands with a squash (scaleY 0.88), bounces once
+// (y -0.12em) and settles. Keyframes, 0.65s per letter; SplitReveal
+// staggers 40ms/char, 14 chars, delay 0.1s in Hero -> last letter
+// lands ~1.27s. Transform only, layout box never moves (no shift,
+// comma is part of the split text), opacity starts at 0.85 so the
+// headline is painted immediately (no LCP delay).
 export const splitChar = {
-  hidden: { y: "90%", rotate: 8, scale: 0.85, opacity: 0.85 },
+  hidden: { x: "-0.35em", y: "-0.9em", rotate: -14, scaleX: 1, scaleY: 1, opacity: 0.85 },
   visible: {
-    y: "0%",
-    rotate: 0,
-    scale: 1,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 200, damping: 16, mass: 0.9 },
+    x: ["-0.35em", "-0.12em", "0em", "0em", "0em"],
+    y: ["-0.9em", "-0.55em", "0em", "-0.12em", "0em"],
+    rotate: [-14, 5, -2, 1, 0],
+    scaleX: [1, 0.98, 1.05, 0.99, 1],
+    scaleY: [1, 1.03, 0.88, 1.02, 1],
+    opacity: [0.85, 1, 1, 1, 1],
+    transition: {
+      duration: 0.65,
+      times: [0, 0.35, 0.62, 0.82, 1],
+      ease: ["easeOut", "easeIn", "easeOut", "easeIn"],
+    },
   },
 };
 
@@ -90,4 +97,52 @@ export const idleFloat = {
 export const idleShadow = {
   animate: { scale: [1, 0.78, 1], opacity: [1, 0.5, 1] },
   transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+};
+
+// --- Phase 3.5 v4: real "throw-in" --------------------------------------
+// User asked for headings thrown in like a real object: arc, landing
+// bounce/settle, coloured background staying visible (Head.jsx).
+// Gravity feel via keyframes: easeOut while rising to the arc peak,
+// easeIn while falling, squash on landing (scaleY down / scaleX out,
+// origin-bottom in Head.jsx), then two decaying bounces. Transform +
+// opacity only. Fires once via whileInView in Head.jsx.
+//
+// Desktop trajectory (0.95s): launched from x -170px / y +24px,
+// rotated -11deg; peaks at y -84px around 32% (x -95, rotate +7);
+// falls to land at 68% (x 0, y 0, squash 0.86/1.06); bounces to
+// y -16px at 82% and y -6px at 92%; settles at 100% fully visible.
+export const throwIn = {
+  hidden: { x: -170, y: 24, rotate: -11, scaleX: 1, scaleY: 1, opacity: 0 },
+  visible: {
+    x: [-170, -95, -25, 0, 0, 0, 0],
+    y: [24, -84, -38, 0, -16, -6, 0],
+    rotate: [-11, 7, -3, 1.5, -1, 0.4, 0],
+    scaleX: [1, 0.98, 1, 1.06, 0.99, 1, 1],
+    scaleY: [1, 1.04, 1, 0.86, 1.03, 0.98, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1],
+    transition: {
+      duration: 0.95,
+      times: [0, 0.32, 0.55, 0.68, 0.82, 0.92, 1],
+      ease: ["easeOut", "easeIn", "easeIn", "easeOut", "easeIn", "easeOut"],
+    },
+  },
+};
+
+// Mobile (<640px): same throw, roughly half the distance/rotation so
+// the heading never leaves a 360-390px viewport mid-flight.
+export const throwInSmall = {
+  hidden: { x: -80, y: 16, rotate: -6, scaleX: 1, scaleY: 1, opacity: 0 },
+  visible: {
+    x: [-80, -45, -12, 0, 0, 0, 0],
+    y: [16, -48, -20, 0, -10, -4, 0],
+    rotate: [-6, 4, -2, 1, -0.6, 0.3, 0],
+    scaleX: [1, 0.99, 1, 1.05, 0.99, 1, 1],
+    scaleY: [1, 1.03, 1, 0.88, 1.02, 0.99, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1],
+    transition: {
+      duration: 0.9,
+      times: [0, 0.32, 0.55, 0.68, 0.82, 0.92, 1],
+      ease: ["easeOut", "easeIn", "easeIn", "easeOut", "easeIn", "easeOut"],
+    },
+  },
 };
