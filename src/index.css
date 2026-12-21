@@ -1,3 +1,11 @@
+/* Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+   Source: main @ e2df5c36, src/index.css.
+   Changes vs main:
+   - Deleted the floating-blob keyframes (driftOne/driftTwo/driftThree) and
+     the .blob-one/.blob-two/.blob-three classes — the blobs were removed
+     from Portfolio.jsx, so their animation is dead CSS.
+   - Appended the global prefers-reduced-motion baseline (plan draft).
+   - Everything else byte-identical to main. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -52,45 +60,16 @@ body {
   overflow-x: hidden;
 }
 
-/* Premium Drifting Background Blob Animations */
-@keyframes driftOne {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
+/* Reduced-motion baseline (Phase 3): with "Reduce motion" on, every
+   animation/transition collapses to near-instant and smooth scrolling
+   is off, so content renders instantly with no sliding, pinging or
+   looping. This also covers the remaining CSS animations (e.g. the
+   submit button's animate-pulse) that Reveal.jsx cannot reach. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  33% {
-    transform: translate(40px, -60px) scale(1.15);
-  }
-  66% {
-    transform: translate(-30px, 30px) scale(0.9);
-  }
-}
-
-@keyframes driftTwo {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-50px, 50px) scale(1.1);
-  }
-}
-
-@keyframes driftThree {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(50px, -40px) scale(0.95);
-  }
-}
-
-.blob-one {
-  animation: driftOne 25s ease-in-out infinite;
-}
-
-.blob-two {
-  animation: driftTwo 30s ease-in-out infinite;
-}
-
-.blob-three {
-  animation: driftThree 28s ease-in-out infinite;
 }
