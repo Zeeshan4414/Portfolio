@@ -1,8 +1,10 @@
-// Phase 3.5 Lift 1 v2 — letter-stagger reveal (PREPARATION ONLY).
-// v2 (user feedback: animation not visible): 55ms per-char stagger
-// (was 25ms) and a bigger rise/rotation/scale pop in motion.js, so
-// the whole name takes ~1.3-1.4s and each letter can be followed.
-// Mask padding widened to 0.12em so rotated letters do not clip.
+// Phase 3.5 Lift 1 v3 — letter-stagger reveal (PREPARATION ONLY).
+// v3 (QA: v2 entrance oversized/tilted, comma detached, shift):
+// 45ms per-char stagger and a contained rise/rotation/scale in
+// motion.js — clearly visible (~1.1s total) but letters never
+// exceed their final layout box. Comma is part of the split text
+// in Hero, so it travels with the name. Mask padding 0.12em so
+// rotated letters do not clip.
 // Guardrails (plan Lift 1):
 // - Transform only; opacity starts at 0.85 (high) so the headline counts
 //   as painted immediately and LCP is not delayed by a fade from 0.
@@ -41,7 +43,7 @@ export default function SplitReveal({ text, className, delay = 0 }) {
             variants={splitChar}
             initial="hidden"
             animate="visible"
-            transition={{ delay: delay + i * 0.055 }}
+            transition={{ delay: delay + i * 0.045 }}
           >
             {char === " " ? "\u00A0" : char}
           </motion.span>
