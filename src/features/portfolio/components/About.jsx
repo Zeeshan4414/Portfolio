@@ -1,4 +1,9 @@
-// Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Phase 3.5 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Base: Phase 3 About.jsx. Phase 3.5 (Lift 3): <SkillsPicker> mounted
+// below the bento grid, fed the flattened existing skillsData lists —
+// no new skills, and the Technical Capabilities card above is unchanged
+// and readable without playing. Text/numbers unchanged.
+// Phase 3 changes kept:
 // Source: main @ e2df5c36, src/features/portfolio/components/About.jsx.
 // Changes vs main:
 // - Deleted the duplicated containerVariants / cardVariants and every
@@ -17,6 +22,7 @@ import Profile from "../../../assets/My.png";
 import Head from "../../../components/ui/Head";
 import { FaCode, FaUserCheck, FaLaptopCode, FaTools, FaDatabase, FaLayerGroup } from "react-icons/fa";
 import Reveal from "../../../components/ui/Reveal";
+import SkillsPicker from "./SkillsPicker";
 
 const About = () => {
   const skillsData = [
@@ -117,6 +123,11 @@ const About = () => {
             </div>
           ))}
         </div>
+      </Reveal>
+
+      {/* Lift 3: interactive skills picker (existing skills only) */}
+      <Reveal className="w-full max-w-6xl flex justify-center">
+        <SkillsPicker skills={skillsData.flatMap((category) => category.list)} />
       </Reveal>
     </div>
   );

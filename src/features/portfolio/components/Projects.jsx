@@ -1,4 +1,11 @@
-// Phase 3 RECONCILED with Phase 2 — PREPARATION ONLY, not applied, nothing pushed.
+// Phase 3.5 — PREPARATION ONLY, not applied, nothing pushed.
+// Base: Phase 3 reconciled Projects.jsx (Phase 2 + Phase 3 kept in
+// full: screenshots, outcome lines, tags, dual links, h3 titles).
+// Phase 3.5 (Lift 4 landing spot): a small accent marker above the
+// grid that the travelling hero avatar hands over to. Decorative only
+// (aria-hidden), transform/opacity via Reveal, accent colour follows
+// the Lift 2 switcher. No card content changed.
+// Original reconciliation notes:
 // Prepared 2026-12-11 after PR #2 (Phase 2) was created.
 // Base: Phase 2 Projects.jsx (PR #2, feature/phase-2-projects) + Phase 3 motion changes.
 // This file keeps BOTH sets of changes — applying the original Phase 3
@@ -28,6 +35,16 @@ const Projects = () => {
   return (
     <div className="mt-32 flex flex-col justify-center items-center mb-20 px-4" id="projects">
       <Head name="My Projects" width="md:w-[460px]" />
+
+      {/* Lift 4 landing marker: hero avatar shrinks/travels away as you
+          scroll here; this accent dot + rule is where it hands over.
+          Decorative, so aria-hidden; Reveal is transform/opacity only
+          and renders plainly under reduced motion. */}
+      <Reveal className="mt-8 flex items-center gap-3">
+        <span className="accent-bg block w-3 h-3 rounded-full" />
+        <span className="accent-bg block h-0.5 w-16 rounded-full opacity-60" />
+        <span className="accent-bg block w-2 h-2 rounded-full opacity-60" />
+      </Reveal>
 
       <Reveal
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 sm:mt-20 place-items-center w-full max-w-6xl"
