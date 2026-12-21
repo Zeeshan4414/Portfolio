@@ -1,91 +1,44 @@
-// Phase 2: project cards with screenshots, tags, outcome and dual links.
-// Based on the Phase 1 copy of this file (~/workspace/portfolio-phase1/),
-// which is identical to main (commit e2df5c36) except the card title is
-// <h3> instead of <h1> — that h3 is KEPT here (Phase 1, single-h1 rule).
-//
-// Changes vs Phase 1:
-// - projectTags map DELETED. Tags now come from project.tags in
-//   projectsData.js (same five tag lists, moved not changed).
-// - Screenshot on top of each card: <img> with explicit width={1200}
-//   height={750} (the real placeholder dimensions) + loading="lazy", so
-//   the layout reserves the space and CLS stays <= 0.1. Images are the
-//   generated placeholders in src/assets/projects/ — NOT real screenshots.
-// - Outcome line added under the description (project.outcome).
-// - Single "View Project" link replaced by conditional links from
-//   project.demoUrl / project.repoUrl, with honest labels where a link
-//   does not exist:
-//   * Social Manager Pro: Live Demo + Source Code
-//   * Developer Portfolio: "This site" (the demo is this site itself,
-//     not presented as an external demo) + Source Code
-//   * Z-Media App: Source Code only + "Mobile app — no web demo"
-//   * Skill Bridge: Source Code only + "No web demo"
-//   * HR Automation: Live Demo only (no repo exists — GitHub search
-//     "user:Zeeshan4414 HR Automation" returned 0 results, and
-//     projectsData.js gives it only the Vercel demo link; no Source Code
-//     link is shown rather than inventing one)
-// - Hover is transform-only: the old whileHover with scale/y plus
-//   borderColor/boxShadow is gone; the card now lifts with the CSS class
-//   hover:-translate-y-2. Entrance variants (container/card) are unchanged.
-// - Card is no longer fixed h-[24rem]: the image sits on top and the body
-//   below is flex-1, so cards grow with their content.
-// - No role is shown: no source states a role per project, so none was
-//   invented.
-// - Phase 3 motion changes (Reveal wrapper) are NOT in this file. This
-//   file is main + Phase 1 headings only; Phase 3 applies separately.
-// - Unchanged on purpose: section layout, Head, type badge, h3 title,
-//   description text (including the invalid text-gray-650 class — Phase 4),
-//   tag pill styling, grid, and the amber hover glow.
+// Phase 3 RECONCILED with Phase 2 — PREPARATION ONLY, not applied, nothing pushed.
+// Prepared 2026-12-11 after PR #2 (Phase 2) was created.
+// Base: Phase 2 Projects.jsx (PR #2, feature/phase-2-projects) + Phase 3 motion changes.
+// This file keeps BOTH sets of changes — applying the original Phase 3
+// Projects.jsx (from main @ e2df5c36) would REVERT Phase 2:
+//   - it restores the old projectTags map, the single "View Project" link,
+//     the h1 card title, and the fixed h-[24rem] card with no image;
+//   - it drops the screenshot img, the outcome line, tags from
+//     project.tags, and the conditional Live Demo / Source Code links.
+// Merged here:
+//   Phase 2 kept: screenshot img (1200x750, lazy), outcome line, tags from
+//     project.tags, conditional demoUrl/repoUrl links with honest labels,
+//     h3 card title (Phase 1 single-h1 rule), no fixed card height,
+//     flex-1 body, overflow-hidden.
+//   Phase 3 applied: containerVariants/cardVariants and every motion.div
+//     deleted; grid is one Reveal; cards are plain divs; hover is
+//     CSS-only hover:-translate-y-2 hover:scale-[1.02] (transform-only,
+//     no borderColor/boxShadow whileHover). No other text, class, link
+//     or tag changed.
 
 import React from 'react';
 import Head from '../../../components/ui/Head';
 import { projectData } from '../data/projectsData';
-import { motion } from 'framer-motion';
+import Reveal from '../../../components/ui/Reveal';
 import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1
-    }
-  }
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'spring',
-      stiffness: 85,
-      damping: 14
-    }
-  }
-};
 
 const Projects = () => {
   return (
     <div className="mt-32 flex flex-col justify-center items-center mb-20 px-4" id="projects">
       <Head name="My Projects" width="md:w-[460px]" />
 
-      <motion.div
+      <Reveal
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 sm:mt-20 place-items-center w-full max-w-6xl"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
       >
         {projectData.map((project) => (
-          <motion.div
+          <div
             key={project.id}
-            variants={cardVariants}
             className="group relative flex flex-col w-full max-w-[360px]
               rounded-3xl border border-black/10 dark:border-white/10
               bg-white/60 dark:bg-black/35 backdrop-blur-lg shadow-md
-              transition-all duration-300 hover:cursor-pointer hover:-translate-y-2 overflow-hidden"
+              transition-all duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02] overflow-hidden"
           >
             {/* Project screenshot (placeholder until a real screenshot is supplied) */}
             <img
@@ -160,9 +113,9 @@ const Projects = () => {
                 ) : null}
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </Reveal>
     </div>
   );
 };

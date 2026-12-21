@@ -1,7 +1,22 @@
+// Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Source: main @ e2df5c36, src/features/portfolio/components/Experience.jsx.
+// Changes vs main:
+// - Deleted the infinite timeline-node pulse: the motion.div with
+//   animate={{ scale: [1, 1.4, 1] }} and repeat: Infinity is now a static
+//   dot (same size/colour classes).
+// - Each company card's motion.div (initial x: +/-50, spring, whileHover
+//   y: -4 / scale: 1.01) is now the shared <Reveal>, carrying the card's
+//   full class list (including its width/margin classes, so layout is
+//   unchanged). The x-slide is replaced by the shared fadeUp; hover lift
+//   is CSS-only via hover:-translate-y-1 (the card already had
+//   transition-all duration-300).
+// - Text, roles, durations and descriptions are unchanged, including
+//   "Junior MERN Stack Developer" (do not change title wording).
+
 import React from "react";
 import Head from "../../../components/ui/Head";
 import { FaBriefcase } from "react-icons/fa6";
-import { motion } from "framer-motion";
+import Reveal from "../../../components/ui/Reveal";
 
 const Experience = () => {
   const experienceData = [
@@ -45,31 +60,24 @@ const Experience = () => {
           const isLeft = index % 2 === 0;
 
           return (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className={`flex flex-col md:flex-row relative w-full items-start md:items-center ${isLeft ? 'md:justify-start' : 'md:justify-end'}`}
             >
-              {/* Central Pulsing Node */}
-              <div 
+              {/* Central Node — static dot now, no infinite pulse */}
+              <div
                 className="absolute left-[20px] md:left-1/2 top-7 md:top-1/2 w-6 h-6 bg-gray-900 border-4 border-yellow-400 dark:border-yellow-300 rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-lg"
               >
-                <motion.div 
-                  animate={{ scale: [1, 1.4, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                <div
                   className="w-2.5 h-2.5 bg-yellow-400 rounded-full"
                 />
               </div>
 
               {/* Company Card Content */}
-              <motion.div
-                initial={{ opacity: 0, x: isLeft ? -50 : 50, y: 15 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ duration: 0.6, type: "spring", stiffness: 75 }}
-                viewport={{ once: true, margin: "-100px" }}
-                whileHover={{ y: -4, scale: 1.01 }}
-                className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] p-6 rounded-3xl 
+              <Reveal
+                className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] p-6 rounded-3xl
                   bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10
-                  backdrop-blur-lg shadow-xl relative transition-all duration-300`}
+                  backdrop-blur-lg shadow-xl relative transition-all duration-300 hover:-translate-y-1`}
               >
                 {/* Micro Briefcase Icon */}
                 <div className="flex items-center gap-2 mb-3 text-xs tracking-widest font-mono font-semibold text-yellow-500 dark:text-yellow-400">
@@ -91,7 +99,7 @@ const Experience = () => {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </Reveal>
             </div>
           );
         })}
