@@ -1,4 +1,10 @@
-// Phase 3.5 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Phase 3.5 v2 — edited version (PREPARATION ONLY, not applied).
+// v2 (2026-12-21 user feedback: "not seeing any animation" + accent
+// dots below profile questioned): letter stagger slower/bigger,
+// float stronger with reacting shadow, entrance sequence spread out,
+// accent dots MOVED from below the avatar to under the CTA buttons
+// with their "Accent" label, travelling avatar fades/shrinks more
+// and is pointer-events-none so it never overlaps/blocks buttons.
 // Base: Phase 3 Hero.jsx (feature/phase-3-motion). Phase 3.5 changes:
 // - Lift 1: name arrives via <SplitReveal> letter stagger (aria-label on
 //   the h1, spans aria-hidden, static under reduced motion).
@@ -33,7 +39,7 @@ import Profile from '../../../assets/Profile.png';
 import Resume from '../../../assets/Zeeshan_Resume(Updated).pdf';
 import Reveal from '../../../components/ui/Reveal';
 import SplitReveal from '../../../components/ui/SplitReveal';
-import { idleFloat } from '../../../lib/motion';
+import { idleFloat, idleShadow } from '../../../lib/motion';
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { FaPaperPlane, FaDownload } from 'react-icons/fa';
 
@@ -68,10 +74,19 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
   // judder. Transform-only (scale/translate), both spots reserved by
   // normal layout, so no layout shift.
   const { scrollY } = useScroll();
-  const rawScale = useTransform(scrollY, [0, 600], [1, 0.72]);
-  const rawY = useTransform(scrollY, [0, 600], [0, 96]);
+  // v2 hand-off fix: preview showed the travelling avatar overlapping
+  // the CTA buttons mid-scroll. Now it shrinks further (1 -> 0.6),
+  // travels less (40px, was 96px), and fades out over 400-600px of
+  // scroll as it hands over to the Projects marker, instead of
+  // sitting solid on top of the buttons. pointer-events-none below
+  // means it can never block a click either. Scrolling back up
+  // reverses all of it.
+  const rawScale = useTransform(scrollY, [0, 450], [1, 0.6]);
+  const rawY = useTransform(scrollY, [0, 450], [0, 40]);
+  const rawOpacity = useTransform(scrollY, [0, 400, 600], [1, 1, 0]);
   const scale = useSpring(rawScale, { stiffness: 120, damping: 24, mass: 0.6 });
   const travelY = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 });
+  const travelOpacity = useSpring(rawOpacity, { stiffness: 120, damping: 24, mass: 0.6 });
 
   // Lift 2: idle float only while the avatar is on screen (plan:
   // pause off-screen). Background tabs pause rAF automatically.
@@ -104,11 +119,11 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
         // Opacity-only entrance here: `y` belongs to the scroll-linked
         // travel MotionValue below, and animate+style on the same
         // property would fight.
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        style={travelEnabled ? { scale, y: travelY } : undefined}
-        className={`relative group mt-4 ${travelEnabled ? 'md:sticky md:top-24 z-10' : ''}`}
+        initial={reduceMotion || travelEnabled ? false : { opacity: 0 }}
+        animate={travelEnabled ? undefined : { opacity: 1 }}
+        transition={{ duration: 0.7, delay: 0.1 }}
+        style={travelEnabled ? { scale, y: travelY, opacity: travelOpacity } : undefined}
+        className={`relative group mt-4 ${travelEnabled ? 'md:sticky md:top-24 z-10 pointer-events-none' : ''}`}
       >
         <motion.div
           animate={floatEnabled ? idleFloat.animate : { y: 0, rotate: 0 }}
@@ -127,31 +142,17 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
               className="rounded-full w-[220px] h-[220px] object-cover bg-gray-900 border-4 border-white/10"
             />
           </div>
-          {/* Soft shadow selling the float (static, no animation) */}
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-32 h-4 rounded-full bg-black/25 blur-md" aria-hidden="true" />
         </motion.div>
+        {/* Reacting shadow (v2): sits OUTSIDE the float so it stays on
+            the ground while the avatar rises; it shrinks/lightens in
+            sync (idleShadow, same 5s cycle + gating as the float). */}
+        <motion.div
+          animate={floatEnabled ? idleShadow.animate : { scale: 1, opacity: 1 }}
+          transition={floatEnabled ? idleShadow.transition : { duration: 0.3 }}
+          className="absolute -bottom-5 left-1/2 -translate-x-1/2 w-36 h-5 rounded-full bg-black/30 blur-md"
+          aria-hidden="true"
+        />
       </motion.div>
-
-      {/* Lift 2: accent switcher — 3 dots, no auto-advance.
-          Colour change still works under reduced motion (instant). */}
-      <Reveal delay={0.15} className="flex items-center gap-3" >
-        <span className="text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500">
-          Accent
-        </span>
-        {ACCENTS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            aria-label={a.label}
-            aria-pressed={accent === a.id}
-            onClick={() => setAccent && setAccent(a.id)}
-            className={`w-11 h-11 sm:w-8 sm:h-8 rounded-full border-2 transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 dark:focus-visible:ring-white ${
-              accent === a.id ? 'border-gray-800 dark:border-white scale-110' : 'border-transparent'
-            }`}
-            style={{ backgroundColor: a.dot }}
-          />
-        ))}
-      </Reveal>
 
       {/* Big Bold Headline — static role line, no typewriter loop */}
       <div className="max-w-4xl flex flex-col gap-3 mt-4">
@@ -173,7 +174,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           <br className="md:hidden" /> <span aria-hidden="true" className="accent-text text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold">MERN Stack Developer</span>
         </h1>
         {/* Other roles as plain sub-copy (was the typewriter's word list) */}
-        <Reveal delay={0.25}>
+        <Reveal delay={0.45}>
           <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500">
             AI Enthusiast &middot; UI/UX Designer
           </p>
@@ -181,7 +182,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       </div>
 
       {/* Subdescription */}
-      <Reveal delay={0.3}>
+      <Reveal delay={0.6}>
         <p
           className="max-w-lg text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed"
         >
@@ -191,14 +192,14 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
 
       {/* Action CTA Buttons */}
       <Reveal
-        delay={0.4}
+        delay={0.75}
         className="flex flex-col sm:flex-row items-center gap-4 mt-6 w-full sm:w-auto"
       >
         <a
           href="https://wa.me/qr/ZTM6KULLWXRZH1"
           target="_blank"
           rel="noreferrer"
-          className="accent-bg flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-white font-semibold rounded-2xl shadow-lg transition-all duration-300 hover:scale-[1.03] hover:brightness-110"
+          className="accent-bg flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-white font-semibold rounded-2xl shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 hover:brightness-110"
         >
           <FaPaperPlane size={14} />
           <span>Connect Me</span>
@@ -208,11 +209,36 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           download={'Resume'}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 bg-white/70 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-700 dark:text-white font-semibold border border-black/10 dark:border-white/10 rounded-2xl shadow-sm transition-all duration-300 hover:scale-[1.03]"
+          className="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 bg-white/70 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-700 dark:text-white font-semibold border border-black/10 dark:border-white/10 rounded-2xl shadow-sm transition-all duration-300 hover:scale-105 active:scale-95"
         >
           <FaDownload size={14} />
           <span>My Resume</span>
         </a>
+      </Reveal>
+
+      {/* Lift 2 accent switcher — MOVED in v2 (user feedback: dots
+          directly below the profile looked unexplained). Now sits
+          under the CTA buttons with its "Accent" label, where a
+          visitor reads it as a theme choice. Same 3 accents,
+          aria-pressed, >=44px targets, no auto-advance; colour
+          change still works under reduced motion (instant). */}
+      <Reveal delay={0.9} className="flex items-center gap-3 mt-2">
+        <span className="text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500">
+          Accent
+        </span>
+        {ACCENTS.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            aria-label={a.label}
+            aria-pressed={accent === a.id}
+            onClick={() => setAccent && setAccent(a.id)}
+            className={`w-11 h-11 rounded-full border-2 transition-transform duration-200 hover:scale-125 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 dark:focus-visible:ring-white ${
+              accent === a.id ? 'border-gray-800 dark:border-white scale-110' : 'border-transparent'
+            }`}
+            style={{ backgroundColor: a.dot }}
+          />
+        ))}
       </Reveal>
     </div>
   );

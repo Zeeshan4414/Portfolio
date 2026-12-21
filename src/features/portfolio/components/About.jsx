@@ -1,4 +1,6 @@
-// Phase 3.5 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Phase 3.5 v2 — edited version (PREPARATION ONLY, not applied).
+// v2: card hover lift strengthened (-translate-y-1 -> -translate-y-2,
+// 4px -> 8px) so it is clearly visible; text/numbers unchanged.
 // Base: Phase 3 About.jsx. Phase 3.5 (Lift 3): <SkillsPicker> mounted
 // below the bento grid, fed the flattened existing skillsData lists —
 // no new skills, and the Technical Capabilities card above is unchanged
@@ -9,7 +11,7 @@
 // - Deleted the duplicated containerVariants / cardVariants and every
 //   motion.div. The grid is now one <Reveal> (its motion.div carries the
 //   grid classes, so layout is unchanged); the four cards are plain divs.
-// - Card hover lift is now CSS-only: hover:-translate-y-1 (transform-only).
+// - Card hover lift is now CSS-only: hover:-translate-y-2 (transform-only).
 //   The old whileHover also animated borderColor — dropped, per plan
 //   (no border-color in motion props). The per-card stagger is gone with
 //   the shared Reveal; the whole grid fades in once, together.
@@ -45,7 +47,7 @@ const About = () => {
       >
         {/* Card 1: Biography (col-span-8) */}
         <div
-          className="md:col-span-8 p-8 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center transition-all duration-300 hover:-translate-y-1"
+          className="md:col-span-8 p-8 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center transition-all duration-300 hover:-translate-y-2"
         >
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">My Story</h3>
           <div className="flex flex-col gap-4 text-sm sm:text-base text-gray-650 dark:text-gray-300 leading-relaxed text-justify">
@@ -63,7 +65,7 @@ const About = () => {
 
         {/* Card 2: Profile Picture (col-span-4) */}
         <div
-          className="md:col-span-4 p-4 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex items-center justify-center overflow-hidden transition-all duration-300 hover:-translate-y-1"
+          className="md:col-span-4 p-4 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex items-center justify-center overflow-hidden transition-all duration-300 hover:-translate-y-2"
         >
           <img
             src={Profile}
@@ -74,7 +76,7 @@ const About = () => {
 
         {/* Card 3: Skills Categories (col-span-8) */}
         <div
-          className="md:col-span-8 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl transition-all duration-300 hover:-translate-y-1"
+          className="md:col-span-8 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl transition-all duration-300 hover:-translate-y-2"
         >
           <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Technical Capabilities</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -101,7 +103,7 @@ const About = () => {
 
         {/* Card 4: Quick Achievements (col-span-4) */}
         <div
-          className="md:col-span-4 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center gap-5 transition-all duration-300 hover:-translate-y-1"
+          className="md:col-span-4 p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl flex flex-col justify-center gap-5 transition-all duration-300 hover:-translate-y-2"
         >
           {[
             { icon: <FaLaptopCode size={20} className="text-sky-400" />, number: "15+", label: "Projects Completed" },

@@ -1,4 +1,6 @@
-// Phase 3.5 — PREPARATION ONLY, not applied, nothing pushed.
+// Phase 3.5 v2 — PREPARATION ONLY, not applied. v2: card hover lift
+// strengthened (-translate-y-2/scale-1.02 -> -translate-y-3/scale-1.03)
+// so it is clearly visible; no card content changed.
 // Base: Phase 3 reconciled Projects.jsx (Phase 2 + Phase 3 kept in
 // full: screenshots, outcome lines, tags, dual links, h3 titles).
 // Phase 3.5 (Lift 4 landing spot): a small accent marker above the
@@ -21,7 +23,7 @@
 //     flex-1 body, overflow-hidden.
 //   Phase 3 applied: containerVariants/cardVariants and every motion.div
 //     deleted; grid is one Reveal; cards are plain divs; hover is
-//     CSS-only hover:-translate-y-2 hover:scale-[1.02] (transform-only,
+//     CSS-only hover:-translate-y-3 hover:scale-[1.03] (transform-only,
 //     no borderColor/boxShadow whileHover). No other text, class, link
 //     or tag changed.
 

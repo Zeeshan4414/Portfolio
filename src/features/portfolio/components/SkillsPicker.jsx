@@ -1,4 +1,7 @@
-// Phase 3.5 Lift 3 — interactive skills picker (PREPARATION ONLY).
+// Phase 3.5 Lift 3 v2 — interactive skills picker (PREPARATION ONLY).
+// v2: tray pop-in strengthened (scale 0.3 + rotate -8, bouncier spring
+// 320/17 with overshoot) and chips lift 2px on hover, so the feedback
+// is unmissable; instant under reduced motion, as before.
 // "Build your stack": click/tap skill chips and they pop into a tray
 // with a counter ("n of 6"), undo and reset. Skills come from the
 // existing About skillsData via props — no invented skills, and the
@@ -71,10 +74,10 @@ export default function SkillsPicker({ skills }) {
                 key={skill}
                 type="button"
                 layout={!reduceMotion}
-                initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={reduceMotion ? { opacity: 0 } : { scale: 0.6, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                initial={reduceMotion ? false : { scale: 0.3, rotate: -8, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { scale: 0.5, rotate: 6, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 320, damping: 17 }}
                 onClick={() => toggle(skill)}
                 aria-label={`Remove ${skill} from tray`}
                 className="accent-bg inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 dark:focus-visible:ring-white"
@@ -99,7 +102,7 @@ export default function SkillsPicker({ skills }) {
               aria-pressed={selected}
               disabled={disabled}
               onClick={() => toggle(skill)}
-              className={`inline-flex items-center min-h-[44px] px-4 py-2 rounded-full text-sm font-medium border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 dark:focus-visible:ring-white ${
+              className={`inline-flex items-center min-h-[44px] px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 hover:-translate-y-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 dark:focus-visible:ring-white ${
                 selected
                   ? "accent-bg accent-border text-white"
                   : "bg-gray-500/10 dark:bg-white/5 border-gray-400/20 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-500/20 dark:hover:bg-white/10"
