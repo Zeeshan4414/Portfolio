@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ZeeshanAhmad4414/
+Disallow: /Admin/
+
+Sitemap: https://zeeshansportfolio.vercel.app/sitemap.xml
