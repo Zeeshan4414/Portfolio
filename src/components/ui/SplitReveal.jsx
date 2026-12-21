@@ -1,5 +1,8 @@
-// Phase 3.5 Lift 1 — letter-stagger reveal (PREPARATION ONLY, not applied).
-// Masked char rise + slight rotation + elastic (spring) settle, hero only.
+// Phase 3.5 Lift 1 v2 — letter-stagger reveal (PREPARATION ONLY).
+// v2 (user feedback: animation not visible): 55ms per-char stagger
+// (was 25ms) and a bigger rise/rotation/scale pop in motion.js, so
+// the whole name takes ~1.3-1.4s and each letter can be followed.
+// Mask padding widened to 0.12em so rotated letters do not clip.
 // Guardrails (plan Lift 1):
 // - Transform only; opacity starts at 0.85 (high) so the headline counts
 //   as painted immediately and LCP is not delayed by a fade from 0.
@@ -31,14 +34,14 @@ export default function SplitReveal({ text, className, delay = 0 }) {
           // Mask: clips the char while it rises. The small bottom padding
           // (cancelled by the negative margin) stops descenders clipping.
           className="inline-block overflow-hidden align-bottom"
-          style={{ paddingBottom: "0.08em", marginBottom: "-0.08em" }}
+          style={{ paddingTop: "0.12em", marginTop: "-0.12em", paddingBottom: "0.12em", marginBottom: "-0.12em" }}
         >
           <motion.span
             className="inline-block"
             variants={splitChar}
             initial="hidden"
             animate="visible"
-            transition={{ delay: delay + i * 0.025 }}
+            transition={{ delay: delay + i * 0.055 }}
           >
             {char === " " ? "\u00A0" : char}
           </motion.span>
