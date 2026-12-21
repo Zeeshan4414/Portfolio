@@ -120,3 +120,45 @@ html.dark[data-accent="rose"] { --accent-text-color: #fda4af; }
   background-color: var(--accent-soft);
   transition: background-color 0.5s ease, opacity 0.5s ease;
 }
+
+/* --- Phase 3.5 v3 fixes -------------------------------------------------
+   - --accent-mid: mid step for gradients (avatar ring, section
+     headings) so they follow the accent switcher instead of staying
+     fixed indigo/blue-orange (QA: accent was inconsistent).
+   - .accent-dot-selected: elegant accent-coloured ring for the
+     selected accent dot, replacing the heavy black/white outline.
+     Ring offset matches the page background in each theme.
+   - .head h2: section heading gradient follows the accent.
+     Specificity (0,1,1) beats the Tailwind gradient utility (0,1,0)
+     in Head.jsx without editing that component.
+   - scroll-margin-top: anchor headings were hidden behind the
+     sticky navbar (pre-existing; navbar ~90px on mobile). 6.5rem
+     clears it with a small gap. Orange "Get Started" and the green
+     availability badge stay semantic colours on purpose. */
+:root,
+html[data-accent="indigo"] { --accent-mid: #6366f1; }
+html[data-accent="emerald"] { --accent-mid: #10b981; }
+html[data-accent="rose"] { --accent-mid: #f43f5e; }
+
+:root { --accent-ring-offset: #ffffff; }
+html.dark { --accent-ring-offset: #030712; }
+
+.accent-dot-selected {
+  box-shadow:
+    0 0 0 2px var(--accent-ring-offset),
+    0 0 0 4px var(--accent-strong);
+}
+
+.head h2 {
+  background-image: linear-gradient(to right, var(--accent-mid), var(--accent-strong));
+  transition: background-image 0.5s ease;
+}
+
+#home,
+#about,
+#experience,
+#services,
+#projects,
+#contact {
+  scroll-margin-top: 6.5rem;
+}
