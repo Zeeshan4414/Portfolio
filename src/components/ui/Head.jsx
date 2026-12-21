@@ -4,9 +4,9 @@ const Head = ({name,  width}) => {
   return (
     <>
       <div className="head relative w-full flex items-center  justify-center">
-        <h1 className={` md:text-[4rem] text-[2.7rem]  font-semibold bg-gradient-to-r from-blue-400 to-orange-500 text-transparent bg-clip-text font-[kalam] `}>
+        <h2 className={` md:text-[4rem] text-[2.7rem]  font-semibold bg-gradient-to-r from-blue-400 to-orange-500 text-transparent bg-clip-text font-[kalam] `}>
           {name}
-        </h1>
+        </h2>
         <img
           src={theme}
           alt=""

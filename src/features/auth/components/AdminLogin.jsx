@@ -44,9 +44,9 @@ const Admin = () => {
       >
         {/* Title Block */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-black tracking-tight text-white mb-2">
+          <h2 className="text-3xl font-black tracking-tight text-white mb-2">
             Admin Access
-          </h1>
+          </h2>
           <p className="text-sm text-gray-400">
             Enter your admin credentials to continue
           </p>

@@ -89,9 +89,9 @@ const Services = () => {
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-indigo-400 dark:group-hover:text-indigo-300 transition-colors duration-300">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-indigo-400 dark:group-hover:text-indigo-300 transition-colors duration-300">
               {card.title}
-            </h1>
+            </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
               {card.description}
             </p>
