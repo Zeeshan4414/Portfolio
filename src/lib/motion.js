@@ -52,22 +52,22 @@ export const fadeOnly = {
 // rest of this module, so the Phase 4 motion/react migration still
 // touches only this file and Reveal.jsx.
 
-// Lift 1 (v2, more visible): one character of the hero name. Bigger
-// masked rise (y 140% -> 0), more rotation (14deg -> 0) and a scale
-// pop (0.7 -> 1) with a bouncier elastic spring (stiffness 170,
-// damping 13) so each letter visibly overshoots and settles, Popped-
-// style (technique adapted, nothing copied). Opacity still starts at
-// 0.85 — high enough that the headline counts as painted on first
-// paint (no LCP delay). SplitReveal adds the per-char stagger (55ms);
-// 13 chars + spring settle lands at ~1.3-1.4s total, then still forever.
+// Lift 1 (v3, contained): one character of the hero name. QA on v2:
+// letters started oversized/tilted outside their final box, comma
+// detached, layout shifted. v3 keeps the stagger clearly visible
+// but contained: masked rise y 90% -> 0 (mask clips it), rotation
+// 8deg -> 0, scale 0.85 -> 1 (never larger than final size beyond a
+// ~1% spring overshoot), spring stiffness 200 / damping 16.
+// Opacity still starts at 0.85 (no LCP delay). SplitReveal staggers
+// 45ms/char; 14 chars + settle lands at ~1.1s total, then still.
 export const splitChar = {
-  hidden: { y: "140%", rotate: 14, scale: 0.7, opacity: 0.85 },
+  hidden: { y: "90%", rotate: 8, scale: 0.85, opacity: 0.85 },
   visible: {
     y: "0%",
     rotate: 0,
     scale: 1,
     opacity: 1,
-    transition: { type: "spring", stiffness: 170, damping: 13, mass: 0.9 },
+    transition: { type: "spring", stiffness: 200, damping: 16, mass: 0.9 },
   },
 };
 
