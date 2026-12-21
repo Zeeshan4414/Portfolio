@@ -73,3 +73,50 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* --- Phase 3.5 Lift 2: accent recolor ----------------------------------
+   Three accents, switched by data-accent on <html> (set in
+   Portfolio.jsx, persisted like the theme). Colour transitions are
+   kept under prefers-reduced-motion (plan tiering: keep colour, remove
+   movement) — the Phase 3 baseline above collapses the transition
+   duration there, so the colour still changes, just instantly.
+   --accent-strong is dark enough for white text at >= 4.5:1 in both
+   themes (indigo-700 / emerald-700 / rose-700 family). */
+:root,
+html[data-accent="indigo"] {
+  --accent-strong: #4338ca;
+  --accent-soft: rgba(99, 102, 241, 0.35);
+}
+html[data-accent="emerald"] {
+  --accent-strong: #047857;
+  --accent-soft: rgba(16, 185, 129, 0.35);
+}
+html[data-accent="rose"] {
+  --accent-strong: #be123c;
+  --accent-soft: rgba(244, 63, 94, 0.35);
+}
+/* Accent as TEXT needs a lighter step on the dark background to keep
+   contrast; --accent-strong (white text on it) stays the same. */
+:root { --accent-text-color: #4338ca; }
+html[data-accent="emerald"] { --accent-text-color: #047857; }
+html[data-accent="rose"] { --accent-text-color: #be123c; }
+html.dark[data-accent="indigo"], html.dark:not([data-accent]) { --accent-text-color: #a5b4fc; }
+html.dark[data-accent="emerald"] { --accent-text-color: #6ee7b7; }
+html.dark[data-accent="rose"] { --accent-text-color: #fda4af; }
+
+.accent-bg {
+  background-color: var(--accent-strong);
+  transition: background-color 0.5s ease;
+}
+.accent-text {
+  color: var(--accent-text-color);
+  transition: color 0.5s ease;
+}
+.accent-border {
+  border-color: var(--accent-strong);
+  transition: border-color 0.5s ease;
+}
+.accent-glow {
+  background-color: var(--accent-soft);
+  transition: background-color 0.5s ease, opacity 0.5s ease;
+}
