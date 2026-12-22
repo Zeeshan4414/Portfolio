@@ -146,3 +146,108 @@ export const throwInSmall = {
     },
   },
 };
+
+// --- Phase 3.5 v6: signature two-beat heading sequence -----------------
+// User: "first throw color on wall real like, then heading fall on it".
+// Beat 1 (0-0.55s): paint splash thrown at the wall — flies in small
+// and fast from up-left, grows as it approaches, SPLATS at ~0.34s
+// (scaleX 1.22 / scaleY 0.8 spread), recoils, settles as paint.
+// Droplets burst at impact (Head.jsx). Beat 2 (0.68-1.42s): heading
+// falls from above with gravity (easeIn), lands ON the paint with
+// squash + two decaying bounces; splash pulses at heading impact
+// (~1.02s, keyframed into paintThrow) so they feel connected.
+// Total ~1.42s, beats clearly separated by a ~130ms pause.
+
+export const paintThrow = {
+  hidden: { x: -190, y: -70, rotate: -24, scaleX: 0.32, scaleY: 0.32, opacity: 0 },
+  visible: {
+    x: [-190, -70, 0, 0, 0, 0, 0, 0],
+    y: [-70, -34, 4, -3, 0, 0, 3, 0],
+    rotate: [-24, -10, 3, -1.5, 0, 0, 0, 0],
+    scaleX: [0.32, 0.72, 1.22, 0.96, 1, 1, 1.07, 1],
+    scaleY: [0.32, 0.72, 0.8, 1.05, 1, 1, 0.94, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1, 1],
+    transition: {
+      duration: 1.42,
+      times: [0, 0.17, 0.24, 0.31, 0.39, 0.68, 0.72, 0.8],
+      ease: ["easeOut", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+    },
+  },
+};
+
+export const paintThrowSmall = {
+  hidden: { x: -95, y: -44, rotate: -16, scaleX: 0.4, scaleY: 0.4, opacity: 0 },
+  visible: {
+    x: [-95, -38, 0, 0, 0, 0, 0, 0],
+    y: [-44, -20, 3, -2, 0, 0, 2, 0],
+    rotate: [-16, -7, 2, -1, 0, 0, 0, 0],
+    scaleX: [0.4, 0.78, 1.18, 0.97, 1, 1, 1.06, 1],
+    scaleY: [0.4, 0.78, 0.83, 1.04, 1, 1, 0.95, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1, 1],
+    transition: {
+      duration: 1.36,
+      times: [0, 0.17, 0.24, 0.31, 0.39, 0.68, 0.72, 0.8],
+      ease: ["easeOut", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+    },
+  },
+};
+
+// Heading falls onto the paint: held above (invisible) until the
+// paint has landed, then gravity drop, squash, bounce, settle.
+export const headingFall = {
+  hidden: { y: -150, rotate: -4, scaleX: 1, scaleY: 1, opacity: 0 },
+  visible: {
+    y: [-150, -150, 0, -20, 0, -7, 0],
+    rotate: [-4, -4, 1.5, -1, 0.5, -0.2, 0],
+    scaleX: [1, 1, 1.07, 0.99, 1.03, 1, 1],
+    scaleY: [1, 1, 0.84, 1.04, 0.95, 1.01, 1],
+    opacity: [0, 0, 1, 1, 1, 1, 1],
+    transition: {
+      duration: 1.42,
+      times: [0, 0.48, 0.72, 0.82, 0.9, 0.96, 1],
+      ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
+    },
+  },
+};
+
+export const headingFallSmall = {
+  hidden: { y: -96, rotate: -3, scaleX: 1, scaleY: 1, opacity: 0 },
+  visible: {
+    y: [-96, -96, 0, -13, 0, -5, 0],
+    rotate: [-3, -3, 1, -0.7, 0.3, -0.1, 0],
+    scaleX: [1, 1, 1.06, 0.99, 1.02, 1, 1],
+    scaleY: [1, 1, 0.86, 1.03, 0.96, 1.01, 1],
+    opacity: [0, 0, 1, 1, 1, 1, 1],
+    transition: {
+      duration: 1.36,
+      times: [0, 0.48, 0.72, 0.82, 0.9, 0.96, 1],
+      ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
+    },
+  },
+};
+
+// Paint droplet burst at splash impact (~0.34s). Custom prop = index;
+// each droplet flies out on its own vector, arcs down under gravity,
+// fades. Transform/opacity only, pointer-events-none in Head.jsx.
+const DROPLET_VECTORS = [
+  [-120, -46], [-78, -72], [-30, -88], [34, -84], [82, -64], [124, -38],
+  [-104, 6], [108, 2],
+];
+export const paintDroplet = {
+  hidden: { x: 0, y: 0, scale: 0, opacity: 0 },
+  visible: (i) => {
+    const [dx, dy] = DROPLET_VECTORS[i % DROPLET_VECTORS.length];
+    return {
+      x: [0, dx * 0.72, dx],
+      y: [0, dy, dy + 52],
+      scale: [0, 1, 0.55],
+      opacity: [0, 1, 0],
+      transition: {
+        duration: 0.62,
+        delay: 0.34,
+        times: [0, 0.45, 1],
+        ease: ["easeOut", "easeIn"],
+      },
+    };
+  },
+};
