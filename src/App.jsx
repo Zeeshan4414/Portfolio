@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react'
+import { Suspense, lazy } from 'react'
 import Portfolio from './pages/Portfolio.jsx'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
