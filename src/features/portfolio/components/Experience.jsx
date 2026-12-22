@@ -1,3 +1,8 @@
+// Phase 3.5 v15 premium pass (PREPARATION ONLY): accent-only timeline
+// (purple/pink retired), refined node, date pill in accent meta style
+// (amber retired), hairline card + softer shadow, left-ragged body
+// type. Timeline fill, roles, durations and text unchanged; no
+// transition-all / backdrop-blur.
 // Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
 // v13: scroll-linked timeline fill — an accent-gradient line grows
 // (scaleY, origin-top, spring-smoothed) over the existing gradient
@@ -74,7 +79,7 @@ const Experience = () => {
 
   return (
     <div
-      className="mt-14 md:mt-16 mb-14 md:mb-16 flex flex-col justify-center items-center px-4 md:px-20"
+      className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4 md:px-20"
       id="experience"
     >
       <Head name="Experience" width="md:w-[300px]" />
@@ -82,10 +87,10 @@ const Experience = () => {
       {/* Timeline container */}
       <div
         ref={timelineRef}
-        className="relative flex flex-col gap-10 md:gap-12 w-full max-w-4xl"
+        className="relative flex flex-col gap-10 md:gap-14 w-full max-w-4xl mt-4"
       >
         {/* Timeline Central Vertical Line */}
-        <div className="absolute left-[20px] md:left-1/2 top-4 bottom-4 w-1 rounded-full transform -translate-x-1/2 opacity-30" style={{ backgroundImage: "linear-gradient(to bottom, var(--accent-mid), #8b5cf6, #ec4899)" }} />
+        <div className="absolute left-[20px] md:left-1/2 top-4 bottom-4 w-1 rounded-full transform -translate-x-1/2 opacity-20" style={{ backgroundImage: "linear-gradient(to bottom, var(--accent-mid), var(--accent-strong))" }} />
 
         {/* v13 scroll fill over the line above: same track, accent
             gradient, scaleY from the top. Left offsets centre the
@@ -113,10 +118,10 @@ const Experience = () => {
             >
               {/* Central Node — static dot now, no infinite pulse */}
               <div
-                className="absolute left-[20px] md:left-1/2 top-7 md:top-1/2 w-6 h-6 bg-gray-900 border-4 border-[var(--accent-mid)] rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-lg"
+                className="absolute left-[20px] md:left-1/2 top-8 md:top-1/2 w-5 h-5 bg-white dark:bg-gray-950 border-[3px] border-[var(--accent-mid)] rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.18)]"
               >
                 <div
-                  className="w-2.5 h-2.5 accent-bg rounded-full"
+                  className="w-1.5 h-1.5 accent-bg rounded-full"
                 />
               </div>
 
@@ -130,21 +135,21 @@ const Experience = () => {
               <Reveal
                 className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] relative`}
               >
-              <div className="p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/20 shadow-xl transition-transform duration-300 hover:-translate-y-1">
+              <div className="group p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 hover:border-[var(--accent-mid)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1">
                 {/* Micro Briefcase Icon */}
-                <div className="flex items-center gap-2 mb-3 text-xs tracking-widest font-mono font-semibold text-amber-700 dark:text-amber-400">
+                <div className="inline-flex items-center gap-2 mb-5 text-[11px] tracking-[0.14em] uppercase font-mono font-semibold text-[var(--accent-text-color)] border border-[var(--accent-soft)] bg-black/[0.02] dark:bg-white/[0.03] px-3 py-1.5 rounded-full">
                   <FaBriefcase />
                   <span>{exp.duration}</span>
                 </div>
 
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white">
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-gray-900 dark:text-white">
                   {exp.role}
                 </h3>
-                <h4 className="text-md font-semibold text-[var(--accent-text-color)] mt-1 mb-3">
+                <h4 className="text-[15px] font-semibold text-[var(--accent-text-color)] mt-1.5 mb-4">
                   {exp.company}
                 </h4>
 
-                <ul className="list-disc list-outside pl-4 space-y-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed text-justify">
+                <ul className="list-disc list-outside pl-5 space-y-2.5 text-[15px] text-gray-600 dark:text-gray-300 leading-7 marker:text-[var(--accent-mid)]">
                   {exp.description.map((point, pIdx) => (
                     <li key={pIdx}>
                       {point}

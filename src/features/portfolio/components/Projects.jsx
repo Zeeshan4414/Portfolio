@@ -1,3 +1,8 @@
+// Phase 3.5 v15 premium pass (PREPARATION ONLY): equal-height cards,
+// taller image area with a subtle bottom gradient, hairline borders,
+// softer shadow, lift without card scale (image zoom + spotlight
+// kept), refined meta/tags/links. Content, outcome lines, links and
+// numbering unchanged; no transition-all / backdrop-blur.
 // Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
 // v13: pointer-tracking spotlight on each card (radial highlight in
 // the accent vars following --mx/--my, set directly on the DOM node
@@ -64,34 +69,37 @@ const handleSpotlight = (event) => {
 
 const Projects = () => {
   return (
-    <div className="mt-14 md:mt-16 flex flex-col justify-center items-center mb-14 md:mb-16 px-4" id="projects">
+    <div className="mt-14 md:mt-20 flex flex-col justify-center items-center mb-14 md:mb-20 px-4" id="projects">
       <Head name="My Projects" width="md:w-[460px]" />
 
 
       <Reveal
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center w-full max-w-6xl"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch justify-items-center w-full max-w-6xl mt-4"
       >
         {projectData.map((project) => (
           <div
             key={project.id}
             onMouseMove={handleSpotlight}
-            className="group relative flex flex-col w-full max-w-[360px]
-              rounded-3xl border border-black/10 dark:border-white/20
-              bg-white/80 dark:bg-black/50 shadow-md
-              transition-transform duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02] overflow-hidden"
+            className="group relative flex flex-col w-full h-full max-w-[360px]
+              rounded-3xl border border-black/[0.08] dark:border-white/10 hover:border-[var(--accent-mid)]
+              bg-white/80 dark:bg-white/[0.03]
+              shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]
+              hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]
+              transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 overflow-hidden"
           >
             {/* Project screenshot (placeholder until a real screenshot is supplied).
                 Clipped wrapper so the hover zoom never paints over the
                 card body below it. */}
-            <div className="overflow-hidden shrink-0">
+            <div className="relative overflow-hidden shrink-0">
               <img
                 src={project.image}
                 alt={project.imageAlt}
                 width={1200}
                 height={750}
                 loading="lazy"
-                className="block w-full aspect-[8/5] object-cover transition-transform duration-500 ease-out [@media(pointer:fine)]:group-hover:scale-105"
+                className="block w-full aspect-[4/3] object-cover transition-transform duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-105"
               />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" />
             </div>
 
             {/* v13 spotlight: radial accent highlight tracking the
@@ -108,44 +116,44 @@ const Projects = () => {
               }}
             />
 
-            <div className="flex flex-col flex-1 p-6">
-              <div className="flex justify-between items-center mb-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-[var(--accent-text-color)] bg-black/5 dark:bg-white/5 border border-[var(--accent-soft)] px-3 py-1 rounded-full uppercase">
+            <div className="flex flex-col flex-1 p-6 sm:p-7">
+              <div className="flex justify-between items-center mb-4">
+                <span className="text-[11px] font-mono font-semibold tracking-[0.14em] text-[var(--accent-text-color)] bg-black/[0.02] dark:bg-white/[0.03] border border-[var(--accent-soft)] px-3 py-1.5 rounded-full uppercase">
                   {project.type}
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-[var(--accent-text-color)] transition-colors duration-300">
+              <h3 className="text-[1.375rem] font-semibold tracking-tight leading-snug text-gray-900 dark:text-white mb-3 group-hover:text-[var(--accent-text-color)] transition-colors duration-300">
                 {project.title}
               </h3>
 
-              <p className="text-sm text-gray-650 dark:text-gray-400 leading-relaxed mb-3 overflow-hidden line-clamp-3">
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-7 mb-4 overflow-hidden line-clamp-3">
                 {project.description}
               </p>
 
-              <p className="text-sm font-medium text-[var(--accent-text-color)] leading-relaxed mb-4">
+              <p className="text-sm font-medium text-[var(--accent-text-color)] leading-6 mb-5 border-l-2 border-[var(--accent-soft)] pl-3">
                 {project.outcome}
               </p>
 
               {/* Badges/Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
+              <div className="flex flex-wrap gap-2 mb-6 mt-auto">
                 {(project.tags || []).map((tag, idx) => (
                   <span
                     key={idx}
-                    className="text-[11px] font-medium bg-gray-500/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 border border-gray-400/10 dark:border-white/10 px-2 py-0.5 rounded-md"
+                    className="text-[11px] font-medium tracking-wide bg-black/[0.03] dark:bg-white/[0.04] text-gray-600 dark:text-gray-300 border border-black/[0.06] dark:border-white/10 px-2.5 py-1 rounded-full"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
+              <div className="pt-4 border-t border-black/[0.08] dark:border-white/10 flex items-center justify-between gap-3">
                 {project.demoUrl ? (
                   <a
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-text-color)] hover:brightness-125 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text-color)] underline decoration-[var(--accent-soft)] decoration-1 underline-offset-4 hover:decoration-[var(--accent-mid)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] rounded-sm"
                   >
                     <span>{project.id === 2 ? 'This site' : 'Live Demo'}</span>
                     <FaExternalLinkAlt size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
@@ -160,7 +168,7 @@ const Projects = () => {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-[var(--accent-text-color)] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-[var(--accent-text-color)] underline decoration-black/15 dark:decoration-white/20 decoration-1 underline-offset-4 hover:decoration-[var(--accent-mid)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] rounded-sm"
                   >
                     <FaGithub size={14} />
                     <span>Source Code</span>

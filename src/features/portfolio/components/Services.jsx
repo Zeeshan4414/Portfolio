@@ -1,3 +1,8 @@
+// Phase 3.5 v15 premium pass (PREPARATION ONLY): restraint — one
+// accent-tinted icon treatment (multicolour icons retired), hairline
+// borders, softer shadow, lift without scale, tighter type hierarchy.
+// Content, numbering and stagger unchanged; no transition-all /
+// backdrop-blur (v6 flicker lesson).
 // Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
 // v13 quiet polish: the grid's single Reveal becomes a per-card
 // stagger (Reveal delay, 70ms steps, 350ms total spread) — Reveal
@@ -31,20 +36,20 @@ import {
 
 // Map IDs to modern developer icons
 const iconMap = {
-  1: <FaLaptopCode size={28} className="text-sky-500" />,
-  2: <FaReact size={28} className="text-cyan-400" />,
-  3: <FaServer size={28} className="text-emerald-400" />,
-  4: <FaBrain size={28} className="text-purple-400" />,
-  5: <FaMobileAlt size={28} className="text-pink-400" />,
-  6: <FaTachometerAlt size={28} className="text-amber-400" />,
+  1: <FaLaptopCode size={24} className="text-[var(--accent-text-color)]" />,
+  2: <FaReact size={24} className="text-[var(--accent-text-color)]" />,
+  3: <FaServer size={24} className="text-[var(--accent-text-color)]" />,
+  4: <FaBrain size={24} className="text-[var(--accent-text-color)]" />,
+  5: <FaMobileAlt size={24} className="text-[var(--accent-text-color)]" />,
+  6: <FaTachometerAlt size={24} className="text-[var(--accent-text-color)]" />,
 };
 
 const Services = () => {
   return (
-    <div className="mt-14 md:mt-16 mb-14 md:mb-16 flex flex-col justify-center items-center px-4" id="services">
+    <div className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4" id="services">
       <Head name="My Services" width="md:w-[460px]" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center w-full max-w-6xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 place-items-center w-full max-w-6xl mt-4">
         {cardData.map((card, index) => (
           <Reveal
             key={card.id}
@@ -52,37 +57,40 @@ const Services = () => {
             className="w-full max-w-[360px]"
           >
           <div
-            className="group relative flex flex-col w-full h-[21rem]
-              bg-white/80 dark:bg-black/50
-              border border-black/10 dark:border-white/20 hover:border-[var(--accent-mid)]
-              rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-md transition-[transform,border-color] duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02]"
+            className="group relative flex flex-col w-full h-[22rem]
+              bg-white/80 dark:bg-white/[0.03]
+              border border-black/[0.08] dark:border-white/10 hover:border-[var(--accent-mid)]
+              rounded-3xl p-7 sm:p-8 overflow-hidden
+              shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]
+              hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]
+              transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5"
           >
             {/* Ambient Background Glow on Hover */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ backgroundImage: "linear-gradient(to bottom right, var(--accent-soft), transparent 55%)" }} />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ backgroundImage: "linear-gradient(to bottom right, color-mix(in srgb, var(--accent-mid) 7%, transparent), transparent 55%)" }} />
 
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex justify-between items-start mb-7">
               {/* Icon Container — static now, no floating loop */}
               <div
-                className="p-3 bg-white/10 dark:bg-white/5 border border-white/10 rounded-xl"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] transition-colors duration-300 group-hover:border-[var(--accent-soft)]"
               >
-                {iconMap[card.id] || <FaLaptopCode size={28} />}
+                {iconMap[card.id] || <FaLaptopCode size={24} className="text-[var(--accent-text-color)]" />}
               </div>
-              <span className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded-full">
+              <span className="text-[11px] font-mono font-medium tracking-[0.14em] text-gray-500 dark:text-gray-400 border border-black/[0.06] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] px-3 py-1.5 rounded-full">
                 SERVICE {card.number}
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-[var(--accent-text-color)] transition-colors duration-300">
+            <h3 className="text-xl font-semibold tracking-tight leading-snug text-gray-900 dark:text-white mb-3 group-hover:text-[var(--accent-text-color)] transition-colors duration-300">
               {card.title}
             </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-7">
               {card.description}
             </p>
 
             {/* Bottom arrow interaction — static now, no x loop */}
-            <div className="mt-auto pt-4 flex items-center gap-2 text-sm font-semibold text-[var(--accent-text-color)] group-hover:underline">
+            <div className="mt-auto pt-6 flex items-center gap-2 text-sm font-semibold text-[var(--accent-text-color)]">
               <span>{card.link || "Learn More"}</span>
-              <span>
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
             </div>

@@ -1,3 +1,8 @@
+// Phase 3.5 v15 premium pass (PREPARATION ONLY): boxed inputs with
+// static meta labels, accent focus ring, hairline cards (blur removed
+// from the Reveal wrapper — it repaints per entrance frame), accent
+// submit hierarchy, inline aria-live feedback replacing the old popup.
+// Send call, field names and text unchanged.
 // Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
 // Source: main @ e2df5c36, src/features/portfolio/components/Contact.jsx.
 // Changes vs main:
@@ -26,6 +31,7 @@ const ContactForm = ({ theme }) => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState(null);
   const form = useRef();
 
   const handleChange = (e) => {
@@ -35,6 +41,7 @@ const ContactForm = ({ theme }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setStatus(null);
     emailjs
       .sendForm(
         "service_xfhn0ub",
@@ -45,12 +52,12 @@ const ContactForm = ({ theme }) => {
       .then(
         (result) => {
           console.log(result.text);
-          alert("Thank you for your message! Your email has been sent.");
+          setStatus({ type: "success", message: "Thank you for your message! Your email has been sent." });
           setFormData({ name1: "", emailFrom: "", subject: "", message: "" });
         },
         (error) => {
           console.log("EmailJS Error:", error.text);
-          alert("There was an issue sending your message. Please try again later.");
+          setStatus({ type: "error", message: "There was an issue sending your message. Please try again later." });
         }
       )
       .finally(() => {
@@ -59,25 +66,25 @@ const ContactForm = ({ theme }) => {
   };
 
   return (
-    <div id="contact" className="mt-32 mb-20 flex flex-col justify-center items-center px-4">
-      <Head name="Contact Me" size="text-[3.5rem]" width="md:w-[460px]" />
+    <div id="contact" className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4">
+      <Head name="Contact Me" width="md:w-[460px]" />
 
-      <div className="w-full max-w-5xl mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div className="w-full max-w-6xl mt-4 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Left Side: Contact Information Cards */}
         <Reveal
           delay={0}
           className="md:col-span-5 flex flex-col gap-6 w-full"
         >
-          <div className="p-6 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-lg">
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Let's Connect</h3>
-            <div className="flex flex-col gap-5">
+          <div className="p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+            <h3 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-7">Let's Connect</h3>
+            <div className="flex flex-col gap-6">
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-orange-500/10 text-orange-500 rounded-2xl">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
                   <FaEnvelope size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold font-mono uppercase">Email Me</p>
-                  <a href="mailto:zeeshanahmad4414@gmail.com" className="text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-orange-500 dark:hover:text-orange-400 transition-colors">
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Email Me</p>
+                  <a href="mailto:zeeshanahmad4414@gmail.com" className="text-[15px] font-semibold text-gray-800 dark:text-gray-100 break-all underline decoration-black/15 dark:decoration-white/20 underline-offset-4 hover:text-[var(--accent-text-color)] hover:decoration-[var(--accent-mid)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] rounded-sm">
                     zeeshanahmad4414@gmail.com
                   </a>
                 </div>
@@ -88,7 +95,7 @@ const ContactForm = ({ theme }) => {
                   <FaPhoneAlt size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold font-mono uppercase">WhatsApp</p>
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">WhatsApp</p>
                   <a href="https://wa.me/qr/ZTM6KULLWXRZH1" target="_blank" rel="noreferrer" className="text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-green-500 transition-colors">
                     +92 320 4042514
                   </a>
@@ -96,12 +103,12 @@ const ContactForm = ({ theme }) => {
               </div> */}
 
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-blue-500/10 text-blue-500 rounded-2xl">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
                   <FaMapMarkerAlt size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold font-mono uppercase">Location</p>
-                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Location</p>
+                  <span className="text-[15px] font-semibold text-gray-800 dark:text-gray-100">
                     Lahore, Punjab, Pakistan
                   </span>
                 </div>
@@ -113,83 +120,90 @@ const ContactForm = ({ theme }) => {
         {/* Right Side: Contact Form Card */}
         <Reveal
           delay={0.1}
-          className="md:col-span-7 w-full p-8 rounded-3xl bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-lg shadow-xl"
+          className="md:col-span-7 w-full"
         >
-          <form ref={form} onSubmit={handleSubmit} className="space-y-6">
+          <div className="p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+          <form ref={form} onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="relative">
+              <div>
+                <label htmlFor="contact-name" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Name</label>
                 <input
                   type="text"
                   name="name1"
                   value={formData.name1}
                   onChange={handleChange}
-                  className="peer w-full border-b-2 border-gray-300 dark:border-gray-700 bg-transparent py-3 text-base text-gray-800 dark:text-white placeholder-transparent focus:outline-none focus:border-orange-500 transition-colors"
-                  placeholder="Name"
+                  className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                  id="contact-name" placeholder="Name"
                   required
                 />
-                <label className="absolute left-0 -top-3.5 text-xs text-gray-450 dark:text-gray-500 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-orange-500">
-                  Name
-                </label>
               </div>
 
-              <div className="relative">
+              <div>
+                <label htmlFor="contact-email" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Email</label>
                 <input
                   type="email"
                   name="emailFrom"
                   value={formData.emailFrom}
                   onChange={handleChange}
-                  className="peer w-full border-b-2 border-gray-300 dark:border-gray-700 bg-transparent py-3 text-base text-gray-800 dark:text-white placeholder-transparent focus:outline-none focus:border-orange-500 transition-colors"
-                  placeholder="Email"
+                  className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                  id="contact-email" placeholder="Email"
                   required
                 />
-                <label className="absolute left-0 -top-3.5 text-xs text-gray-450 dark:text-gray-500 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-orange-500">
-                  Email
-                </label>
               </div>
             </div>
 
-            <div className="relative">
+            <div>
+              <label htmlFor="contact-subject" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Subject</label>
               <input
                 type="text"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                className="peer w-full border-b-2 border-gray-300 dark:border-gray-700 bg-transparent py-3 text-base text-gray-800 dark:text-white placeholder-transparent focus:outline-none focus:border-orange-500 transition-colors"
-                placeholder="Subject"
+                className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                id="contact-subject" placeholder="Subject"
                 required
               />
-              <label className="absolute left-0 -top-3.5 text-xs text-gray-450 dark:text-gray-500 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-orange-500">
-                Subject
-              </label>
             </div>
 
             {/* Message Field */}
-            <div className="relative">
+            <div>
+              <label htmlFor="contact-message" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Message</label>
               <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                rows="4"
-                placeholder="Message"
-                className="peer w-full border-b-2 border-gray-300 dark:border-gray-700 bg-transparent py-3 text-base text-gray-800 dark:text-white placeholder-transparent focus:outline-none focus:border-orange-500 resize-none transition-colors"
+                rows="5"
+                id="contact-message" placeholder="Message"
+                className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 resize-none leading-7 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
                 required
               />
-              <label className="absolute left-0 -top-3.5 text-xs text-gray-450 dark:text-gray-500 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-orange-500">
-                Message
-              </label>
             </div>
 
-            <div className="pt-2 text-right">
+            <div className="pt-2 flex flex-col items-stretch sm:items-end gap-4">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-semibold py-3 px-8 rounded-2xl shadow-lg transition duration-300 disabled:opacity-60 hover:scale-[1.03] active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 bg-[var(--accent-strong)] text-white text-sm font-semibold tracking-wide py-3.5 px-8 rounded-xl shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)] transition-[transform,filter] duration-300 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] focus-visible:ring-offset-2"
               >
                 <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                 <FaPaperPlane size={14} className={isSubmitting ? "animate-pulse motion-reduce:animate-none" : ""} />
               </button>
+              {status && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`w-full rounded-xl border px-4 py-3 text-sm leading-6 ${
+                    status.type === "success"
+                      ? "border-[var(--accent-soft)] bg-black/[0.02] dark:bg-white/[0.03] text-[var(--accent-text-color)]"
+                      : "border-red-300/60 dark:border-red-400/30 bg-red-50/60 dark:bg-red-400/10 text-red-700 dark:text-red-300"
+                  }`}
+                >
+                  {status.message}
+                </p>
+              )}
             </div>
           </form>
+          </div>
         </Reveal>
       </div>
     </div>

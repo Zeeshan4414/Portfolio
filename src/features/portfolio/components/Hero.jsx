@@ -1,3 +1,8 @@
+// Phase 3.5 v15 PREMIUM PASS (part B, Hero) — restraint: neutral
+// availability pill, softer/restrained ink mesh, thin gradient ring
+// + layered shadow, eyebrow/name/role hierarchy, primary-filled vs
+// outline CTA hierarchy, grouped accent-picker pill. Content, links,
+// letter throw, float, magnetic CTAs, reduced motion unchanged.
 // Phase 3.5 v13 "Ink & Interface" — HERO only (PREPARATION ONLY).
 // v13: (1) living gradient ink mesh behind the avatar — three
 // blurred conic/radial blobs in the accent vars (--accent-mid /
@@ -10,7 +15,7 @@
 // and keyboard unaffected, off under reduced motion. The old
 // hover:scale-105/active:scale-95 utilities were dropped from the
 // CTAs: framer-motion's inline transform overrides Tailwind's
-// transform, and transition-all would fight the spring — magnetic
+// transform, and a blanket transition would fight the spring — magnetic
 // pull + brightness now carry the hover feedback.
 // Everything below (letter throw, float, accent dots, wording,
 // links) is unchanged from v12/v4.
@@ -86,7 +91,7 @@ const ACCENTS = [
 const INK_BLOBS = [
   {
     // Main swirl: conic sweep of the accent, slowly rotating.
-    className: 'inset-0 opacity-70 dark:opacity-60',
+    className: 'inset-0 opacity-45 dark:opacity-35',
     background:
       'conic-gradient(from 210deg at 50% 50%, var(--accent-mid), transparent 26%, var(--accent-mid) 52%, transparent 72%, var(--accent-strong))',
     animate: { rotate: [0, 360], scale: [1, 1.08, 1] },
@@ -95,7 +100,7 @@ const INK_BLOBS = [
   },
   {
     // Accent pool drifting toward the top-right.
-    className: '-top-6 -right-4 h-3/5 w-3/5 opacity-75 dark:opacity-65',
+    className: '-top-6 -right-4 h-3/5 w-3/5 opacity-50 dark:opacity-40',
     background:
       'radial-gradient(circle at 50% 50%, var(--accent-mid) 0%, transparent 70%)',
     animate: { x: [0, 14, -8, 0], y: [0, -10, 6, 0], scale: [1, 1.12, 0.96, 1] },
@@ -104,7 +109,7 @@ const INK_BLOBS = [
   },
   {
     // Warm counterpoint bottom-left, matching the ring's amber.
-    className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-50 dark:opacity-45',
+    className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-30 dark:opacity-25',
     background:
       'radial-gradient(circle at 50% 50%, #f59e0b 0%, transparent 70%)',
     animate: { x: [0, -12, 8, 0], y: [0, 8, -6, 0], scale: [1, 0.94, 1.1, 1] },
@@ -116,7 +121,7 @@ const INK_BLOBS = [
 const InkMesh = ({ active }) => (
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute -inset-x-8 sm:-inset-x-12 -top-6 sm:-top-8 -bottom-2 z-0"
+    className="pointer-events-none absolute -inset-x-6 sm:-inset-x-10 -top-6 sm:-top-8 -bottom-2 z-0"
   >
     {INK_BLOBS.map((blob, i) => (
       <motion.div
@@ -124,7 +129,7 @@ const InkMesh = ({ active }) => (
         initial={false}
         animate={active ? blob.animate : blob.rest}
         transition={active ? blob.transition : { duration: 0.6, ease: 'easeOut' }}
-        className={`absolute rounded-full blur-xl ${blob.className}`}
+        className={`absolute rounded-full blur-2xl ${blob.className}`}
         style={{ backgroundImage: blob.background }}
       />
     ))}
@@ -201,16 +206,16 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
   const floatEnabled = avatarInView && !reduceMotion;
 
   return (
-    <div className="flex flex-col items-center gap-5 sm:gap-6 mt-10 sm:mt-14 mb-12 sm:mb-16 text-center px-4" id="home">
+    <div className="flex flex-col items-center gap-5 sm:gap-7 mt-12 sm:mt-16 mb-16 sm:mb-20 text-center px-5" id="home">
 
       {/* Availability Status Badge */}
       <Reveal
         delay={0}
         y={16}
-        className="inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide"
+        className="inline-flex items-center gap-2.5 bg-white/70 dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.05)] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.06em]"
       >
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
         Available for Freelance & Remote Work
@@ -237,11 +242,11 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           className="relative z-10"
         >
           {/* Glow backdrop — accent colour, cross-fades on switch */}
-          <div className="accent-glow absolute inset-0 rounded-full blur-xl opacity-40 group-hover:opacity-70" />
+          <div className="accent-glow absolute inset-0 rounded-full blur-2xl opacity-25 group-hover:opacity-45 transition-opacity duration-500" />
 
           {/* Gradient ring (production look, accent-tinted) */}
           <div
-            className="relative p-1 rounded-full shadow-2xl"
+            className="relative p-[3px] rounded-full ring-1 ring-black/[0.06] dark:ring-white/10 shadow-[0_2px_6px_rgba(15,23,42,0.08),0_24px_48px_-16px_rgba(15,23,42,0.28)] dark:shadow-[0_2px_6px_rgba(0,0,0,0.4),0_24px_48px_-16px_rgba(0,0,0,0.7)]"
             style={{
               backgroundImage:
                 'linear-gradient(135deg, var(--accent-mid), var(--accent-strong), #f59e0b)',
@@ -252,7 +257,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
               alt="Profile"
               width={220}
               height={220}
-              className="rounded-full w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] object-cover bg-gray-900 border-4 border-white/10"
+              className="rounded-full w-[176px] h-[176px] sm:w-[220px] sm:h-[220px] object-cover bg-gray-900 border-[3px] border-white dark:border-white/10"
             />
           </div>
         </motion.div>
@@ -263,7 +268,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           <motion.div
             animate={floatEnabled ? idleShadow.animate : { scale: 1, opacity: 1 }}
             transition={floatEnabled ? idleShadow.transition : { duration: 0.3 }}
-            className="w-32 h-4 rounded-full bg-black/25 dark:bg-black/50 blur-lg"
+            className="w-28 h-3.5 rounded-full bg-black/20 dark:bg-black/50 blur-md"
           />
         </div>
       </motion.div>
@@ -271,28 +276,28 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       {/* Headline — stable lines, comma inside the split name so it
           can never detach or hang. Full text in aria-label; every
           visible span is aria-hidden. */}
-      <div className="max-w-4xl flex flex-col gap-2 mt-3">
+      <div className="max-w-4xl flex flex-col mt-4">
         <h1
           aria-label="I'm Zeeshan Ahmad, MERN Stack Developer"
-          className="font-black tracking-tight text-gray-800 dark:text-white"
+          className="font-black tracking-tight text-gray-900 dark:text-white"
         >
           {/* relative z-10 + extra name margin (v5): thrown letters
               arc upward and momentarily overlapped "I'm" (QA). */}
-          <span aria-hidden="true" className="relative z-10 block text-lg sm:text-xl md:text-2xl leading-tight">
+          <span aria-hidden="true" className="relative z-10 block text-[13px] sm:text-sm font-semibold uppercase tracking-[0.24em] text-gray-500 dark:text-gray-400 leading-tight">
             I'm
           </span>
           <SplitReveal
             text="ZEESHAN AHMAD,"
             delay={0.1}
-            className="accent-text block whitespace-nowrap mt-2 text-[clamp(1.65rem,7.5vw,3.75rem)] leading-[1.05] font-sans font-black"
+            className="accent-text block whitespace-nowrap mt-3 text-[clamp(1.8rem,8vw,4.25rem)] leading-[1.02] tracking-[-0.02em] font-sans font-black"
           />
-          <span aria-hidden="true" className="accent-text block text-lg sm:text-xl md:text-2xl lg:text-3xl leading-tight font-bold mt-1">
+          <span aria-hidden="true" className="accent-text block text-xl sm:text-2xl lg:text-[28px] leading-tight tracking-tight font-bold mt-3">
             MERN Stack Developer
           </span>
         </h1>
         {/* Other roles as plain sub-copy (was the typewriter's word list) */}
         <Reveal delay={0.35} y={16}>
-          <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500">
+          <p className="mt-5 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-gray-500 dark:text-gray-400">
             AI Enthusiast &middot; UI/UX Designer
           </p>
         </Reveal>
@@ -300,7 +305,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
 
       {/* Subdescription */}
       <Reveal delay={0.42} y={16}>
-        <p className="max-w-lg text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed">
+        <p className="max-w-xl text-[15px] sm:text-base text-gray-600 dark:text-gray-400 leading-[1.75]">
           I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.
         </p>
       </Reveal>
@@ -309,14 +314,14 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       <Reveal
         delay={0.5}
         y={16}
-        className="flex flex-col sm:flex-row items-center gap-4 mt-2 w-full sm:w-auto"
+        className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-3 w-full sm:w-auto"
       >
         <MagneticAnchor
           reduceMotion={reduceMotion}
           href="https://wa.me/qr/ZTM6KULLWXRZH1"
           target="_blank"
           rel="noreferrer"
-          className="accent-bg flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-white font-semibold rounded-2xl shadow-lg transition-[background-color,filter,box-shadow] duration-300 hover:brightness-110 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
+          className="accent-bg flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] text-white font-semibold tracking-[0.01em] rounded-2xl ring-1 ring-inset ring-white/15 shadow-[0_1px_2px_rgba(15,23,42,0.12),0_14px_28px_-10px_var(--accent-soft)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.12),0_18px_36px_-10px_var(--accent-soft)] transition-[background-color,filter,box-shadow] duration-300 hover:brightness-110 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
         >
           <FaPaperPlane size={14} />
           <span>Connect Me</span>
@@ -327,7 +332,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           download={'Resume'}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 bg-white/70 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-700 dark:text-white font-semibold border border-black/10 dark:border-white/10 rounded-2xl shadow-sm transition-[background-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
+          className="flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] bg-white/80 dark:bg-white/[0.05] hover:bg-white dark:hover:bg-white/10 text-gray-800 dark:text-white font-semibold tracking-[0.01em] border border-black/[0.08] dark:border-white/10 hover:border-black/[0.16] dark:hover:border-white/20 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-[background-color,border-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
         >
           <FaDownload size={14} />
           <span>My Resume</span>
@@ -337,8 +342,8 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       {/* Accent switcher — centred group under the CTAs, readable
           label aligned with the dots. Dots are visually 28px inside
           44px touch targets; selected ring is accent-coloured. */}
-      <Reveal delay={0.58} y={16} className="flex w-full items-center justify-center gap-1">
-        <span className="mr-2 text-sm font-semibold text-gray-600 dark:text-gray-300">
+      <Reveal delay={0.58} y={16} className="flex items-center justify-center gap-0.5 rounded-full border border-black/[0.06] dark:border-white/10 bg-white/60 dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.04)] py-1 pl-5 pr-2">
+        <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
           Accent
         </span>
         {ACCENTS.map((a) => (
@@ -352,7 +357,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           >
             <span
               aria-hidden="true"
-              className={`block h-7 w-7 rounded-full transition-transform duration-200 group-hover:scale-110 ${
+              className={`block h-6 w-6 rounded-full ring-1 ring-inset ring-black/10 dark:ring-white/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_1px_3px_rgba(15,23,42,0.25)] transition-transform duration-200 group-hover:scale-110 ${
                 accent === a.id ? 'accent-dot-selected scale-105' : ''
               }`}
               style={{ backgroundColor: a.dot }}
