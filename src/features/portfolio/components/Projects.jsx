@@ -74,31 +74,35 @@ const Projects = () => {
 
 
       <Reveal
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch justify-items-center w-full max-w-6xl mt-4"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8 items-stretch justify-items-center w-full max-w-6xl mt-4"
       >
-        {projectData.map((project) => (
+        {projectData.map((project, index) => (
           <div
             key={project.id}
             onMouseMove={handleSpotlight}
-            className="group relative flex flex-col w-full h-full max-w-[360px]
+            className={`group relative flex flex-col w-full h-full max-w-[360px] lg:col-span-2 ${index === 3 ? 'lg:col-start-2' : ''} ${index === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}
               rounded-3xl border border-black/[0.08] dark:border-white/10 hover:border-[var(--accent-mid)]
               bg-white/80 dark:bg-white/[0.03]
               shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]
               hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]
-              transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 overflow-hidden"
+              transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 overflow-hidden`}
           >
             {/* Project screenshot (placeholder until a real screenshot is supplied).
                 Clipped wrapper so the hover zoom never paints over the
                 card body below it. */}
-            <div className="relative overflow-hidden shrink-0">
+            <div className="relative overflow-hidden shrink-0 m-3 mb-0 rounded-2xl ring-1 ring-black/[0.06] dark:ring-white/10">
               <img
                 src={project.image}
                 alt={project.imageAlt}
                 width={1200}
                 height={750}
                 loading="lazy"
-                className="block w-full aspect-[4/3] object-cover transition-transform duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-105"
+                className="block w-full aspect-[4/3] object-cover scale-[1.02] [filter:grayscale(45%)_saturate(0.55)_contrast(1.03)] transition-[transform,filter] duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-[1.07] [@media(pointer:fine)]:group-hover:[filter:grayscale(10%)_saturate(0.9)_contrast(1.02)] motion-reduce:transition-none"
               />
+              {/* Accent multiply wash calms the rainbow placeholder
+                  artwork into the one-accent system; fades on hover
+                  as colour returns. Decorative only. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[var(--accent-mid)] mix-blend-multiply opacity-[0.16] dark:opacity-25 transition-opacity duration-700 [@media(pointer:fine)]:group-hover:opacity-[0.06]" />
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" />
             </div>
 

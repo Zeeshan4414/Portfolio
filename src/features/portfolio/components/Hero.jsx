@@ -108,10 +108,10 @@ const INK_BLOBS = [
     transition: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
   },
   {
-    // Warm counterpoint bottom-left, matching the ring's amber.
+    // Soft accent pool bottom-left (v16: amber retired, one accent).
     className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-30 dark:opacity-25',
     background:
-      'radial-gradient(circle at 50% 50%, #f59e0b 0%, transparent 70%)',
+      'radial-gradient(circle at 50% 50%, var(--accent-soft) 0%, transparent 70%)',
     animate: { x: [0, -12, 8, 0], y: [0, 8, -6, 0], scale: [1, 0.94, 1.1, 1] },
     rest: { rotate: 0, scale: 1, x: 0, y: 0 },
     transition: { duration: 20, repeat: Infinity, ease: 'easeInOut' },
@@ -249,7 +249,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
             className="relative p-[3px] rounded-full ring-1 ring-black/[0.06] dark:ring-white/10 shadow-[0_2px_6px_rgba(15,23,42,0.08),0_24px_48px_-16px_rgba(15,23,42,0.28)] dark:shadow-[0_2px_6px_rgba(0,0,0,0.4),0_24px_48px_-16px_rgba(0,0,0,0.7)]"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, var(--accent-mid), var(--accent-strong), #f59e0b)',
+                'linear-gradient(135deg, var(--accent-mid), var(--accent-strong), var(--accent-mid))',
             }}
           >
             <img

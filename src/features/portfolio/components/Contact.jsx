@@ -69,13 +69,13 @@ const ContactForm = ({ theme }) => {
     <div id="contact" className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4">
       <Head name="Contact Me" width="md:w-[460px]" />
 
-      <div className="w-full max-w-6xl mt-4 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div className="w-full max-w-6xl mt-4 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         {/* Left Side: Contact Information Cards */}
         <Reveal
           delay={0}
-          className="md:col-span-5 flex flex-col gap-6 w-full"
+          className="md:col-span-5 flex flex-col gap-6 w-full h-full"
         >
-          <div className="p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+          <div className="h-full flex flex-col justify-center p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
             <h3 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-7">Let's Connect</h3>
             <div className="flex flex-col gap-6">
               <div className="flex items-center gap-4">
@@ -120,9 +120,9 @@ const ContactForm = ({ theme }) => {
         {/* Right Side: Contact Form Card */}
         <Reveal
           delay={0.1}
-          className="md:col-span-7 w-full"
+          className="md:col-span-7 w-full h-full"
         >
-          <div className="p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+          <div className="h-full p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
           <form ref={form} onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>

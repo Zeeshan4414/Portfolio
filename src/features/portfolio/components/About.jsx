@@ -44,9 +44,9 @@ import SkillsPicker from "./SkillsPicker";
 
 const About = () => {
   const skillsData = [
-    { category: "Frontend", icon: <FaLayerGroup className="text-cyan-600 dark:text-cyan-400" />, list: ["React.js", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Bootstrap"] },
-    { category: "Backend", icon: <FaDatabase className="text-emerald-600 dark:text-emerald-400" />, list: ["Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs"] },
-    { category: "Tools & Skills", icon: <FaTools className="text-amber-600 dark:text-amber-400" />, list: ["Git & GitHub", "Firebase", "Unity", "Jira & Trello", "Slack", "Google Colab", "JWT", "Postman"] },
+    { category: "Frontend", icon: <FaLayerGroup className="text-[var(--accent-text-color)]" />, list: ["React.js", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Bootstrap"] },
+    { category: "Backend", icon: <FaDatabase className="text-[var(--accent-text-color)]" />, list: ["Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs"] },
+    { category: "Tools & Skills", icon: <FaTools className="text-[var(--accent-text-color)]" />, list: ["Git & GitHub", "Firebase", "Unity", "Jira & Trello", "Slack", "Google Colab", "JWT", "Postman"] },
   ];
 
   return (
@@ -127,9 +127,9 @@ const About = () => {
           className="h-full p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-center divide-y divide-black/[0.05] dark:divide-white/[0.06]"
         >
           {[
-            { icon: <FaLaptopCode size={19} className="text-sky-600 dark:text-sky-400" />, number: "15+", label: "Projects Completed" },
-            { icon: <FaCode size={19} className="text-pink-600 dark:text-pink-400" />, number: "9+", label: "Offered Services" },
-            { icon: <FaUserCheck size={19} className="text-emerald-600 dark:text-emerald-400" />, number: "5+", label: "Happy Clients" },
+            { icon: <FaLaptopCode size={19} className="text-[var(--accent-text-color)]" />, number: "15+", label: "Projects Completed" },
+            { icon: <FaCode size={19} className="text-[var(--accent-text-color)]" />, number: "9+", label: "Offered Services" },
+            { icon: <FaUserCheck size={19} className="text-[var(--accent-text-color)]" />, number: "5+", label: "Happy Clients" },
           ].map((ach, index) => (
             <div key={index} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
               <div className="grid h-11 w-11 shrink-0 place-items-center bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/10 rounded-2xl">
