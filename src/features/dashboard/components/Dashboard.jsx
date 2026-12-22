@@ -4,7 +4,7 @@
 // glass sidebar/topbar on the site tokens, generated Z logo +
 // wordmark (old Logo.png retired), editorial numbered nav with
 // accent active state, theme toggle (same persistence as site).
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
 import Home from '../pages/Home';
 import Personal from '../pages/Personal';
