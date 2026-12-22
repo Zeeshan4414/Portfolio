@@ -26,18 +26,21 @@ const Personal = () => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full max-w-2xl bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-8 shadow-xl"
+      className="admin-card glass-card mx-auto"
     >
-      <h2 className="text-2xl font-bold mb-8 text-white flex items-center gap-3">
-        <span>Edit About Info</span>
-      </h2>
+      <div className="mb-8">
+        <p className="admin-eyebrow"><span className="admin-eyebrow-num">02</span> — About</p>
+        <h2 className="admin-title mt-2">Edit About Info</h2>
+        <p className="admin-subtitle">Biography, skills and the headline numbers shown in your About section.</p>
+        <div className="admin-title-rule" aria-hidden="true" />
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         
         {/* Introduction */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaUserEdit size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaUserEdit size={12}  />
             <span>Biography / Intro text</span>
           </label>
           <textarea
@@ -45,7 +48,7 @@ const Personal = () => {
             value={formData.introduction}
             onChange={handleInputChange}
             rows="5"
-            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300 resize-none"
+            className="admin-input"
             placeholder="Write a brief bio about yourself..."
             required
           />
@@ -53,8 +56,8 @@ const Personal = () => {
 
         {/* Skills */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaLaptopCode size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaLaptopCode size={12}  />
             <span>Skills (Comma-separated)</span>
           </label>
           <input
@@ -62,7 +65,7 @@ const Personal = () => {
             name="skills"
             value={formData.skills}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+            className="admin-input"
             placeholder="e.g. React.js, Node.js, Tailwind CSS"
             required
           />
@@ -72,8 +75,8 @@ const Personal = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Projects */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-              <FaFolderOpen size={12} className="text-orange-400" />
+            <label className="admin-label">
+              <FaFolderOpen size={12}  />
               <span>Projects Count</span>
             </label>
             <input
@@ -81,7 +84,7 @@ const Personal = () => {
               name="projects"
               value={formData.projects}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+              className="admin-input"
               placeholder="e.g. 15"
               required
             />
@@ -89,8 +92,8 @@ const Personal = () => {
 
           {/* Services */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-              <FaBriefcase size={12} className="text-orange-400" />
+            <label className="admin-label">
+              <FaBriefcase size={12}  />
               <span>Services Count</span>
             </label>
             <input
@@ -98,7 +101,7 @@ const Personal = () => {
               name="services"
               value={formData.services}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+              className="admin-input"
               placeholder="e.g. 9"
               required
             />
@@ -106,8 +109,8 @@ const Personal = () => {
 
           {/* Clients */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-              <FaCheckCircle size={12} className="text-orange-400" />
+            <label className="admin-label">
+              <FaCheckCircle size={12}  />
               <span>Happy Clients</span>
             </label>
             <input
@@ -115,7 +118,7 @@ const Personal = () => {
               name="clients"
               value={formData.clients}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+              className="admin-input"
               placeholder="e.g. 5"
               required
             />
@@ -128,7 +131,7 @@ const Personal = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-semibold py-3.5 px-8 rounded-2xl shadow-lg transition-all duration-300"
+            className="admin-btn-primary"
           >
             <FaSave size={14} />
             <span>Save About Info</span>

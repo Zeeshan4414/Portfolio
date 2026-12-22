@@ -30,18 +30,21 @@ const Home = () => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full max-w-2xl bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-8 shadow-xl"
+      className="admin-card glass-card mx-auto"
     >
-      <h2 className="text-2xl font-bold mb-8 text-white flex items-center gap-3">
-        <span>Edit Header Details</span>
-      </h2>
+      <div className="mb-8">
+        <p className="admin-eyebrow"><span className="admin-eyebrow-num">01</span> — Header</p>
+        <h2 className="admin-title mt-2">Edit Header Details</h2>
+        <p className="admin-subtitle">Update the name, role, location and summary shown at the top of your portfolio.</p>
+        <div className="admin-title-rule" aria-hidden="true" />
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         
         {/* Name */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaUser size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaUser size={12}  />
             <span>Full Name</span>
           </label>
           <input
@@ -49,7 +52,7 @@ const Home = () => {
             name="name"
             value={formData.name}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+            className="admin-input"
             placeholder="Enter your full name"
             required
           />
@@ -57,8 +60,8 @@ const Home = () => {
 
         {/* Work */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaBriefcase size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaBriefcase size={12}  />
             <span>Professional Role</span>
           </label>
           <input
@@ -66,7 +69,7 @@ const Home = () => {
             name="work"
             value={formData.work}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+            className="admin-input"
             placeholder="e.g. MERN Stack Developer"
             required
           />
@@ -74,8 +77,8 @@ const Home = () => {
 
         {/* Country */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaGlobe size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaGlobe size={12}  />
             <span>Location / Country</span>
           </label>
           <input
@@ -83,7 +86,7 @@ const Home = () => {
             name="country"
             value={formData.country}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300"
+            className="admin-input"
             placeholder="e.g. Pakistan"
             required
           />
@@ -91,8 +94,8 @@ const Home = () => {
 
         {/* Description */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaFileAlt size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaFileAlt size={12}  />
             <span>Profile Summary</span>
           </label>
           <textarea
@@ -100,7 +103,7 @@ const Home = () => {
             value={formData.description}
             onChange={handleInputChange}
             rows="4"
-            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all duration-300 resize-none"
+            className="admin-input"
             placeholder="Brief intro about yourself..."
             required
           />
@@ -108,15 +111,15 @@ const Home = () => {
 
         {/* Profile Photo */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-            <FaCamera size={12} className="text-orange-400" />
+          <label className="admin-label">
+            <FaCamera size={12}  />
             <span>Profile Avatar Photo</span>
           </label>
           <div className="flex items-center justify-center w-full">
-            <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-white/10 hover:border-orange-500/40 bg-white/5 hover:bg-white/10 rounded-2xl cursor-pointer transition-all duration-300">
+            <label className="admin-dropzone">
               <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                <FaCamera size={24} className="text-gray-400 mb-2" />
-                <p className="text-sm text-gray-400">
+                <FaCamera size={24} className="mb-2 text-[var(--accent-text-color)]" />
+                <p className="text-sm">
                   {formData.profilePhoto ? formData.profilePhoto.name : "Click to select a profile photo"}
                 </p>
               </div>
@@ -136,7 +139,7 @@ const Home = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-semibold py-3.5 px-8 rounded-2xl shadow-lg transition-all duration-300"
+            className="admin-btn-primary"
           >
             <FaSave size={14} />
             <span>Save Settings</span>
