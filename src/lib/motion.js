@@ -147,47 +147,62 @@ export const throwInSmall = {
   },
 };
 
-// --- Phase 3.5 v6: signature two-beat heading sequence -----------------
-// User: "first throw color on wall real like, then heading fall on it".
-// Beat 1 (0-0.55s): paint splash thrown at the wall — flies in small
-// and fast from up-left, grows as it approaches, SPLATS at ~0.34s
-// (scaleX 1.22 / scaleY 0.8 spread), recoils, settles as paint.
-// Droplets burst at impact (Head.jsx). Beat 2 (0.68-1.42s): heading
-// falls from above with gravity (easeIn), lands ON the paint with
-// squash + two decaying bounces; splash pulses at heading impact
-// (~1.02s, keyframed into paintThrow) so they feel connected.
-// Total ~1.42s, beats clearly separated by a ~130ms pause.
+// --- Phase 3.5 v7: paint thrown FROM THE FRONT --------------------------
+// User correction 2026-12-22: "if anyone throw color its from front
+// side". The thrower stands on the viewer's side of the wall, so the
+// paint starts CLOSE TO CAMERA — large, blurred, low in frame — and
+// travels AWAY from the viewer toward the wall, shrinking in
+// perspective, accelerating (easeIn) until it hits. No side entry,
+// no back entry, x stays ~0 the whole flight.
+//
+// Timeline (desktop, total 1.42s shared with headingFall):
+//  0.00s  scale 2.50, y +52, rotate -7, blur 7px, opacity 0
+//         (a blob of paint right in front of the viewer)
+//  0.14s  scale 1.72, y +26, blur 3px — flying away, shrinking
+//  0.33s  IMPACT: scaleX 1.28 / scaleY 0.80 spread squash, blur 0,
+//         droplets burst along the wall (paintDroplet, delay 0.33)
+//  0.45s  recoil scaleX 0.96 / scaleY 1.06
+//  0.55s  settled paint scale 1; drips run down (paintDrip)
+//  ~0.68s heading starts falling (headingFall); splash pulses at
+//         heading impact ~1.02s (keyframed below), settles by 1.14s.
+// Blur is filter-only and lasts <0.35s on one element; it is the
+// depth cue that sells "close to camera". Everything else is
+// transform/opacity on the compositor.
 
 export const paintThrow = {
-  hidden: { x: -190, y: -70, rotate: -24, scaleX: 0.32, scaleY: 0.32, opacity: 0 },
+  hidden: { x: 0, y: 52, rotate: -7, scaleX: 2.5, scaleY: 2.5, opacity: 0, filter: "blur(7px)" },
   visible: {
-    x: [-190, -70, 0, 0, 0, 0, 0, 0],
-    y: [-70, -34, 4, -3, 0, 0, 3, 0],
-    rotate: [-24, -10, 3, -1.5, 0, 0, 0, 0],
-    scaleX: [0.32, 0.72, 1.22, 0.96, 1, 1, 1.07, 1],
-    scaleY: [0.32, 0.72, 0.8, 1.05, 1, 1, 0.94, 1],
+    x: [0, 0, 0, 0, 0, 0, 0, 0],
+    y: [52, 26, 2, -3, 0, 0, 3, 0],
+    rotate: [-7, -3, 1.5, -1, 0, 0, 0, 0],
+    scaleX: [2.5, 1.72, 1.28, 0.96, 1, 1, 1.07, 1],
+    scaleY: [2.5, 1.72, 0.8, 1.06, 1, 1, 0.94, 1],
     opacity: [0, 1, 1, 1, 1, 1, 1, 1],
+    filter: ["blur(7px)", "blur(3px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
       duration: 1.42,
-      times: [0, 0.17, 0.24, 0.31, 0.39, 0.68, 0.72, 0.8],
-      ease: ["easeOut", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+      times: [0, 0.1, 0.23, 0.32, 0.39, 0.68, 0.72, 0.8],
+      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
     },
   },
 };
 
+// Mobile (<640px): same front throw, smaller starting scale so the
+// near-camera blob never swallows a 360-390px viewport.
 export const paintThrowSmall = {
-  hidden: { x: -95, y: -44, rotate: -16, scaleX: 0.4, scaleY: 0.4, opacity: 0 },
+  hidden: { x: 0, y: 38, rotate: -6, scaleX: 1.9, scaleY: 1.9, opacity: 0, filter: "blur(6px)" },
   visible: {
-    x: [-95, -38, 0, 0, 0, 0, 0, 0],
-    y: [-44, -20, 3, -2, 0, 0, 2, 0],
-    rotate: [-16, -7, 2, -1, 0, 0, 0, 0],
-    scaleX: [0.4, 0.78, 1.18, 0.97, 1, 1, 1.06, 1],
-    scaleY: [0.4, 0.78, 0.83, 1.04, 1, 1, 0.95, 1],
+    x: [0, 0, 0, 0, 0, 0, 0, 0],
+    y: [38, 18, 2, -2, 0, 0, 2, 0],
+    rotate: [-6, -2.5, 1.2, -0.8, 0, 0, 0, 0],
+    scaleX: [1.9, 1.42, 1.24, 0.97, 1, 1, 1.06, 1],
+    scaleY: [1.9, 1.42, 0.83, 1.04, 1, 1, 0.95, 1],
     opacity: [0, 1, 1, 1, 1, 1, 1, 1],
+    filter: ["blur(6px)", "blur(2.5px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
       duration: 1.36,
-      times: [0, 0.17, 0.24, 0.31, 0.39, 0.68, 0.72, 0.8],
-      ease: ["easeOut", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+      times: [0, 0.1, 0.23, 0.32, 0.39, 0.68, 0.72, 0.8],
+      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
     },
   },
 };
@@ -226,7 +241,7 @@ export const headingFallSmall = {
   },
 };
 
-// Paint droplet burst at splash impact (~0.34s). Custom prop = index;
+// Paint droplet burst at splash impact (~0.33s). Custom prop = index;
 // each droplet flies out on its own vector, arcs down under gravity,
 // fades. Transform/opacity only, pointer-events-none in Head.jsx.
 const DROPLET_VECTORS = [
@@ -244,10 +259,28 @@ export const paintDroplet = {
       opacity: [0, 1, 0],
       transition: {
         duration: 0.62,
-        delay: 0.34,
+        delay: 0.33,
         times: [0, 0.45, 1],
         ease: ["easeOut", "easeIn"],
       },
     };
   },
+};
+
+// Paint drips: after impact, runs of paint elongate downward under
+// gravity and stop (scaleY from the top edge, transformBox fill-box
+// in Head.jsx). Custom prop = per-drip delay offset. Starts just
+// after the splat settles (~0.5s), done before heading lands.
+export const paintDrip = {
+  hidden: { scaleY: 0, opacity: 0 },
+  visible: (delay = 0) => ({
+    scaleY: [0, 1.06, 1],
+    opacity: [0, 0.65, 0.65],
+    transition: {
+      duration: 0.55,
+      delay: 0.48 + delay,
+      times: [0, 0.75, 1],
+      ease: ["easeIn", "easeOut"],
+    },
+  }),
 };
