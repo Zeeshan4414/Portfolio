@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaPlus, FaTrash, FaSave, FaFolder, FaTag, FaLink, FaParagraph } from 'react-icons/fa';
 
