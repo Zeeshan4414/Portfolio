@@ -1,3 +1,8 @@
+// Phase 3.5 v20 stylish editorial (PREPARATION ONLY): oversized
+// muted-gradient wordmark band between hairlines + faint grain
+// overlay (.footer-wordmark / .grain in index.css). The big text
+// is an aria-hidden decorative duplicate — Wordmark, links and
+// the dynamic copyright year are unchanged.
 // Phase 3.5 v15 Part A — premium footer (PREPARATION ONLY).
 // Content, links (incl. placeholder Twitter) and copyright year
 // are byte-unchanged; only presentation: full-bleed grounded
@@ -18,8 +23,9 @@ const socialClass =
 
 const Footer = () => {
   return (
-    <footer className="footer-full-bleed border-t border-white/10 bg-[color:var(--surface-footer)] text-white">
-      <div className="section-shell grid grid-cols-1 gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-10 md:py-16">
+    <footer className="footer-full-bleed relative overflow-hidden border-t border-white/10 bg-[color:var(--surface-footer)] text-white">
+      <div aria-hidden="true" className="grain pointer-events-none absolute inset-0" />
+      <div className="section-shell relative grid grid-cols-1 gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-10 md:py-16">
 
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <Wordmark size="lg" tone="dark" />
@@ -73,7 +79,15 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      {/* v20 oversized wordmark band: decorative duplicate of
+          the name above, muted gradient, hairline on top. */}
+      <div aria-hidden="true" className="relative border-t border-white/10">
+        <p className="footer-wordmark section-shell select-none whitespace-nowrap py-8 text-center md:py-10 md:text-left">
+          Zeeshan Ahmad<span className="[-webkit-text-fill-color:var(--accent-mid)]">.</span>
+        </p>
+      </div>
+
+      <div className="relative border-t border-white/10">
         <p className="section-shell py-5 pr-20 sm:pr-24 text-center text-xs text-white/45 md:text-left">Copyright &copy; {new Date().getFullYear()} <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
       </div>
     </footer>
