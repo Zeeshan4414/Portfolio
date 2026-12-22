@@ -6,13 +6,13 @@
 // orange CTA retired — the accent switcher is the one brand
 // colour), light+dark mobile panel, labelled menu button.
 // Surfaces/borders/shadows: Navbar.css + tokens in index.css.
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import PropTypes from "prop-types";
 import Wordmark from '../ui/Wordmark';
 import { Link, useNavigate } from "react-router-dom";
 import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai';
 import { motion, AnimatePresence } from 'framer-motion';
 import Theme from '../ui/ThemeToggle';
-import { ping } from 'ldrs';
 import './Navbar.css';
 
 const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNavbar, isDashboard }) => {
@@ -20,7 +20,6 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
-  ping.register();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,17 +54,6 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
     setIsOpen(!isOpen);
   };
 
-  const handleNavItemClick = (path) => {
-    setIsOpen(false);
-    if (isMainNavbar) {
-      const element = document.querySelector(path);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      navigate(path);
-    }
-  };
 
   return (
     <>
@@ -78,7 +66,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
             WebkitBackdropFilter: 'blur(12px)',
           }}
         >
-          <l-ping size="90" speed="2" color="grey"></l-ping>
+          <span aria-hidden="true" className="block h-[90px] w-[90px] animate-spin rounded-full border-4 border-white/20 border-t-white/70 motion-reduce:animate-none" />
         </div>
       )}
 
@@ -193,6 +181,22 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
       </header>
     </>
   );
+};
+
+Navbar.propTypes = {
+  navItems: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      ref: PropTypes.string,
+      path: PropTypes.string,
+    })
+  ).isRequired,
+  buttonText: PropTypes.string.isRequired,
+  buttonPath: PropTypes.string.isRequired,
+  theme: PropTypes.oneOf(["light", "dark"]).isRequired,
+  toggleTheme: PropTypes.func.isRequired,
+  isMainNavbar: PropTypes.bool,
+  isDashboard: PropTypes.bool,
 };
 
 export default Navbar;
