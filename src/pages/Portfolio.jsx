@@ -16,7 +16,7 @@
 // - KEPT the scroll-progress bar: it is useScroll + scaleX, transform-only.
 // - Everything else (theme toggle, nav, section order) unchanged.
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Hero from '../features/portfolio/components/Hero';
 import About from '../features/portfolio/components/About';
