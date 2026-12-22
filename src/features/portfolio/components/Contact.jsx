@@ -26,7 +26,7 @@
 // - EmailJS call, form logic, alert() feedback, text and all other
 //   classes are UNCHANGED — EmailJS is Phase 4 scope, not Phase 3.
 
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Head from "../../../components/ui/Head";
 import { sendContactMessage } from "../../../services/email.js";
 import Reveal from "../../../components/ui/Reveal";
@@ -38,7 +38,7 @@ import Wordmark from "../../../components/ui/Wordmark";
 const contactSocialClass =
   "grid h-11 w-11 place-items-center rounded-full border border-black/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.03] shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-gray-600 dark:text-gray-300 transition-[transform,color,border-color,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[var(--accent-mid)] hover:bg-[var(--accent-soft-bg)] hover:text-[var(--accent-text-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]";
 
-const ContactForm = ({ theme }) => {
+const ContactForm = () => {
   const [formData, setFormData] = useState({
     name1: "",
     emailFrom: "",
@@ -116,7 +116,7 @@ const ContactForm = ({ theme }) => {
             </span>
 
             <div className="relative">
-              <h3 className="text-[1.75rem] font-semibold tracking-tight text-gray-900 dark:text-white">Let's Connect</h3>
+              <h3 className="text-[1.75rem] font-semibold tracking-tight text-gray-900 dark:text-white">Let&rsquo;s Connect</h3>
               <p className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-black/[0.07] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] px-3.5 py-1.5 text-[13px] font-medium text-gray-600 dark:text-gray-300">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
                 Available for Freelance &amp; Remote Work
