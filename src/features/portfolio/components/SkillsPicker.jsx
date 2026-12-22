@@ -20,8 +20,9 @@
 // motion), aria-pressed chips, aria-live counter, undo/reset,
 // existing skills only via props, readable About list untouched.
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import PropTypes from "prop-types";
 
 const TRAY_CAPACITY = 6;
 
@@ -148,3 +149,7 @@ export default function SkillsPicker({ skills }) {
     </div>
   );
 }
+
+SkillsPicker.propTypes = {
+  skills: PropTypes.arrayOf(PropTypes.string).isRequired,
+};

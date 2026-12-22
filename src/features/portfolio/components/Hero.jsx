@@ -64,7 +64,7 @@
 // accent recolor + persistence, static role line (no typewriter),
 // reduced-motion paths, all wording/links unchanged.
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Profile from '../../../assets/Profile.png';
 import Resume from '../../../assets/Zeeshan_Resume(Updated).pdf';
 import Reveal from '../../../components/ui/Reveal';
@@ -79,6 +79,7 @@ import {
 } from 'framer-motion';
 import { FaPaperPlane, FaDownload, FaArrowRight } from 'react-icons/fa';
 import TechMarquee from './TechMarquee';
+import PropTypes from "prop-types";
 
 const ACCENTS = [
   { id: 'indigo', label: 'Indigo accent', dot: '#4338ca' },
@@ -144,6 +145,10 @@ const InkMesh = ({ active }) => (
   </div>
 );
 
+InkMesh.propTypes = {
+  active: PropTypes.bool.isRequired,
+};
+
 /* Magnetic CTA (v13): the anchor leans a few px toward the cursor
    on a spring and settles back on leave. Only on hover-capable,
    fine-pointer devices and only when motion is allowed — touch
@@ -201,6 +206,11 @@ const MagneticAnchor = ({ reduceMotion, children, ...props }) => {
       {children}
     </motion.a>
   );
+};
+
+MagneticAnchor.propTypes = {
+  reduceMotion: PropTypes.bool,
+  children: PropTypes.node.isRequired,
 };
 
 /* Hero backdrop (v20): broad accent mesh + fine grain. Static
@@ -276,6 +286,10 @@ const ScrollIndicator = ({ reduceMotion }) => (
     </span>
   </div>
 );
+
+ScrollIndicator.propTypes = {
+  reduceMotion: PropTypes.bool,
+};
 
 const Hero = ({ accent = 'indigo', setAccent }) => {
   const reduceMotion = useReducedMotion();
@@ -367,7 +381,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           {/* relative z-10 + extra name margin (v5): thrown letters
               arc upward and momentarily overlapped "I'm" (QA). */}
           <span aria-hidden="true" className="relative z-10 block text-[13px] sm:text-sm font-semibold uppercase tracking-[0.24em] text-gray-500 dark:text-gray-400 leading-tight">
-            I'm
+            I&rsquo;m
           </span>
           <SplitReveal
             text="ZEESHAN AHMAD,"
@@ -468,6 +482,11 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       </div>
     </div>
   );
+};
+
+Hero.propTypes = {
+  accent: PropTypes.oneOf(["indigo", "emerald", "rose"]),
+  setAccent: PropTypes.func.isRequired,
 };
 
 export default Hero;

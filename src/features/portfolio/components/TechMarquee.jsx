@@ -15,7 +15,8 @@
 // and the single list wraps centred — fully static, nothing
 // clipped by the overflow mask.
 
-import React from "react";
+
+import PropTypes from "prop-types";
 
 // Existing skills only (resume stack; also the About skill lists).
 const TECH = [
@@ -84,6 +85,10 @@ const TechList = ({ duplicate = false }) => (
     ))}
   </ul>
 );
+
+TechList.propTypes = {
+  duplicate: PropTypes.bool,
+};
 
 const TechMarquee = () => (
   <div className="tm-root w-full border-y border-black/[0.08] py-4 dark:border-white/10">
