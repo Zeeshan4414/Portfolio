@@ -22,7 +22,7 @@ const Footer = () => {
       <div className="section-shell grid grid-cols-1 gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-10 md:py-16">
 
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
-          <img src={logo} alt="Zeeshan" className="h-20 md:h-24 w-auto object-contain opacity-90 filter invert" />
+          <img src={logo} alt="Zeeshan" className="h-24 md:h-28 w-auto max-w-none object-contain opacity-95 filter invert" />
           <p className="mt-4 max-w-xs text-sm italic leading-relaxed text-white/55">"Coding is not just a skill, it's a way to create future solutions."</p>
         </div>
 
@@ -74,7 +74,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="section-shell py-5 text-center text-xs text-white/45 md:text-left">Copyright &copy; 2025 <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
+        <p className="section-shell py-5 pr-20 sm:pr-24 text-center text-xs text-white/45 md:text-left">Copyright &copy; {new Date().getFullYear()} <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
       </div>
     </footer>
   );

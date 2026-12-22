@@ -87,7 +87,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
           {/* Logo — height now fits inside the bar (was h-28 in an
               h-20 pill, overflowing top and bottom). */}
           <div className="flex shrink-0 items-center">
-            <img src={logo} alt="Zeeshan" className="h-14 md:h-16 w-auto object-contain dark:invert" />
+            <img src={logo} alt="Zeeshan" className="h-16 md:h-[4.5rem] w-auto max-w-none object-contain dark:invert" />
           </div>
 
           {/* Desktop Menu */}
