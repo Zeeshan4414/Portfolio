@@ -131,7 +131,7 @@ const ContactForm = ({ theme }) => {
                 <div>
                   <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Location</p>
                   <span className="text-[15px] font-semibold text-gray-800 dark:text-gray-100">
-                    Lahore, Punjab, Pakistan
+                    Punjab, Pakistan
                   </span>
                 </div>
               </div>
