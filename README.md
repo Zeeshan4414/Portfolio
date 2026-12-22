@@ -41,7 +41,7 @@ npm run dev            # http://localhost:3000
 | --- | --- |
 | `VITE_EMAILJS_SERVICE_ID` | EmailJS service ID |
 | `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template ID |
-| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key (never the private key) |
 
 Set the same variables in Vercel for Production and Preview.
 `VITE_*` values are embedded at build time; protect the EmailJS
