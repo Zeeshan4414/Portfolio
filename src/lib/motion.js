@@ -147,7 +147,10 @@ export const throwInSmall = {
   },
 };
 
-// --- Phase 3.5 v8: paint thrown FROM THE FRONT, readable ----------
+// --- Phase 3.5 v8/v10: paint thrown FROM THE FRONT, readable ---
+// v10: splash is the real paint-splash.webp asset (droplets/drips
+// baked in), start scale retuned 3.2 -> 2.8 desktop / 2.2 mobile
+// for the larger settled size (620px / <=340px, see Head.jsx).
 // User correction 2026-12-22: throw colour from the FRONT side,
 // self-made splash, colours matching the previous multicolour
 // image. v7 QA: sequencing read, but the throw was too fast/small
@@ -156,9 +159,9 @@ export const throwInSmall = {
 // shrinking away to the wall, then splat. x stays 0 throughout.
 //
 // Timeline (desktop, total 1.75s shared with headingFall):
-//  0.00s  scale 3.20, y +72, rotate -8, blur 10px, opacity 0
+//  0.00s  scale 2.80, y +72, rotate -8, blur 10px, opacity 0
 //         (paint right in front of the viewer, low in frame)
-//  0.25s  scale 2.25, y +40, blur 6px — flying away, shrinking
+//  0.25s  scale 2.00, y +40, blur 6px — flying away, shrinking
 //  0.50s  IMPACT: scaleX 1.38 / scaleY 0.76 spread squash,
 //         blur 0; multicolour droplets burst (delay 0.50)
 //  0.66s  recoil scaleX 0.94 / scaleY 1.08
@@ -168,13 +171,13 @@ export const throwInSmall = {
 // Blur is filter-only, <0.5s, one element: the depth cue.
 
 export const paintThrow = {
-  hidden: { x: 0, y: 72, rotate: -8, scaleX: 3.2, scaleY: 3.2, opacity: 0, filter: "blur(10px)" },
+  hidden: { x: 0, y: 72, rotate: -8, scaleX: 2.8, scaleY: 2.8, opacity: 0, filter: "blur(10px)" },
   visible: {
     x: [0, 0, 0, 0, 0, 0, 0, 0],
     y: [72, 40, 3, -4, 0, 0, 4, 0],
     rotate: [-8, -4, 2, -1.2, 0, 0, 0, 0],
-    scaleX: [3.2, 2.25, 1.38, 0.94, 1, 1, 1.09, 1],
-    scaleY: [3.2, 2.25, 0.76, 1.08, 1, 1, 0.92, 1],
+    scaleX: [2.8, 2.0, 1.38, 0.94, 1, 1, 1.09, 1],
+    scaleY: [2.8, 2.0, 0.76, 1.08, 1, 1, 0.92, 1],
     opacity: [0, 1, 1, 1, 1, 1, 1, 1],
     filter: ["blur(10px)", "blur(6px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
@@ -185,16 +188,16 @@ export const paintThrow = {
   },
 };
 
-// Mobile (<640px): same front throw, start scale 2.30 so the
+// Mobile (<640px): same front throw, start scale 2.20 so the
 // near-camera paint fills but never swallows a 360-390px screen.
 export const paintThrowSmall = {
-  hidden: { x: 0, y: 54, rotate: -7, scaleX: 2.3, scaleY: 2.3, opacity: 0, filter: "blur(8px)" },
+  hidden: { x: 0, y: 54, rotate: -7, scaleX: 2.2, scaleY: 2.2, opacity: 0, filter: "blur(8px)" },
   visible: {
     x: [0, 0, 0, 0, 0, 0, 0, 0],
     y: [54, 30, 3, -3, 0, 0, 3, 0],
     rotate: [-7, -3.5, 1.6, -1, 0, 0, 0, 0],
-    scaleX: [2.3, 1.72, 1.34, 0.95, 1, 1, 1.08, 1],
-    scaleY: [2.3, 1.72, 0.79, 1.06, 1, 1, 0.93, 1],
+    scaleX: [2.2, 1.62, 1.34, 0.95, 1, 1, 1.08, 1],
+    scaleY: [2.2, 1.62, 0.79, 1.06, 1, 1, 0.93, 1],
     opacity: [0, 1, 1, 1, 1, 1, 1, 1],
     filter: ["blur(8px)", "blur(4px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
@@ -242,45 +245,6 @@ export const headingFallSmall = {
   },
 };
 
-// Multicolour droplet burst at impact (0.50s desktop; mobile
-// impact 0.45s — droplets use 0.48s as the shared compromise).
-// Larger vectors than v7 so the burst reads at the bigger splash
-// size. Custom prop = index; colours assigned in Head.jsx.
-// v9: vectors contained within the 560x300 splash bounds.
-const DROPLET_VECTORS = [
-  [-150, -56], [-96, -88], [-38, -104], [42, -100], [104, -76], [152, -44],
-  [-132, 8], [136, 2],
-];
-export const paintDroplet = {
-  hidden: { x: 0, y: 0, scale: 0, opacity: 0 },
-  visible: (i) => {
-    const [dx, dy] = DROPLET_VECTORS[i % DROPLET_VECTORS.length];
-    return {
-      x: [0, dx * 0.72, dx],
-      y: [0, dy, dy + 56],
-      scale: [0, 1, 0.55],
-      opacity: [0, 1, 0],
-      transition: {
-        duration: 0.72,
-        delay: 0.48,
-        times: [0, 0.45, 1],
-        ease: ["easeOut", "easeIn"],
-      },
-    };
-  },
-};
-
-// Paint drips elongate after the splat settles (~0.85s).
-export const paintDrip = {
-  hidden: { scaleY: 0, opacity: 0 },
-  visible: (delay = 0) => ({
-    scaleY: [0, 1.08, 1],
-    opacity: [0, 1, 1],
-    transition: {
-      duration: 0.6,
-      delay: 0.85 + delay,
-      times: [0, 0.75, 1],
-      ease: ["easeIn", "easeOut"],
-    },
-  }),
-};
+// v10: paintDroplet / paintDrip variants removed — droplets and
+// drips are baked into paint-splash.webp; an extra burst layer on
+// top of the real asset would look doubled/fake.
