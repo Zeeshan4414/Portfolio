@@ -6,9 +6,10 @@
 // developer portfolio. The paint identity stays, used modernly:
 //   - clean script heading in accent-aware gradient ink
 //     (.ink-heading in index.css, readable light + dark);
-//   - a hand-drawn paint-stroke underline (SVG path, multicolour
-//     gradient in the old splash colours: lime -> orange ->
-//     magenta -> purple -> cyan) that draws in after the heading;
+//   - a hand-drawn paint-stroke underline (SVG path, accent-aware
+//     gradient: accent ink -> violet -> magenta paint tail)
+//     that draws in after the heading; v14: rainbow retired so
+//     the stroke reinforces the chosen accent identity.
 //   - one small paint droplet that pops at the stroke's end.
 // Choreography ~1.1s: heading rises blur-to-sharp (0.65s),
 // stroke draws (0.35s delay, 0.7s), droplet pops (~0.95s).
@@ -45,11 +46,10 @@ const PaintStroke = ({ phase, gradientId }) => (
   >
     <defs>
       <linearGradient id={gradientId} x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#84cc16" />
-        <stop offset="28%" stopColor="#f97316" />
-        <stop offset="52%" stopColor="#ec4899" />
-        <stop offset="76%" stopColor="#8b5cf6" />
-        <stop offset="100%" stopColor="#06b6d4" />
+        <stop offset="0%" stopColor="var(--accent-text-color)" />
+        <stop offset="45%" stopColor="var(--accent-mid)" />
+        <stop offset="78%" stopColor="#8b5cf6" />
+        <stop offset="100%" stopColor="#ec4899" />
       </linearGradient>
     </defs>
     {/* Slight hand-drawn arc, tapered feel via round cap. */}
@@ -67,7 +67,7 @@ const PaintStroke = ({ phase, gradientId }) => (
       cx="238"
       cy="5"
       r="3.2"
-      fill="#06b6d4"
+      fill="#ec4899"
       style={{ originX: "238px", originY: "5px" }}
       variants={dropletPop}
       initial="hidden"
@@ -118,7 +118,7 @@ const Head = ({ name }) => {
   }, [phase]);
 
   const root =
-    "head relative w-full flex flex-col items-center text-center px-4 mb-10 md:mb-12";
+    "head relative w-full flex flex-col items-center text-center px-4 mb-8 md:mb-10";
 
   if (reduceMotion) {
     return (
