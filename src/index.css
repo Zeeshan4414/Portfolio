@@ -149,28 +149,47 @@ html.dark { --accent-ring-offset: #030712; }
     0 0 0 4px var(--accent-strong);
 }
 
-/* v8: heading is SOLID near-black (light) / white (dark) so the
-   script reads over multicolour paint in every accent. Contrast
-   vs every paint colour: light >= 4.19:1, dark >= 5.02:1
-   (table in PHASE3-5-V8-CHANGES.md). Soft shadow lifts it off
-   the paint without a halo look. */
-:root { --heading-on-paint: #111827; --heading-paint-shadow: rgba(255,255,255,0.55); }
-html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55); }
+/* v11 hierarchy: heading is the hero, paint supports. Solid
+   near-black (light) / white (dark) script + two-layer shadow
+   (tight contact + soft lift) reads over the magenta/purple/
+   cyan core in every accent. Paint itself is calmed a step —
+   opacity/saturation tokens below — vivid, not neon, and in
+   dark mode slightly desaturated so it sits in the page
+   instead of glowing off it. Accent switcher still drives
+   hero/buttons/cards; the multicolour paint is the one
+   deliberate exception (previous-image colours, user spec). */
+:root {
+  --heading-on-paint: #111827;
+  --heading-paint-shadow: rgba(255,255,255,0.65);
+  --paint-opacity: 0.96;
+  --paint-saturate: 0.98;
+}
+html.dark {
+  --heading-on-paint: #ffffff;
+  --heading-paint-shadow: rgba(0,0,0,0.65);
+  --paint-opacity: 0.92;
+  --paint-saturate: 0.9;
+}
 .head h2 {
   color: var(--heading-on-paint);
-  text-shadow: 0 2px 10px var(--heading-paint-shadow);
+  text-shadow:
+    0 1px 2px var(--heading-paint-shadow),
+    0 3px 14px var(--heading-paint-shadow);
   transition: color 0.5s ease;
 }
+.head-paint {
+  opacity: var(--paint-opacity);
+  filter: saturate(var(--paint-saturate));
+}
 
-/* Phase 3.5 v10 anchor clearance: the Head wrapper now RESERVES
-   the full splash height in flow (620x281px desktop, <=340x154px
-   mobile, aspect 1000/453), so the splash no longer extends
-   above the heading box into the navbar zone. Margin only needs
-   navbar (~90px worst case) + gap: 7.5rem = 120px clears it by
-   ~30px even with zero section top padding. (v8/v9 needed
-   13.5/15rem because the splash was absolutely centred on a
-   ~77px heading box and stuck out ~112px above it.)
-   #home keeps the smaller margin: no splash heading at the top. */
+/* Phase 3.5 v11 anchor clearance: Head box is 160px mobile /
+   220px desktop in flow, pulled up by -my-8/-my-10 (-32/-40px)
+   into section whitespace. Splash top therefore sits 32/40px
+   above the section box top. Margin = navbar (~90px worst
+   case) + negative-margin pull + breathing gap:
+   mobile 8.5rem=136px -> splash top at 104px, ~14px clear;
+   desktop 9rem=144px -> splash top at 104px, clear of the
+   ~72-90px navbar. #home keeps the smaller margin. */
 #home {
   scroll-margin-top: 6.5rem;
 }
@@ -180,7 +199,7 @@ html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55
 #services,
 #projects,
 #contact {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: 8.5rem;
 }
 
 @media (min-width: 768px) {
@@ -189,10 +208,6 @@ html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55
   #services,
   #projects,
   #contact {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 9rem;
   }
 }
-
-/* Phase 3.5 v10: --paint-* palette removed — splash is now the
-   real paint-splash.webp asset; heading contrast colours above
-   (--heading-on-paint) are unchanged and verified on composites. */
