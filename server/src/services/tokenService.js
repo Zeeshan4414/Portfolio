@@ -87,6 +87,7 @@ export function refreshCookieOptions() {
   };
 }
 export function clearCookieOptions() {
-  const { maxAge, ...options } = refreshCookieOptions();
+  const options = { ...refreshCookieOptions() };
+  delete options.maxAge;
   return options;
 }
