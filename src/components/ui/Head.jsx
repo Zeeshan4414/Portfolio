@@ -7,7 +7,7 @@
 //   - clean script heading in accent-aware gradient ink
 //     (.ink-heading in index.css, readable light + dark);
 //   - a hand-drawn paint-stroke underline (SVG path, accent-aware
-//     gradient: accent ink -> violet -> magenta paint tail)
+//     gradient: accent ink -> accent mid, single-accent, v16
 //     that draws in after the heading; v14: rainbow retired so
 //     the stroke reinforces the chosen accent identity.
 //   - one small paint droplet that pops at the stroke's end.
@@ -51,8 +51,7 @@ const PaintStroke = ({ phase, gradientId }) => (
     <defs>
       <linearGradient id={gradientId} x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stopColor="var(--accent-text-color)" />
-        <stop offset="70%" stopColor="var(--accent-mid)" />
-        <stop offset="100%" stopColor="#ec4899" stopOpacity="0.85" />
+        <stop offset="100%" stopColor="var(--accent-mid)" />
       </linearGradient>
     </defs>
     {/* Slight hand-drawn arc, tapered feel via round cap. */}
@@ -70,7 +69,7 @@ const PaintStroke = ({ phase, gradientId }) => (
       cx="238"
       cy="5"
       r="2.6"
-      fill="#ec4899"
+      fill="var(--accent-mid)"
       fillOpacity="0.9"
       style={{ originX: "238px", originY: "5px" }}
       variants={dropletPop}
