@@ -7,7 +7,7 @@
 // social buttons with labels, refined copyright bar.
 import React from 'react';
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa';
-import logo from '../../assets/Logo.png';
+import Wordmark from '../ui/Wordmark';
 
 const linkClass =
   'text-sm text-white/65 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)]';
@@ -22,8 +22,8 @@ const Footer = () => {
       <div className="section-shell grid grid-cols-1 gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-10 md:py-16">
 
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
-          <img src={logo} alt="Zeeshan" className="h-24 md:h-28 w-auto max-w-none object-contain opacity-95 filter invert" />
-          <p className="mt-4 max-w-xs text-sm italic leading-relaxed text-white/55">"Coding is not just a skill, it's a way to create future solutions."</p>
+          <Wordmark size="lg" tone="dark" />
+          <p className="mt-5 max-w-xs text-sm italic leading-relaxed text-white/55">"Coding is not just a skill, it's a way to create future solutions."</p>
         </div>
 
         <div className="flex flex-col items-center md:items-start md:pt-2">

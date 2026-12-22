@@ -7,7 +7,7 @@
 // colour), light+dark mobile panel, labelled menu button.
 // Surfaces/borders/shadows: Navbar.css + tokens in index.css.
 import React, { useState, useEffect } from "react";
-import logo from '../../assets/Logo.png';
+import Wordmark from '../ui/Wordmark';
 import { Link, useNavigate } from "react-router-dom";
 import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -84,10 +84,10 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
 
       <header className="sticky top-3 md:top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
         <nav className={`premium-nav ${scrolled ? 'is-scrolled' : ''} mx-auto flex h-16 md:h-[4.5rem] w-full items-center justify-between px-4 sm:px-5 md:px-6 ${isDashboard ? 'max-w-full' : 'max-w-6xl'}`}>
-          {/* Logo — height now fits inside the bar (was h-28 in an
-              h-20 pill, overflowing top and bottom). */}
+          {/* v17: CSS wordmark replaces Logo.png (QA: tiny/mush
+              at every size — baked-in asset padding). */}
           <div className="flex shrink-0 items-center">
-            <img src={logo} alt="Zeeshan" className="h-16 md:h-[4.5rem] w-auto max-w-none object-contain dark:invert" />
+            <Wordmark />
           </div>
 
           {/* Desktop Menu */}
