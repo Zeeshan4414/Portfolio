@@ -1,11 +1,9 @@
-import { useState } from 'react';
+import { useSection } from '../hooks/useSection.js';
 import { motion } from 'framer-motion';
 import { FaPlus, FaTrash, FaSave, FaBuilding, FaUserTie, FaCalendarAlt, FaParagraph } from 'react-icons/fa';
 
 const Experience = () => {
-  const [experiences, setExperiences] = useState([
-    { company: "", role: "", duration: "", description: "" }
-  ]);
+  const { data: experiences, setData: setExperiences, status, message, save, busy } = useSection('experience', [{ company: "", role: "", duration: "", description: "" }], (s) => s.map((x) => ({ company: '', role: '', duration: '', ...x, description: Array.isArray(x.description) ? x.description.join('\n') : (x.description || '') })));
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
@@ -23,10 +21,7 @@ const Experience = () => {
     setExperiences(newExperiences);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Experiences Data:', experiences);
-  };
+  const handleSubmit = (e) => { e.preventDefault(); save(experiences.map((x) => ({ ...x, description: x.description.split('\n').map((s) => s.trim()).filter(Boolean) }))); };
 
   return (
     <motion.div
@@ -145,11 +140,16 @@ const Experience = () => {
             <span>Add Experience</span>
           </button>
 
+        {message && (
+          <p role={status === 'error' ? 'alert' : 'status'} className="text-sm" style={{ color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
+        )}
+        {status === 'loading' && <p role="status" className="text-sm opacity-70">Loading saved content…</p>}
           {/* Submit Save */}
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
+            disabled={busy}
             className="admin-btn-primary"
           >
             <FaSave size={14} />

@@ -1,15 +1,13 @@
-import { useState } from 'react';
+import { useSection } from '../hooks/useSection.js';
 import { motion } from 'framer-motion';
 import { FaUser, FaBriefcase, FaGlobe, FaFileAlt, FaCamera, FaSave } from 'react-icons/fa';
 
 const Home = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    work: '',
-    country: '',
-    description: '',
-    profilePhoto: null,
-  });
+  const { data: formData, setData: setFormData, status, message, save, busy } = useSection(
+    'hero',
+    { name: '', work: '', country: '', description: '', profilePhoto: null },
+    (s, init) => ({ ...init, name: s.name || '', work: s.work || s.role || '', country: s.country || s.location || '', description: s.description || s.tagline || '' }),
+  );
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -22,7 +20,11 @@ const Home = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Form Data:', formData);
+    // Photo upload has no storage backend yet: the file is not sent,
+    // the bundled portrait stays. Text fields publish to the hero.
+    const { profilePhoto, ...rest } = formData;
+    void profilePhoto;
+    save(rest);
   };
 
   return (
@@ -133,12 +135,17 @@ const Home = () => {
           </div>
         </div>
 
+        {message && (
+          <p role={status === 'error' ? 'alert' : 'status'} className="text-sm" style={{ color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
+        )}
+        {status === 'loading' && <p role="status" className="text-sm opacity-70">Loading saved content…</p>}
         {/* Save Button */}
         <div className="pt-4 flex justify-end">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
+            disabled={busy}
             className="admin-btn-primary"
           >
             <FaSave size={14} />
