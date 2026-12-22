@@ -4,8 +4,7 @@
 // inline error instead of alert()). Split layout: accent brand
 // panel with the generated Z logo (desktop), glass form card.
 import { useState } from 'react';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '../../../services/firebase';
+import { useAuth } from '../auth-context.js';
 import { useNavigate } from 'react-router-dom';
 import { FaEnvelope, FaLock, FaSignInAlt, FaExclamationCircle } from "react-icons/fa";
 import { motion } from "framer-motion";
@@ -20,6 +19,7 @@ const Admin = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { login } = useAuth();
   const { theme, toggleTheme } = useAdminTheme();
 
   const handleSubmit = (e) => {
@@ -27,15 +27,9 @@ const Admin = () => {
     setLoading(true);
     setError("");
 
-    signInWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        console.log(userCredential);
-        navigate('/Admin/Dashboard/Home');
-      })
-      .catch((error) => {
-        console.log(error);
-        setError("Incorrect! Please Enter Correct Email and Password.");
-      })
+    login(email, password)
+      .then(() => navigate('/Admin/Dashboard/Home'))
+      .catch(() => setError("Incorrect! Please Enter Correct Email and Password."))
       .finally(() => {
         setLoading(false);
       });
