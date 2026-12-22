@@ -115,18 +115,24 @@ export const idleShadow = {
 export const paintThrow = {
   hidden: { x: 0, y: 48, rotate: -6, scaleX: 2.4, scaleY: 2.4, opacity: 0, filter: "blur(8px)" },
   visible: {
-    x: [0, 0, 0, 0, 0, 0, 0, 0],
-    y: [48, 26, 2, -3, 0, 0, 3, 0],
-    rotate: [-6, -3, 1.6, -1, 0, 0, 0, 0],
-    scaleX: [2.4, 1.78, 1.32, 0.95, 1, 1, 1.07, 1],
-    scaleY: [2.4, 1.78, 0.8, 1.06, 1, 1, 0.94, 1],
-    opacity: [0, 1, 1, 1, 1, 1, 1, 1],
-    filter: ["blur(8px)", "blur(4px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
+    x: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    y: [48, 26, 2, -3, 0, 0, 3, 0, 0],
+    rotate: [-6, -3, 1.6, -1, 0, 0, 0, 0, 0],
+    scaleX: [2.4, 1.78, 1.32, 0.95, 1, 1, 1.07, 1, 1],
+    scaleY: [2.4, 1.78, 0.8, 1.06, 1, 1, 0.94, 1, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1],
+    filter: ["blur(8px)", "blur(4px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
       duration: 1.35,
-      times: [0, 0.15, 0.28, 0.38, 0.46, 0.78, 0.83, 0.93],
-      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+      times: [0, 0.15, 0.28, 0.38, 0.46, 0.78, 0.83, 0.93, 1],
+      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut", "linear"],
     },
+  },
+  // v12 hard failsafe target: final values, instant.
+  settled: {
+    x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.01 },
   },
 };
 
@@ -135,18 +141,23 @@ export const paintThrow = {
 export const paintThrowSmall = {
   hidden: { x: 0, y: 38, rotate: -5, scaleX: 1.95, scaleY: 1.95, opacity: 0, filter: "blur(7px)" },
   visible: {
-    x: [0, 0, 0, 0, 0, 0, 0, 0],
-    y: [38, 20, 2, -2, 0, 0, 2, 0],
-    rotate: [-5, -2.5, 1.3, -0.8, 0, 0, 0, 0],
-    scaleX: [1.95, 1.5, 1.29, 0.96, 1, 1, 1.06, 1],
-    scaleY: [1.95, 1.5, 0.82, 1.05, 1, 1, 0.95, 1],
-    opacity: [0, 1, 1, 1, 1, 1, 1, 1],
-    filter: ["blur(7px)", "blur(3px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
+    x: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    y: [38, 20, 2, -2, 0, 0, 2, 0, 0],
+    rotate: [-5, -2.5, 1.3, -0.8, 0, 0, 0, 0, 0],
+    scaleX: [1.95, 1.5, 1.29, 0.96, 1, 1, 1.06, 1, 1],
+    scaleY: [1.95, 1.5, 0.82, 1.05, 1, 1, 0.95, 1, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1],
+    filter: ["blur(7px)", "blur(3px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
       duration: 1.25,
-      times: [0, 0.16, 0.29, 0.39, 0.47, 0.78, 0.83, 0.93],
-      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+      times: [0, 0.16, 0.29, 0.39, 0.47, 0.78, 0.83, 0.93, 1],
+      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut", "linear"],
     },
+  },
+  settled: {
+    x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.01 },
   },
 };
 
@@ -167,6 +178,10 @@ export const headingFall = {
       ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
     },
   },
+  settled: {
+    y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1,
+    transition: { duration: 0.01 },
+  },
 };
 
 export const headingFallSmall = {
@@ -182,5 +197,9 @@ export const headingFallSmall = {
       times: [0, 0.54, 0.78, 0.87, 0.94, 0.98, 1],
       ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
     },
+  },
+  settled: {
+    y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1,
+    transition: { duration: 0.01 },
   },
 };
