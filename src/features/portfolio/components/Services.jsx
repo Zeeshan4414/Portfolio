@@ -41,9 +41,9 @@ const Services = () => {
           <div
             key={card.id}
             className="group relative flex flex-col w-full max-w-[360px] h-[21rem]
-              bg-white/60 dark:bg-black/30 backdrop-blur-lg
+              bg-white/80 dark:bg-black/50
               border border-black/10 dark:border-white/10
-              rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02]"
+              rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-md transition-transform duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02]"
           >
             {/* Ambient Background Glow on Hover */}
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />

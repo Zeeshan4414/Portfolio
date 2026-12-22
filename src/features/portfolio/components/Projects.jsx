@@ -3,10 +3,11 @@
 // so it is clearly visible; no card content changed.
 // Base: Phase 3 reconciled Projects.jsx (Phase 2 + Phase 3 kept in
 // full: screenshots, outcome lines, tags, dual links, h3 titles).
-// Phase 3.5 (Lift 4 landing spot): a small accent marker above the
-// grid that the travelling hero avatar hands over to. Decorative only
+// Phase 3.5: a small accent marker above the grid. Decorative only
 // (aria-hidden), transform/opacity via Reveal, accent colour follows
-// the Lift 2 switcher. No card content changed.
+// the Lift 2 switcher. (v3: hero avatar no longer travels here —
+// QA showed it covering text; marker stays as a quiet accent rule.)
+// No card content changed.
 // Original reconciliation notes:
 // Prepared 2026-12-11 after PR #2 (Phase 2) was created.
 // Base: Phase 2 Projects.jsx (PR #2, feature/phase-2-projects) + Phase 3 motion changes.
@@ -38,10 +39,9 @@ const Projects = () => {
     <div className="mt-32 flex flex-col justify-center items-center mb-20 px-4" id="projects">
       <Head name="My Projects" width="md:w-[460px]" />
 
-      {/* Lift 4 landing marker: hero avatar shrinks/travels away as you
-          scroll here; this accent dot + rule is where it hands over.
-          Decorative, so aria-hidden; Reveal is transform/opacity only
-          and renders plainly under reduced motion. */}
+      {/* Accent marker above the grid. Decorative, so aria-hidden;
+          Reveal is transform/opacity only and renders plainly under
+          reduced motion. */}
       <Reveal className="mt-8 flex items-center gap-3">
         <span className="accent-bg block w-3 h-3 rounded-full" />
         <span className="accent-bg block h-0.5 w-16 rounded-full opacity-60" />
@@ -56,8 +56,8 @@ const Projects = () => {
             key={project.id}
             className="group relative flex flex-col w-full max-w-[360px]
               rounded-3xl border border-black/10 dark:border-white/10
-              bg-white/60 dark:bg-black/35 backdrop-blur-lg shadow-md
-              transition-all duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02] overflow-hidden"
+              bg-white/80 dark:bg-black/50 shadow-md
+              transition-transform duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02] overflow-hidden"
           >
             {/* Project screenshot (placeholder until a real screenshot is supplied) */}
             <img

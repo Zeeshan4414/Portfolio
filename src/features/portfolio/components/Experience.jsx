@@ -1,4 +1,4 @@
-// Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Phase 3.5 v6 — flicker fix (see card comment). Phase 3 base (PREPARATION ONLY, not applied, nothing pushed).
 // Source: main @ e2df5c36, src/features/portfolio/components/Experience.jsx.
 // Changes vs main:
 // - Deleted the infinite timeline-node pulse: the motion.div with
@@ -74,11 +74,16 @@ const Experience = () => {
               </div>
 
               {/* Company Card Content */}
+              {/* v6 anti-flicker: Reveal animates ONLY this layout
+                  wrapper. The visual card is a plain inner div —
+                  previously the card itself carried transition-all
+                  + backdrop-blur, so CSS transitioned every
+                  framer-motion transform frame and blur repainted
+                  each frame: the visible flicker. */}
               <Reveal
-                className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] p-6 rounded-3xl
-                  bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10
-                  backdrop-blur-lg shadow-xl relative transition-all duration-300 hover:-translate-y-1`}
+                className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] relative`}
               >
+              <div className="p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 shadow-xl transition-transform duration-300 hover:-translate-y-1">
                 {/* Micro Briefcase Icon */}
                 <div className="flex items-center gap-2 mb-3 text-xs tracking-widest font-mono font-semibold text-yellow-500 dark:text-yellow-400">
                   <FaBriefcase />
@@ -99,6 +104,7 @@ const Experience = () => {
                     </li>
                   ))}
                 </ul>
+              </div>
               </Reveal>
             </div>
           );
