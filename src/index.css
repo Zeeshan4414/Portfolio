@@ -149,47 +149,49 @@ html.dark { --accent-ring-offset: #030712; }
     0 0 0 4px var(--accent-strong);
 }
 
-/* v11 hierarchy: heading is the hero, paint supports. Solid
-   near-black (light) / white (dark) script + two-layer shadow
-   (tight contact + soft lift) reads over the magenta/purple/
-   cyan core in every accent. Paint itself is calmed a step —
-   opacity/saturation tokens below — vivid, not neon, and in
-   dark mode slightly desaturated so it sits in the page
-   instead of glowing off it. Accent switcher still drives
-   hero/buttons/cards; the multicolour paint is the one
-   deliberate exception (previous-image colours, user spec). */
-:root {
-  --heading-on-paint: #111827;
-  --heading-paint-shadow: rgba(255,255,255,0.65);
-  --paint-opacity: 0.96;
-  --paint-saturate: 0.98;
-}
-html.dark {
-  --heading-on-paint: #ffffff;
-  --heading-paint-shadow: rgba(0,0,0,0.65);
-  --paint-opacity: 0.92;
-  --paint-saturate: 0.9;
-}
-.head h2 {
-  color: var(--heading-on-paint);
-  text-shadow:
-    0 1px 2px var(--heading-paint-shadow),
-    0 3px 14px var(--heading-paint-shadow);
-  transition: color 0.5s ease;
-}
-.head-paint {
-  opacity: var(--paint-opacity);
-  filter: saturate(var(--paint-saturate));
+/* v13 "Ink & Interface" heading: accent-aware gradient ink
+   script. --accent-text-color is theme-aware (dark enough on
+   white, light step on dark) so the gradient stays readable
+   in both themes and follows the accent switcher; the magenta
+   tail is the paint identity hint. Large display text (64px
+   desktop / 43px mobile). */
+.ink-heading {
+  background-image: linear-gradient(
+    92deg,
+    var(--accent-text-color) 0%,
+    var(--accent-mid) 58%,
+    #ec4899 115%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Kalam descenders/ascenders must not clip: padding inside
+     the clip box, pulled back by negative margin. */
+  padding: 0.08em 0.12em;
+  margin: -0.08em -0.12em;
 }
 
-/* Phase 3.5 v11 anchor clearance: Head box is 160px mobile /
-   220px desktop in flow, pulled up by -my-8/-my-10 (-32/-40px)
-   into section whitespace. Splash top therefore sits 32/40px
-   above the section box top. Margin = navbar (~90px worst
-   case) + negative-margin pull + breathing gap:
-   mobile 8.5rem=136px -> splash top at 104px, ~14px clear;
-   desktop 9rem=144px -> splash top at 104px, clear of the
-   ~72-90px navbar. #home keeps the smaller margin. */
+/* v13 chrome micro-polish (Navbar/Footer source not in this
+   bundle, so safe element selectors only): nav link underline
+   sweep. Background-size trick, no layout shift, colour only
+   under reduced motion via the Phase 3 baseline. If Navbar
+   renders no <nav>, this is inert. */
+nav a {
+  background-image: linear-gradient(var(--accent-mid), var(--accent-mid));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+}
+nav a:hover,
+nav a:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* v13 anchor clearance: heading block is in normal flow (no
+   negative margins, no splash box). Margin = navbar (~90px
+   worst case) + breathing gap: 7rem mobile / 7.5rem desktop.
+   #home keeps the smaller margin. */
 #home {
   scroll-margin-top: 6.5rem;
 }
@@ -199,7 +201,7 @@ html.dark {
 #services,
 #projects,
 #contact {
-  scroll-margin-top: 8.5rem;
+  scroll-margin-top: 7rem;
 }
 
 @media (min-width: 768px) {
@@ -208,6 +210,6 @@ html.dark {
   #services,
   #projects,
   #contact {
-    scroll-margin-top: 9rem;
+    scroll-margin-top: 7.5rem;
   }
 }
