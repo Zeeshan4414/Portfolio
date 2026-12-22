@@ -49,6 +49,35 @@ const Portfolio = () => {
     localStorage.setItem('accent', accent);
   }, [accent]);
 
+  // Phase 3.5 v5: fresh load at /#services (etc.) stayed at the hero
+  // because the browser tries the anchor before React renders the
+  // sections, so the target does not exist yet. After mount, if the
+  // hash names a known section, jump to it once. scrollIntoView
+  // honours the CSS scroll-margin-top, so the heading + splash land
+  // clear of the sticky navbar. Instant behaviour: no smooth-scroll
+  // journey from the hero on first load (also correct for
+  // reduced-motion). No hash / unknown hash: untouched, normal load.
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '');
+    const sections = ['about', 'experience', 'services', 'projects', 'contact'];
+    if (!sections.includes(id)) return;
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+    // Double rAF: wait for first paint/layout of all sections.
+    const raf = requestAnimationFrame(() => requestAnimationFrame(jump));
+    // Late layout (fonts/images) can shift the target; one short
+    // correction, only while the hash still points at this section.
+    const timer = setTimeout(() => {
+      if (window.location.hash === `#${id}`) jump();
+    }, 300);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
+  }, []);
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     if (theme === 'dark') {
