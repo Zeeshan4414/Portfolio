@@ -1,22 +1,34 @@
-// Phase 3.5 v11 — senior design refinement of the paint heading.
-// v10's splash settled at 520x399px: a poster dominating every
-// section ("Its over"). The old display was an accent behind the
-// heading (caller width 300-460px, height 112-160px, ~64px
-// script). v11 restores that proportion with the real splash:
-//   - caller `width` prop respected again (300/320/460px desktop),
-//     mobile capped at min(88vw, 300px);
-//   - box height 160px mobile / 220px desktop, image object-cover
-//     centre-cropped so spikes/droplets read at the sides while
-//     the magenta->purple->cyan core sits behind the script;
-//   - negative block margins (-32/-40px) reclaim the extra height
-//     from section spacing, so effective heading rhythm is
-//     ~96px mobile / ~140px desktop — paint supports, heading leads.
-// Sequence (1.35s desktop / 1.25s mobile, see motion.js): paint
-// thrown FROM THE FRONT, splats, pause, heading falls onto it.
-// Heading hidden pre-trigger; reduced motion renders settled.
+// Phase 3.5 v12 — URGENT visibility fix for the paint heading.
+//
+// v11 QA (live, both themes/widths): no splash/heading visible
+// behind any section, blank heading zones, headings in DOM but
+// invisible after waits. Root cause: implicit variant
+// propagation — parent motion.div with initial/whileInView
+// strings but NO variants of its own, children with variants +
+// initial="hidden" (opacity 0) waiting for the parent's label
+// through intermediate plain divs and a nested component. If
+// that propagation/IO handoff fails, children stay hidden
+// forever: no explicit animate, no mount/hash check, no
+// timeout. Invisible content with no recovery path.
+//
+// v12 guarantee (content first, animation second):
+//  1. Explicit control: useRef + useInView, phase state
+//     ("hidden"|"visible"|"settled"), animate={phase} passed
+//     DIRECTLY to both animated children. No propagation.
+//  2. Mount/hash rect check: already near viewport -> trigger.
+//  3. Rect-poll failsafe (500ms, viewport +240px): covers IO
+//     failure while scrolling.
+//  4. Hard failsafe: 6s -> "settled" final values, no
+//     transition. Worst case throw skipped below fold; heading
+//     and paint NEVER left invisible.
+//  5. smallScreen initialised synchronously (no variant swap
+//     after mount resetting children).
+//  6. Paint img eager: one shared 122KB asset, cached; lazy
+//     could leave a triggered heading over empty paint.
+// v11 proportion/design/timing unchanged.
 
-import React, { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   paintThrow,
   paintThrowSmall,
@@ -25,9 +37,6 @@ import {
 } from "../../lib/motion";
 import paintSplash from "../../assets/paint-splash.webp";
 
-// Box: width from caller (md), height fixed by breakpoint. The
-// asset is 800x614; object-cover centre-crops the tall spikes so
-// the settled paint reads as a wide accent, like the old display.
 const splashBox = (width) =>
   `relative w-[min(88vw,300px)] ${width || "md:w-[400px]"} max-w-full h-[160px] md:h-[220px]`;
 
@@ -39,29 +48,31 @@ const SplashImage = () => (
     draggable="false"
     width={800}
     height={614}
-    loading="lazy"
+    loading="eager"
     decoding="async"
     className="head-paint w-full h-full object-cover object-center select-none pointer-events-none"
   />
 );
 
-const HeadingText = ({ name, variants }) => {
-  const className =
-    "origin-bottom md:text-[4rem] text-[2.7rem] leading-none font-semibold font-[kalam] text-center";
-  if (!variants) return <h2 className={className}>{name}</h2>;
-  return (
-    <motion.h2 variants={variants} initial="hidden" className={className}>
-      {name}
-    </motion.h2>
-  );
-};
+const headingClass =
+  "origin-bottom md:text-[4rem] text-[2.7rem] leading-none font-semibold font-[kalam] text-center";
 
-// `size` accepted by callers (Contact) is intentionally not a
-// prop here: sizing is driven by `width` + breakpoint height so
-// all five headings share one proportion system.
+// `size` from callers (Contact) intentionally ignored: one
+// proportion system driven by `width` + breakpoint height.
 const Head = ({ name, width }) => {
   const reduceMotion = useReducedMotion();
-  const [smallScreen, setSmallScreen] = useState(false);
+  const rootRef = useRef(null);
+  const inView = useInView(rootRef, {
+    once: true,
+    margin: "0px 0px -40px 0px",
+    amount: 0.1,
+  });
+  const [phase, setPhase] = useState("hidden");
+  const [smallScreen, setSmallScreen] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 639px)").matches
+  );
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
@@ -71,22 +82,46 @@ const Head = ({ name, width }) => {
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  useEffect(() => {
+    if (inView) setPhase((p) => (p === "hidden" ? "visible" : p));
+  }, [inView]);
+
+  useEffect(() => {
+    if (phase !== "hidden") return undefined;
+    const nearViewport = () => {
+      const el = rootRef.current;
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 0;
+      return r.bottom > -240 && r.top < vh + 240;
+    };
+    if (nearViewport()) {
+      setPhase("visible");
+      return undefined;
+    }
+    const poll = window.setInterval(() => {
+      if (nearViewport()) setPhase("visible");
+    }, 500);
+    const hard = window.setTimeout(() => setPhase("settled"), 6000);
+    return () => {
+      window.clearInterval(poll);
+      window.clearTimeout(hard);
+    };
+  }, [phase]);
+
   const box = splashBox(width);
-  // Negative margins: paint borrows section whitespace instead of
-  // pushing content down. Anchor scroll-margin in index.css is
-  // sized so the splash top still clears the sticky navbar.
   const root =
     "head relative isolate w-full overflow-x-clip flex justify-center -my-8 md:-my-10";
 
   if (reduceMotion) {
     return (
-      <div className={root}>
+      <div ref={rootRef} className={root}>
         <div className={box}>
           <div className="absolute inset-0 z-0 pointer-events-none">
             <SplashImage />
           </div>
           <div className="absolute inset-0 z-10 flex items-center justify-center px-6">
-            <HeadingText name={name} />
+            <h2 className={headingClass}>{name}</h2>
           </div>
         </div>
       </div>
@@ -94,33 +129,29 @@ const Head = ({ name, width }) => {
   }
 
   return (
-    <div className={root}>
-      <motion.div
-        className={box}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      >
-        {/* Beat 1 — paint thrown from the front, at the wall. */}
+    <div ref={rootRef} className={root}>
+      <div className={box}>
         <div className="absolute inset-0 z-0 pointer-events-none">
           <motion.div
             className="w-full h-full origin-center"
             variants={smallScreen ? paintThrowSmall : paintThrow}
             initial="hidden"
+            animate={phase}
           >
             <SplashImage />
           </motion.div>
         </div>
-
-        {/* Beat 2 — heading falls onto the paint, clipped so the
-            fall start never ghosts above the box or under navbar. */}
         <div className="absolute inset-0 z-10 overflow-hidden flex items-center justify-center px-6">
-          <HeadingText
-            name={name}
+          <motion.h2
+            className={headingClass}
             variants={smallScreen ? headingFallSmall : headingFall}
-          />
+            initial="hidden"
+            animate={phase}
+          >
+            {name}
+          </motion.h2>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };
