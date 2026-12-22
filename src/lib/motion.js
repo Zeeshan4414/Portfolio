@@ -208,9 +208,12 @@ export const paintThrowSmall = {
 // Heading falls onto the paint: held above (invisible) while the
 // paint flies and splats, then gravity drop, squash, bounce.
 export const headingFall = {
-  hidden: { y: -170, rotate: -4, scaleX: 1, scaleY: 1, opacity: 0 },
+  // v9: fully hidden pre-trigger (opacity 0 + clipped wrapper in
+  // Head.jsx, no ghost peek); fall starts at -120 inside the clip
+  // box, never under the navbar on anchor landing.
+  hidden: { y: -120, rotate: -4, scaleX: 1, scaleY: 1, opacity: 0 },
   visible: {
-    y: [-170, -170, 0, -24, 0, -8, 0],
+    y: [-120, -120, 0, -24, 0, -8, 0],
     rotate: [-4, -4, 1.5, -1, 0.5, -0.2, 0],
     scaleX: [1, 1, 1.08, 0.99, 1.03, 1, 1],
     scaleY: [1, 1, 0.82, 1.05, 0.94, 1.01, 1],
@@ -224,9 +227,9 @@ export const headingFall = {
 };
 
 export const headingFallSmall = {
-  hidden: { y: -116, rotate: -3, scaleX: 1, scaleY: 1, opacity: 0 },
+  hidden: { y: -92, rotate: -3, scaleX: 1, scaleY: 1, opacity: 0 },
   visible: {
-    y: [-116, -116, 0, -16, 0, -6, 0],
+    y: [-92, -92, 0, -16, 0, -6, 0],
     rotate: [-3, -3, 1, -0.7, 0.3, -0.1, 0],
     scaleX: [1, 1, 1.07, 0.99, 1.02, 1, 1],
     scaleY: [1, 1, 0.84, 1.04, 0.95, 1.01, 1],
@@ -243,9 +246,10 @@ export const headingFallSmall = {
 // impact 0.45s — droplets use 0.48s as the shared compromise).
 // Larger vectors than v7 so the burst reads at the bigger splash
 // size. Custom prop = index; colours assigned in Head.jsx.
+// v9: vectors contained within the 560x300 splash bounds.
 const DROPLET_VECTORS = [
-  [-168, -64], [-108, -100], [-42, -122], [48, -116], [116, -88], [172, -52],
-  [-146, 10], [150, 4],
+  [-150, -56], [-96, -88], [-38, -104], [42, -100], [104, -76], [152, -44],
+  [-132, 8], [136, 2],
 ];
 export const paintDroplet = {
   hidden: { x: 0, y: 0, scale: 0, opacity: 0 },
@@ -253,7 +257,7 @@ export const paintDroplet = {
     const [dx, dy] = DROPLET_VECTORS[i % DROPLET_VECTORS.length];
     return {
       x: [0, dx * 0.72, dx],
-      y: [0, dy, dy + 72],
+      y: [0, dy, dy + 56],
       scale: [0, 1, 0.55],
       opacity: [0, 1, 0],
       transition: {
@@ -271,7 +275,7 @@ export const paintDrip = {
   hidden: { scaleY: 0, opacity: 0 },
   visible: (delay = 0) => ({
     scaleY: [0, 1.08, 1],
-    opacity: [0, 0.9, 0.9],
+    opacity: [0, 1, 1],
     transition: {
       duration: 0.6,
       delay: 0.85 + delay,
