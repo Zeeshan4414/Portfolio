@@ -29,6 +29,16 @@
 // v15 premium pass: typography refinement ONLY (slightly smaller
 // display size, tighter leading, thinner/shorter stroke, softer
 // droplet). Animation + visibility logic below is untouched.
+//
+// v20 editorial layer: optional `number` prop (e.g. "01") renders
+// a mono tracked eyebrow above the heading — accent number,
+// em dash, section label derived from `name` ("About Me" ->
+// "ABOUT"), flanked by accent hairlines. Decorative (aria-hidden;
+// the h2 carries the accessible name). The eyebrow rides the SAME
+// phase state as the heading (explicit animate={phase}, settled
+// failsafe), so the visibility guarantee covers it too. Callers
+// that pass no number render exactly as before. Heading display
+// size stepped up slightly for the editorial hierarchy.
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -38,7 +48,7 @@ import { inkRise, strokeDraw, dropletPop } from "../../lib/motion";
 // clashed with the premium system). Bold, tight tracking,
 // gradient accent ink + paint-stroke underline kept.
 const headingClass =
-  "ink-heading font-sans font-bold tracking-[-0.03em] leading-[1.08] text-[2.25rem] sm:text-[2.75rem] md:text-[3.25rem] text-center";
+  "ink-heading font-sans font-bold tracking-[-0.03em] leading-[1.08] text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] text-center";
 
 // Paint-stroke underline + droplet. Decorative: aria-hidden.
 // Gradient id is unique per heading (useId) so five headings on
@@ -82,7 +92,70 @@ const PaintStroke = ({ phase, gradientId }) => (
   </svg>
 );
 
-const Head = ({ name }) => {
+// Eyebrow label derived from the heading name: "About Me" ->
+// "ABOUT", "My Services" -> "SERVICES", "Experience" stays.
+const eyebrowLabel = (name) =>
+  String(name || "")
+    .toUpperCase()
+    .replace(/^MY\s+/, "")
+    .replace(/\s+ME$/, "")
+    .trim();
+
+// Same hidden/visible/settled contract as inkRise, a touch
+// quicker so the eyebrow leads the heading in.
+const eyebrowRise = {
+  hidden: { y: 14, opacity: 0, filter: "blur(4px)" },
+  visible: {
+    y: 0,
+    opacity: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+  settled: { y: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0 } },
+};
+
+const Eyebrow = ({ number, label, phase, animated }) => {
+  if (!number) return null;
+  const className =
+    "mb-4 flex items-center justify-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.32em] text-gray-500 dark:text-gray-400";
+  const content = (
+    <>
+      <span
+        aria-hidden="true"
+        className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--accent-mid)] opacity-60 sm:w-12"
+      />
+      <span className="-mr-[0.32em]">
+        <span className="accent-text font-semibold">{number}</span>
+        <span aria-hidden="true"> — </span>
+        {label}
+      </span>
+      <span
+        aria-hidden="true"
+        className="h-px w-8 bg-gradient-to-r from-[var(--accent-mid)] to-transparent opacity-60 sm:w-12"
+      />
+    </>
+  );
+  if (!animated) {
+    return (
+      <p aria-hidden="true" className={className}>
+        {content}
+      </p>
+    );
+  }
+  return (
+    <motion.p
+      aria-hidden="true"
+      className={className}
+      variants={eyebrowRise}
+      initial="hidden"
+      animate={phase}
+    >
+      {content}
+    </motion.p>
+  );
+};
+
+const Head = ({ name, number }) => {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef(null);
   const gradientId = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -129,6 +202,7 @@ const Head = ({ name }) => {
   if (reduceMotion) {
     return (
       <div ref={rootRef} className={root}>
+        <Eyebrow number={number} label={eyebrowLabel(name)} phase="settled" animated={false} />
         <h2 className={headingClass}>{name}</h2>
         <PaintStroke phase="settled" gradientId={gradientId} />
       </div>
@@ -137,6 +211,7 @@ const Head = ({ name }) => {
 
   return (
     <div ref={rootRef} className={root}>
+      <Eyebrow number={number} label={eyebrowLabel(name)} phase={phase} animated />
       <motion.h2
         className={headingClass}
         variants={inkRise}
