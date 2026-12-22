@@ -5,8 +5,8 @@
 // magenta paint stroke — ties the Ink & Interface identity).
 // Shown at premium sizes: 40px navbar, 48px footer, beside the
 // Zeeshan Ahmad wordmark text. Links unchanged (not a link).
-import React from "react";
 import logoZ from "../../assets/logo-z.webp";
+import PropTypes from "prop-types";
 
 const Wordmark = ({ size = "md", tone = "auto" }) => {
   const large = size === "lg";
@@ -33,6 +33,11 @@ const Wordmark = ({ size = "md", tone = "auto" }) => {
       </span>
     </span>
   );
+};
+
+Wordmark.propTypes = {
+  size: PropTypes.oneOf(["md", "lg"]),
+  tone: PropTypes.oneOf(["auto", "dark"]),
 };
 
 export default Wordmark;

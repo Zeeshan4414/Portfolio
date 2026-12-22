@@ -40,9 +40,10 @@
 // that pass no number render exactly as before. Heading display
 // size stepped up slightly for the editorial hierarchy.
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { inkRise, strokeDraw, dropletPop } from "../../lib/motion";
+import PropTypes from "prop-types";
 
 // v17: premium geometric sans (Kalam script retired — it
 // clashed with the premium system). Bold, tight tracking,
@@ -223,6 +224,23 @@ const Head = ({ name, number }) => {
       <PaintStroke phase={phase} gradientId={gradientId} />
     </div>
   );
+};
+
+PaintStroke.propTypes = {
+  phase: PropTypes.oneOf(["hidden", "visible", "settled"]).isRequired,
+  gradientId: PropTypes.string.isRequired,
+};
+
+Eyebrow.propTypes = {
+  number: PropTypes.string,
+  label: PropTypes.string.isRequired,
+  phase: PropTypes.oneOf(["hidden", "visible", "settled"]).isRequired,
+  animated: PropTypes.bool,
+};
+
+Head.propTypes = {
+  name: PropTypes.string.isRequired,
+  number: PropTypes.string,
 };
 
 export default Head;

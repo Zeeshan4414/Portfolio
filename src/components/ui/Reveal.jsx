@@ -30,6 +30,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { EASE } from "../../lib/motion";
+import PropTypes from "prop-types";
 
 export default function Reveal({ children, delay = 0, y = 44, className }) {
   const reduceMotion = useReducedMotion();
@@ -55,3 +56,10 @@ export default function Reveal({ children, delay = 0, y = 44, className }) {
     </motion.div>
   );
 }
+
+Reveal.propTypes = {
+  children: PropTypes.node.isRequired,
+  delay: PropTypes.number,
+  y: PropTypes.number,
+  className: PropTypes.string,
+};

@@ -17,9 +17,9 @@
 // - Reduced motion: renders plain text instantly, no spans, no motion.
 // - Fires once on mount (hero entrance), never replays on scroll.
 
-import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { splitChar } from "../../lib/motion";
+import PropTypes from "prop-types";
 
 export default function SplitReveal({ text, className, delay = 0 }) {
   const reduceMotion = useReducedMotion();
@@ -45,3 +45,9 @@ export default function SplitReveal({ text, className, delay = 0 }) {
     </span>
   );
 }
+
+SplitReveal.propTypes = {
+  text: PropTypes.string.isRequired,
+  className: PropTypes.string,
+  delay: PropTypes.number,
+};

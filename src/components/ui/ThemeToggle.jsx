@@ -9,8 +9,8 @@
 // (sun in light, moon in dark), faint opposite icon on the
 // track. No absolute glyphs, nothing to clip. Theme logic and
 // persistence are unchanged — same theme/toggleTheme props.
-import React from "react";
 import { FaSun, FaMoon } from "react-icons/fa";
+import PropTypes from "prop-types";
 
 const Theme = ({ theme, toggleTheme }) => {
   const dark = theme === "dark";
@@ -51,6 +51,11 @@ const Theme = ({ theme, toggleTheme }) => {
       </span>
     </button>
   );
+};
+
+Theme.propTypes = {
+  theme: PropTypes.oneOf(["light", "dark"]).isRequired,
+  toggleTheme: PropTypes.func.isRequired,
 };
 
 export default Theme;
