@@ -154,11 +154,33 @@ html.dark { --accent-ring-offset: #030712; }
   transition: background-image 0.5s ease;
 }
 
-#home,
+/* Phase 3.5 v5: 6.5rem cleared the heading TEXT on anchor landing
+   but the colour splash behind it still slid under the sticky
+   navbar (QA 2026-12-22, every anchor). Splash geometry (Head.jsx):
+   theme image is h-28 (112px) mobile / md:h-40 (160px), anchored
+   bottom-[-1.1rem] / md:bottom-[-1.3rem], so it extends roughly
+   40px (mobile) to 62px (desktop) ABOVE the heading box. The
+   margin must clear navbar (~90px mobile, less on desktop) PLUS
+   that upward splash extension, hence 9rem mobile / 10rem md.
+   #home keeps the smaller margin: no splash heading at the top. */
+#home {
+  scroll-margin-top: 6.5rem;
+}
+
 #about,
 #experience,
 #services,
 #projects,
 #contact {
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: 9rem;
+}
+
+@media (min-width: 768px) {
+  #about,
+  #experience,
+  #services,
+  #projects,
+  #contact {
+    scroll-margin-top: 10rem;
+  }
 }
