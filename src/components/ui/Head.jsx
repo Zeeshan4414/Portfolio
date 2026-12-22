@@ -1,4 +1,4 @@
-// Phase 3.5 v7 — REAL front-thrown paint splash (user feedback
+// Phase 3.5 v8 — REAL front-thrown MULTICOLOUR paint splash (user feedback
 // 2026-12-22: "if anyone throw color its from front side... please
 // self make if needed not used old color image").
 //
@@ -11,12 +11,18 @@
 // down and stop. Then the heading falls onto the paint.
 //
 // The splash is self-made inline SVG (organic blob layers +
-// satellite droplets + drips), coloured from the active accent
-// variables (--splash-* in index.css), so switching accent
-// recolours the paint live. No image asset, no rainbow palette.
+// satellite droplets + drips) in the MULTICOLOUR palette of the
+// previous splash image (magenta/teal/cyan/green/orange/blue/
+// violet mixed paint, --paint-* in index.css) — user correction
+// 2026-12-22: self-made shape, colours matching the previous
+// image, NOT single-accent. Accent switch tints heading/buttons
+// elsewhere; the paint stays multicolour. No image asset.
+// v8: splash settled ~1.35x larger (md scale) / 20rem mobile,
+// centred on the heading; heading is solid near-black (light) /
+// white (dark) via .head h2 in index.css for contrast on paint.
 //
 // Kept: stacking (isolate, splash z-0, heading z-10), scroll-
-// margin clearance, h2, accent heading gradient, API
+// margin clearance, h2, solid contrast heading, API
 // <Head name width /> unchanged. Mobile: smaller front scale.
 // Reduced motion: static splash + heading, fully visible.
 
@@ -31,8 +37,8 @@ import {
   paintDrip,
 } from "../../lib/motion";
 
-// Self-made paint splat. Three organic layers for paint depth:
-// light base, mid body, pale highlight — all accent-driven.
+// Self-made paint splat: layered organic blobs, one paint colour
+// each, mixed like the previous multicolour splash image.
 const SPLAT_MAIN =
   "M410.5,100.0 C417.9,109.3 471.5,123.4 467.8,130.9 C464.1,138.4 407.4,139.3 388.5,145.1 C369.6,150.9 370.0,161.4 354.5,165.8 C338.9,170.2 314.5,164.6 295.4,171.3 C276.3,177.9 255.7,209.3 240.0,205.8 C224.3,202.2 216.8,158.5 201.2,149.8 C185.7,141.1 166.6,153.9 146.8,153.6 C127.0,153.2 103.7,151.8 82.4,147.8 C61.1,143.9 24.5,138.0 18.9,130.0 C13.2,122.0 32.5,107.8 48.4,100.0 C64.4,92.2 104.1,89.5 114.6,83.0 C125.1,76.5 104.5,66.2 111.5,61.0 C118.5,55.8 146.7,60.4 156.6,52.0 C166.4,43.7 156.7,14.4 170.6,10.8 C184.5,7.2 222.0,23.7 240.0,30.3 C258.0,37.0 258.8,50.3 278.4,50.6 C298.0,51.0 344.3,30.2 357.4,32.5 C370.5,34.8 345.9,57.4 356.9,64.5 C367.8,71.6 414.4,69.2 423.3,75.1 C432.2,81.0 403.1,90.7 410.5,100.0 Z";
 const SPLAT_INNER =
@@ -42,31 +48,41 @@ const SPLAT_HIGHLIGHT =
 
 // Satellite paint spots already on the wall around the main splat.
 const SATELLITES = [
-  [52, 52, 7], [96, 34, 4.5], [388, 30, 5.5], [438, 118, 6],
-  [30, 128, 5], [150, 168, 4], [330, 172, 5], [452, 66, 3.5],
+  [52, 52, 9, 1], [96, 34, 6, 4], [388, 30, 7.5, 5], [438, 118, 8, 2],
+  [30, 128, 7, 3], [150, 172, 5.5, 6], [330, 176, 7, 7], [452, 66, 5, 1],
+  [210, 22, 5, 3], [300, 186, 5, 4],
 ];
 
 // Drips: rounded runs that elongate downward after impact.
 const DRIPS = [
-  { x: 168, w: 9, len: 34, delay: 0 },
-  { x: 262, w: 7, len: 26, delay: 0.12 },
-  { x: 348, w: 8, len: 30, delay: 0.06 },
+  { x: 150, w: 11, len: 44, delay: 0, c: 1 },
+  { x: 238, w: 9, len: 34, delay: 0.14, c: 2 },
+  { x: 326, w: 10, len: 40, delay: 0.07, c: 5 },
+  { x: 402, w: 8, len: 30, delay: 0.2, c: 4 },
 ];
 
-const DROPLET_SIZES = [9, 6, 11, 7, 10, 6, 8, 7];
+const DROPLET_SIZES = [13, 9, 16, 10, 15, 9, 12, 10];
+const DROPLET_COLORS = [1, 2, 4, 5, 3, 6, 7, 1];
 
 const PaintSplash = ({ width, animateDrips }) => (
   <svg
     viewBox="0 0 480 210"
     aria-hidden="true"
     focusable="false"
-    className={`w-[16rem] ${width} h-auto select-none pointer-events-none overflow-visible`}
+    className={`w-[20rem] ${width} md:scale-[1.35] h-auto select-none pointer-events-none overflow-visible`}
   >
-    <path d={SPLAT_MAIN} style={{ fill: "var(--splash-base)" }} />
-    <path d={SPLAT_INNER} style={{ fill: "var(--splash-body)" }} opacity="0.55" />
-    <path d={SPLAT_HIGHLIGHT} fill="#ffffff" opacity="0.35" />
-    {SATELLITES.map(([cx, cy, r], i) => (
-      <circle key={i} cx={cx} cy={cy} r={r} style={{ fill: "var(--splash-body)" }} opacity="0.7" />
+    {/* Mixed thrown paint: layered offset blobs, one colour each,
+        like the previous multicolour splash image. */}
+    <path d={SPLAT_MAIN} style={{ fill: "var(--paint-7)" }} opacity="0.92" />
+    <path d={SPLAT_MAIN} transform="translate(-26 10) scale(0.88)" style={{ fill: "var(--paint-2)" }} opacity="0.75" />
+    <path d={SPLAT_MAIN} transform="translate(30 -6) scale(0.82)" style={{ fill: "var(--paint-5)" }} opacity="0.7" />
+    <path d={SPLAT_INNER} style={{ fill: "var(--paint-1)" }} opacity="0.9" />
+    <path d={SPLAT_INNER} transform="translate(44 14) scale(0.8)" style={{ fill: "var(--paint-4)" }} opacity="0.65" />
+    <path d={SPLAT_INNER} transform="translate(-52 16) scale(0.72)" style={{ fill: "var(--paint-6)" }} opacity="0.65" />
+    <path d={SPLAT_HIGHLIGHT} style={{ fill: "var(--paint-3)" }} opacity="0.8" />
+    <path d={SPLAT_HIGHLIGHT} transform="translate(90 22) scale(0.7)" fill="#ffffff" opacity="0.28" />
+    {SATELLITES.map(([cx, cy, r, c], i) => (
+      <circle key={i} cx={cx} cy={cy} r={r} style={{ fill: `var(--paint-${c})` }} opacity="0.9" />
     ))}
     {DRIPS.map((d, i) => {
       const dripPath = `M${d.x - d.w / 2},126 h${d.w} v${d.len} a${d.w / 2},${d.w / 2} 0 0 1 -${d.w},0 Z`;
@@ -76,11 +92,11 @@ const PaintSplash = ({ width, animateDrips }) => (
           d={dripPath}
           custom={d.delay}
           variants={paintDrip}
-          style={{ fill: "var(--splash-body)", transformBox: "fill-box", transformOrigin: "50% 0%" }}
-          opacity="0.65"
+          style={{ fill: `var(--paint-${d.c})`, transformBox: "fill-box", transformOrigin: "50% 0%" }}
+          opacity="0.9"
         />
       ) : (
-        <path key={i} d={dripPath} style={{ fill: "var(--splash-body)" }} opacity="0.65" />
+        <path key={i} d={dripPath} style={{ fill: `var(--paint-${d.c})` }} opacity="0.9" />
       );
     })}
   </svg>
@@ -99,7 +115,7 @@ const Head = ({ name, width }) => {
   }, []);
 
   const title = (
-    <h2 className="relative z-10 md:text-[4rem] text-[2.7rem] font-semibold bg-gradient-to-r from-blue-400 to-orange-500 text-transparent bg-clip-text font-[kalam]">
+    <h2 className="relative z-10 md:text-[4rem] text-[2.7rem] font-semibold font-[kalam]">
       {name}
     </h2>
   );
@@ -107,7 +123,7 @@ const Head = ({ name, width }) => {
   if (reduceMotion) {
     return (
       <div className="head relative isolate w-full flex items-center justify-center">
-        <div className="absolute bottom-[-1.1rem] md:bottom-[-1.3rem] inset-x-0 z-0 flex justify-center pointer-events-none">
+        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
           <PaintSplash width={width} animateDrips={false} />
         </div>
         {title}
@@ -121,10 +137,10 @@ const Head = ({ name, width }) => {
         className="relative flex items-center justify-center"
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "0px 0px 40px 0px" }}
+        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
       >
         {/* Beat 1 — paint thrown FROM THE FRONT, at the wall. */}
-        <div className="absolute bottom-[-1.1rem] md:bottom-[-1.3rem] inset-x-0 z-0 flex justify-center pointer-events-none">
+        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
           <motion.div
             className="origin-center will-change-transform"
             variants={smallScreen ? paintThrowSmall : paintThrow}
@@ -133,7 +149,7 @@ const Head = ({ name, width }) => {
           </motion.div>
         </div>
 
-        {/* Droplet burst along the wall at impact (~0.33s). */}
+        {/* Multicolour droplet burst along the wall at impact (~0.50s). */}
         <div className="absolute inset-0 z-[5] flex items-center justify-center pointer-events-none" aria-hidden="true">
           {DROPLET_SIZES.map((size, i) => (
             <motion.span
@@ -141,7 +157,7 @@ const Head = ({ name, width }) => {
               custom={i}
               variants={paintDroplet}
               className="absolute rounded-full"
-              style={{ width: size, height: size, backgroundColor: "var(--splash-body)" }}
+              style={{ width: size, height: size, backgroundColor: `var(--paint-${DROPLET_COLORS[i]})` }}
             />
           ))}
         </div>
@@ -149,7 +165,7 @@ const Head = ({ name, width }) => {
         {/* Beat 2 — heading falls onto the paint. */}
         <motion.h2
           variants={smallScreen ? headingFallSmall : headingFall}
-          className="relative z-10 origin-bottom will-change-transform md:text-[4rem] text-[2.7rem] font-semibold bg-gradient-to-r from-blue-400 to-orange-500 text-transparent bg-clip-text font-[kalam]"
+          className="relative z-10 origin-bottom will-change-transform md:text-[4rem] text-[2.7rem] font-semibold font-[kalam]"
         >
           {name}
         </motion.h2>
