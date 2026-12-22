@@ -28,7 +28,7 @@
 
 import React, { useRef, useState } from "react";
 import Head from "../../../components/ui/Head";
-import emailjs from "emailjs-com";
+import { sendContactMessage } from "../../../services/email.js";
 import Reveal from "../../../components/ui/Reveal";
 import { FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedin, FaFacebook, FaInstagram } from "react-icons/fa";
 import Wordmark from "../../../components/ui/Wordmark";
@@ -57,13 +57,7 @@ const ContactForm = ({ theme }) => {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus(null);
-    emailjs
-      .sendForm(
-        "service_xfhn0ub",
-        "template_ymz242y",
-        form.current,
-        "LN0xcbti0KzM2g5eA"
-      )
+    sendContactMessage(form.current)
       .then(
         (result) => {
           console.log(result.text);
