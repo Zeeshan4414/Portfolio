@@ -90,27 +90,42 @@ const Projects = () => {
             {/* Project screenshot (placeholder until a real screenshot is supplied).
                 Clipped wrapper so the hover zoom never paints over the
                 card body below it. */}
-            {/* v17: wrapper carries the artwork's native 8/5
-                (1200x750) aspect and the img is object-contain
-                with padding — v16 forced aspect-[4/3]
-                object-cover scale-1.02, which cropped the
-                baked-in poster text at the left edge of every
-                card. Padding is the text safe margin: hover
-                zoom 1.04 stays inside it, nothing clips. */}
-            <div className="relative aspect-[8/5] overflow-hidden shrink-0 m-3 mb-0 rounded-2xl bg-[var(--surface-muted)] ring-1 ring-black/[0.08] dark:ring-white/10">
+            {/* v18: artwork fills the frame, richer. Measured on
+                all 5 posters (1200x750): text x 101-909, chips to
+                x 874; the right ~19% and panel interior are empty
+                dark. Box aspect-[13/10] + object-cover +
+                object-left crops only that empty right strip
+                (visible x 0-975), so poster text renders ~23%
+                larger with >=66px source margin; full height
+                stays visible. Hover zoom 1.04 with origin-left
+                narrows visible width to x 0-937 — text (<=909)
+                and chips (<=874) still never clip. Panel border
+                bleeds off the right edge by design; the accent
+                mesh + right fade below make the crop read as
+                intentional artwork, not clipping. Real
+                screenshots later: cover/left also suits them. */}
+            <div className="relative aspect-[13/10] overflow-hidden shrink-0 m-3 mb-0 rounded-2xl bg-[#0b1220] ring-1 ring-black/[0.08] dark:ring-white/10">
               <img
                 src={project.image}
                 alt={project.imageAlt}
                 width={1200}
                 height={750}
                 loading="lazy"
-                className="absolute inset-0 block h-full w-full object-contain p-2 sm:p-2.5 [filter:grayscale(45%)_saturate(0.55)_contrast(1.03)] transition-[transform,filter] duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-[1.04] [@media(pointer:fine)]:group-hover:[filter:grayscale(10%)_saturate(0.9)_contrast(1.02)] motion-reduce:transition-none"
+                className="absolute inset-0 block h-full w-full object-cover object-left origin-left [filter:grayscale(25%)_saturate(0.78)_contrast(1.04)] transition-[transform,filter] duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-[1.04] [@media(pointer:fine)]:group-hover:[filter:grayscale(0%)_saturate(1)_contrast(1.02)] motion-reduce:transition-none"
               />
-              {/* Accent multiply wash calms the rainbow placeholder
-                  artwork into the one-accent system; fades on hover
-                  as colour returns. Decorative only. */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[var(--accent-mid)] mix-blend-multiply opacity-[0.16] dark:opacity-25 transition-opacity duration-700 [@media(pointer:fine)]:group-hover:opacity-[0.06]" />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" />
+              {/* Accent ink mesh over the poster's empty right /
+                  bottom dark: two soft accent radials + right
+                  fade, so the sparse area reads as designed
+                  atmosphere in the one-accent system. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-700 [@media(pointer:fine)]:group-hover:opacity-60"
+                style={{
+                  background:
+                    'radial-gradient(18rem 12rem at 108% -10%, color-mix(in srgb, var(--accent-mid) 42%, transparent), transparent 68%), radial-gradient(16rem 10rem at 92% 112%, color-mix(in srgb, var(--accent-mid) 30%, transparent), transparent 70%), linear-gradient(to left, color-mix(in srgb, var(--accent-strong) 26%, transparent), transparent 42%)',
+                }}
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent" />
             </div>
 
             {/* v13 spotlight: radial accent highlight tracking the

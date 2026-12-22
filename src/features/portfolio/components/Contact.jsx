@@ -21,7 +21,13 @@ import React, { useRef, useState } from "react";
 import Head from "../../../components/ui/Head";
 import emailjs from "emailjs-com";
 import Reveal from "../../../components/ui/Reveal";
-import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane } from "react-icons/fa";
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane, FaGithub, FaLinkedin, FaFacebook, FaInstagram } from "react-icons/fa";
+import Wordmark from "../../../components/ui/Wordmark";
+
+// v18: socials reuse the exact profile links already in
+// Footer.jsx (placeholder Twitter deliberately not duplicated).
+const contactSocialClass =
+  "grid h-11 w-11 place-items-center rounded-full border border-black/[0.08] dark:border-white/10 text-gray-600 dark:text-gray-300 transition-colors duration-200 hover:border-[var(--accent-mid)] hover:text-[var(--accent-text-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]";
 
 const ContactForm = ({ theme }) => {
   const [formData, setFormData] = useState({
@@ -75,14 +81,38 @@ const ContactForm = ({ theme }) => {
           delay={0}
           className="md:col-span-5 flex flex-col gap-6 w-full h-full"
         >
-          {/* v17: content distributed over the full card height
-              (justify-between + hairline-separated rows) instead
-              of a centred cluster with void above/below. Same
-              content, no invented rows. */}
-          <div className="h-full flex flex-col justify-between gap-10 p-7 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
-            <h3 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">Let's Connect</h3>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-4 py-6 border-t border-black/[0.07] dark:border-white/10">
+          {/* v18: three-zone distribution fills the form-height
+              card without inventing content — top: heading +
+              availability (same line as Hero), middle: contact
+              rows, bottom: socials (Footer links) + wordmark.
+              Subtle accent ink mesh + ghost monogram give the
+              middle atmosphere instead of a void. */}
+          <div className="relative h-full overflow-hidden flex flex-col justify-between gap-10 p-7 sm:p-9 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(22rem 16rem at 112% -8%, var(--accent-soft-bg), transparent 68%), radial-gradient(18rem 14rem at -12% 108%, var(--accent-soft-bg), transparent 70%)',
+              }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 top-1/2 -translate-y-1/2 select-none text-[11rem] font-black leading-none text-black/[0.035] dark:text-white/[0.04]"
+            >
+              Z
+            </span>
+
+            <div className="relative">
+              <h3 className="text-[1.75rem] font-semibold tracking-tight text-gray-900 dark:text-white">Let's Connect</h3>
+              <p className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-black/[0.07] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] px-3.5 py-1.5 text-[13px] font-medium text-gray-600 dark:text-gray-300">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
+                Available for Freelance &amp; Remote Work
+              </p>
+            </div>
+
+            <div className="relative flex flex-col">
+              <div className="flex items-center gap-4 py-7 border-t border-black/[0.07] dark:border-white/10">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
                   <FaEnvelope size={20} />
                 </div>
@@ -94,19 +124,7 @@ const ContactForm = ({ theme }) => {
                 </div>
               </div>
 
-              {/* <div className="flex items-center gap-4">
-                <div className="p-3 bg-green-500/10 text-green-500 rounded-2xl">
-                  <FaPhoneAlt size={20} />
-                </div>
-                <div>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">WhatsApp</p>
-                  <a href="https://wa.me/qr/ZTM6KULLWXRZH1" target="_blank" rel="noreferrer" className="text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-green-500 transition-colors">
-                    +92 320 4042514
-                  </a>
-                </div>
-              </div> */}
-
-              <div className="flex items-center gap-4 py-6 border-t border-b border-black/[0.07] dark:border-white/10">
+              <div className="flex items-center gap-4 py-7 border-t border-b border-black/[0.07] dark:border-white/10">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
                   <FaMapMarkerAlt size={20} />
                 </div>
@@ -117,6 +135,27 @@ const ContactForm = ({ theme }) => {
                   </span>
                 </div>
               </div>
+            </div>
+
+            <div className="relative flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="mb-3.5 text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">Follow Me</p>
+                <div className="flex gap-2.5">
+                  <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={contactSocialClass}>
+                    <FaGithub size={17} />
+                  </a>
+                  <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={contactSocialClass}>
+                    <FaLinkedin size={17} />
+                  </a>
+                  <a href="https://facebook.com/profile.php?id=100044468180622" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={contactSocialClass}>
+                    <FaFacebook size={17} />
+                  </a>
+                  <a href="https://www.instagram.com/zeeshan_ahmad_4414/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={contactSocialClass}>
+                    <FaInstagram size={17} />
+                  </a>
+                </div>
+              </div>
+              <Wordmark />
             </div>
           </div>
         </Reveal>
