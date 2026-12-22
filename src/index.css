@@ -149,9 +149,17 @@ html.dark { --accent-ring-offset: #030712; }
     0 0 0 4px var(--accent-strong);
 }
 
+/* v8: heading is SOLID near-black (light) / white (dark) so the
+   script reads over multicolour paint in every accent. Contrast
+   vs every paint colour: light >= 4.19:1, dark >= 5.02:1
+   (table in PHASE3-5-V8-CHANGES.md). Soft shadow lifts it off
+   the paint without a halo look. */
+:root { --heading-on-paint: #111827; --heading-paint-shadow: rgba(255,255,255,0.55); }
+html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55); }
 .head h2 {
-  background-image: linear-gradient(to right, var(--accent-mid), var(--accent-strong));
-  transition: background-image 0.5s ease;
+  color: var(--heading-on-paint);
+  text-shadow: 0 2px 10px var(--heading-paint-shadow);
+  transition: color 0.5s ease;
 }
 
 /* Phase 3.5 v5: 6.5rem cleared the heading TEXT on anchor landing
@@ -160,8 +168,11 @@ html.dark { --accent-ring-offset: #030712; }
    theme image is h-28 (112px) mobile / md:h-40 (160px), anchored
    bottom-[-1.1rem] / md:bottom-[-1.3rem], so it extends roughly
    40px (mobile) to 62px (desktop) ABOVE the heading box. The
-   margin must clear navbar (~90px mobile, less on desktop) PLUS
-   that upward splash extension, hence 9rem mobile / 10rem md.
+   margin must clear navbar PLUS that upward splash extension.
+   v8: splash is ~1.35x larger and centred on the heading, and
+   v7 QA still tucked the splash top under the navbar, so margins
+   raised to 13.5rem mobile / 15rem md (+64px over v7 both).
+   Geometry in PHASE3-5-V8-CHANGES.md.
    #home keeps the smaller margin: no splash heading at the top. */
 #home {
   scroll-margin-top: 6.5rem;
@@ -172,7 +183,7 @@ html.dark { --accent-ring-offset: #030712; }
 #services,
 #projects,
 #contact {
-  scroll-margin-top: 9.5rem;
+  scroll-margin-top: 13.5rem;
 }
 
 @media (min-width: 768px) {
@@ -181,19 +192,32 @@ html.dark { --accent-ring-offset: #030712; }
   #services,
   #projects,
   #contact {
-    scroll-margin-top: 11rem;
+    scroll-margin-top: 15rem;
   }
 }
 
-/* Phase 3.5 v7: self-made paint splash colours (Head.jsx inline
-   SVG). Light base + mid body per accent; dark theme deepens the
-   base so the accent heading text stays readable on the paint.
-   Switching accent recolours the splash live via these vars. */
-:root,
-html[data-accent="indigo"] { --splash-base: #c7d2fe; --splash-body: #6366f1; }
-html[data-accent="emerald"] { --splash-base: #a7f3d0; --splash-body: #10b981; }
-html[data-accent="rose"] { --splash-base: #fecdd3; --splash-body: #f43f5e; }
-html.dark,
-html.dark[data-accent="indigo"] { --splash-base: #312e81; --splash-body: #6366f1; }
-html.dark[data-accent="emerald"] { --splash-base: #064e3b; --splash-body: #10b981; }
-html.dark[data-accent="rose"] { --splash-base: #881337; --splash-body: #f43f5e; }
+/* Phase 3.5 v8: MULTICOLOUR paint palette matching the previous
+   splash image (user correction 2026-12-22: self-made shape,
+   colours like the previous image — magenta/teal/cyan/green/
+   orange/blue/violet mixed paint). Same palette for every
+   accent; accent switch does not recolour the paint. Dark theme
+   deepens each colour so the white heading keeps >= 5:1
+   contrast on every paint colour. */
+:root {
+  --paint-1: #ec4899; /* magenta-pink */
+  --paint-2: #14b8a6; /* teal */
+  --paint-3: #06b6d4; /* cyan */
+  --paint-4: #22c55e; /* green */
+  --paint-5: #f97316; /* orange */
+  --paint-6: #3b82f6; /* blue */
+  --paint-7: #8b5cf6; /* violet */
+}
+html.dark {
+  --paint-1: #be185d;
+  --paint-2: #0f766e;
+  --paint-3: #0e7490;
+  --paint-4: #15803d;
+  --paint-5: #c2410c;
+  --paint-6: #1d4ed8;
+  --paint-7: #6d28d9;
+}
