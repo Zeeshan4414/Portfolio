@@ -21,9 +21,8 @@ if (!parsed.success) {
 if (parsed.data.JWT_ACCESS_SECRET === parsed.data.JWT_REFRESH_SECRET) {
   throw new Error('JWT access and refresh secrets must differ');
 }
-if (parsed.data.NODE_ENV === 'production' && parsed.data.COOKIE_SAMESITE !== 'none') {
-  console.warn('Production cross-site Vercel->Render cookies require COOKIE_SAMESITE=none');
-}
+// Vercel serverless: frontend and API share one origin, so the refresh
+// cookie is same-site and COOKIE_SAMESITE=lax (the default) is correct.
 
 export const env = {
   ...parsed.data,
