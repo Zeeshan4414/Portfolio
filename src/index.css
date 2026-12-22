@@ -309,17 +309,15 @@ html.dark { --accent-ring-offset: #0c0d0f; }
     0 0 0 4px var(--accent-strong);
 }
 
-/* v13 "Ink & Interface" heading, v15 restraint: the magenta paint
-   tail is pushed further out (125%) so the visible gradient is
-   mostly the chosen accent; pink is a hint at the last letters,
-   not a second brand colour. --accent-text-color is theme-aware
+/* v13 "Ink & Interface" heading; v16 premium discipline: single-
+   accent gradient only (magenta tail retired — QA: rainbow read
+   as a second brand colour). --accent-text-color is theme-aware
    so the gradient stays readable in both themes. */
 .ink-heading {
   background-image: linear-gradient(
     92deg,
     var(--accent-text-color) 0%,
-    var(--accent-mid) 72%,
-    #ec4899 125%
+    var(--accent-mid) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -461,12 +459,14 @@ nav a:focus-visible {
     filter 0.25s ease,
     transform 0.25s ease;
 }
-:where(.premium-btn-primary) {
+.premium-btn.premium-btn-primary {
   background-color: var(--accent-strong);
   color: #ffffff;
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 8px 20px -8px var(--accent-soft);
 }
-:where(.premium-btn-primary:hover) {
+.premium-btn.premium-btn-primary:hover {
   filter: brightness(1.08);
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
@@ -552,4 +552,23 @@ html .toggle-label .icon {
 html .toggle-container:focus-within {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+/* v16: premium glass toggle — Theme.css (outside bundle) gave a
+   chunky yellow sun on a saturated pill. Neutral glass surface,
+   hairline border, muted icons; active icon takes the accent.
+   Colour/surface only; pill geometry from Theme.css untouched. */
+html .toggle-label {
+  background-color: var(--surface-glass);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+}
+html .toggle-label .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--text-muted);
+}
+html .toggle-label .icon.active {
+  color: var(--accent-text-color);
 }
