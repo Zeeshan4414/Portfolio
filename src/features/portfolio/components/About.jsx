@@ -1,3 +1,13 @@
+// Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
+// v13 quiet polish: the bento grid's single Reveal becomes a
+// per-card stagger (Reveal delay, 70ms steps). The col-span lives
+// on the Reveal wrapper and the visual card is a plain h-full
+// inner div, so entrance and hover lift never fight (v6 flicker
+// lesson) and row heights stay matched. Cards gain an accent
+// border on hover (--accent-mid); transition lists transform +
+// border-color explicitly, never transition-all, no backdrop-blur.
+// Profile image zoom is motion-safe only. SkillsPicker, text,
+// numbers ("15+", "9+", "5+") and skills lists unchanged.
 // Phase 3.5 v2 — edited version (PREPARATION ONLY, not applied).
 // v2: card hover lift strengthened (-translate-y-1 -> -translate-y-2,
 // 4px -> 8px) so it is clearly visible; text/numbers unchanged.
@@ -42,12 +52,11 @@ const About = () => {
       <Head name="About Me" width="md:w-[320px]" />
 
       {/* Bento Grid Layout */}
-      <Reveal
-        className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full max-w-6xl"
-      >
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full max-w-6xl">
         {/* Card 1: Biography (col-span-8) */}
+        <Reveal delay={0} className="md:col-span-8">
         <div
-          className="md:col-span-8 p-8 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 shadow-xl flex flex-col justify-center transition-transform duration-300 hover:-translate-y-2"
+          className="h-full p-8 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl flex flex-col justify-center transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">My Story</h3>
           <div className="flex flex-col gap-4 text-sm sm:text-base text-gray-650 dark:text-gray-300 leading-relaxed text-justify">
@@ -62,21 +71,25 @@ const About = () => {
             </p>
           </div>
         </div>
+        </Reveal>
 
         {/* Card 2: Profile Picture (col-span-4) */}
+        <Reveal delay={0.07} className="md:col-span-4">
         <div
-          className="md:col-span-4 p-4 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 shadow-xl flex items-center justify-center overflow-hidden transition-transform duration-300 hover:-translate-y-2"
+          className="h-full p-4 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl flex items-center justify-center overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           <img
             src={Profile}
             alt="My Profile"
-            className="rounded-2xl w-full h-[250px] md:h-full object-cover bg-sky-100 hover:scale-105 transition-transform duration-500 cursor-pointer"
+            className="rounded-2xl w-full h-[250px] md:h-full object-cover bg-sky-100 motion-safe:hover:scale-105 transition-transform duration-500 cursor-pointer"
           />
         </div>
+        </Reveal>
 
         {/* Card 3: Skills Categories (col-span-8) */}
+        <Reveal delay={0.14} className="md:col-span-8">
         <div
-          className="md:col-span-8 p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 shadow-xl transition-transform duration-300 hover:-translate-y-2"
+          className="h-full p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Technical Capabilities</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -100,10 +113,12 @@ const About = () => {
             ))}
           </div>
         </div>
+        </Reveal>
 
         {/* Card 4: Quick Achievements (col-span-4) */}
+        <Reveal delay={0.21} className="md:col-span-4">
         <div
-          className="md:col-span-4 p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 shadow-xl flex flex-col justify-center gap-5 transition-transform duration-300 hover:-translate-y-2"
+          className="h-full p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl flex flex-col justify-center gap-5 transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           {[
             { icon: <FaLaptopCode size={20} className="text-sky-400" />, number: "15+", label: "Projects Completed" },
@@ -125,7 +140,8 @@ const About = () => {
             </div>
           ))}
         </div>
-      </Reveal>
+        </Reveal>
+      </div>
 
       {/* Lift 3: interactive skills picker (existing skills only) */}
       <Reveal className="w-full max-w-6xl flex justify-center">

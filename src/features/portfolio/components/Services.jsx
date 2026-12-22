@@ -1,3 +1,13 @@
+// Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
+// v13 quiet polish: the grid's single Reveal becomes a per-card
+// stagger (Reveal delay, 70ms steps, 350ms total spread) — Reveal
+// animates the layout wrapper only and the visual card stays a
+// plain inner div, so hover lift never fights the entrance
+// (v6 flicker lesson). Cards gain an accent border on hover
+// (--accent-mid, follows the switcher); transition lists
+// transform + border-color explicitly, never transition-all, no
+// backdrop-blur. Text, numbering ("SERVICE {n}") and links
+// unchanged.
 // Phase 3 RECONCILED with Phase 1 — PREPARATION ONLY, not applied.
 // Prepared 2026-12-11. Base: Phase 3 Services.jsx + Phase 1 h3 card title.
 // The only change vs the original Phase 3 file is h1 -> h3 for the card
@@ -34,16 +44,18 @@ const Services = () => {
     <div className="mt-32 mb-20 flex flex-col justify-center items-center px-4" id="services">
       <Head name="My Services" width="md:w-[460px]" />
 
-      <Reveal
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 sm:mt-20 place-items-center w-full max-w-6xl"
-      >
-        {cardData.map((card) => (
-          <div
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 sm:mt-20 place-items-center w-full max-w-6xl">
+        {cardData.map((card, index) => (
+          <Reveal
             key={card.id}
-            className="group relative flex flex-col w-full max-w-[360px] h-[21rem]
+            delay={index * 0.07}
+            className="w-full max-w-[360px]"
+          >
+          <div
+            className="group relative flex flex-col w-full h-[21rem]
               bg-white/80 dark:bg-black/50
-              border border-black/10 dark:border-white/10
-              rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-md transition-transform duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02]"
+              border border-black/10 dark:border-white/10 hover:border-[var(--accent-mid)]
+              rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-md transition-[transform,border-color] duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02]"
           >
             {/* Ambient Background Glow on Hover */}
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -75,8 +87,9 @@ const Services = () => {
               </span>
             </div>
           </div>
+          </Reveal>
         ))}
-      </Reveal>
+      </div>
     </div>
   );
 };

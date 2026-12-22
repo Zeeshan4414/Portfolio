@@ -1,3 +1,14 @@
+// Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
+// v13: scroll-linked timeline fill — an accent-gradient line grows
+// (scaleY, origin-top, spring-smoothed) over the existing gradient
+// line as the timeline scrolls through the viewport, so progress
+// reads like ink filling the track. Transform-only; the fill is
+// positioned with left offsets instead of -translate-x-1/2 because
+// framer-motion's inline transform would override the Tailwind
+// translate and detach it from the line (Hero v2 lesson). Under
+// reduced motion the fill renders complete and static. Cards,
+// reveal, text, roles and durations unchanged; no transition-all,
+// no backdrop-blur (v6 flicker lesson).
 // Phase 3.5 v6 — flicker fix (see card comment). Phase 3 base (PREPARATION ONLY, not applied, nothing pushed).
 // Source: main @ e2df5c36, src/features/portfolio/components/Experience.jsx.
 // Changes vs main:
@@ -13,12 +24,29 @@
 // - Text, roles, durations and descriptions are unchanged, including
 //   "Junior MERN Stack Developer" (do not change title wording).
 
-import React from "react";
+import React, { useRef } from "react";
 import Head from "../../../components/ui/Head";
 import { FaBriefcase } from "react-icons/fa6";
 import Reveal from "../../../components/ui/Reveal";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 const Experience = () => {
+  // v13 timeline fill: progress runs 0 -> 1 while the timeline
+  // container travels from 75% down the viewport to its end reaching
+  // mid-viewport, so the fill roughly tracks the reading position.
+  // The spring smooths scroll jitter; it is transform-only.
+  const timelineRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 50%"],
+  });
+  const fillScaleY = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 25,
+    mass: 0.4,
+    restDelta: 0.001,
+  });
   const experienceData = [
     {
       company: "Xcatalyst Software Company",
@@ -52,9 +80,28 @@ const Experience = () => {
       <Head name="Experience" width="md:w-[300px]" />
 
       {/* Timeline container */}
-      <div className="relative flex flex-col gap-16 mt-16 w-full max-w-4xl">
+      <div
+        ref={timelineRef}
+        className="relative flex flex-col gap-16 mt-16 w-full max-w-4xl"
+      >
         {/* Timeline Central Vertical Line */}
         <div className="absolute left-[20px] md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-yellow-400 via-orange-500 to-indigo-500 rounded-full transform -translate-x-1/2" />
+
+        {/* v13 scroll fill over the line above: same track, accent
+            gradient, scaleY from the top. Left offsets centre the
+            4px fill on the line (20px mobile / 50% desktop) without
+            a translate class for framer-motion to override. Nodes
+            (z-10) stay above it. Reduced motion: fully filled,
+            static — no scroll-linked movement. */}
+        <motion.div
+          aria-hidden="true"
+          className="absolute left-[18px] md:left-[calc(50%-2px)] top-4 bottom-4 w-1 rounded-full origin-top pointer-events-none"
+          style={{
+            scaleY: reduceMotion ? 1 : fillScaleY,
+            backgroundImage:
+              "linear-gradient(to bottom, var(--accent-mid), var(--accent-strong))",
+          }}
+        />
 
         {experienceData.map((exp, index) => {
           const isLeft = index % 2 === 0;

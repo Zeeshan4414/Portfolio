@@ -1,3 +1,16 @@
+// Phase 3.5 v13 "Ink & Interface" — SECTIONS (PREPARATION ONLY).
+// v13: pointer-tracking spotlight on each card (radial highlight in
+// the accent vars following --mx/--my, set directly on the DOM node
+// so mousemove never re-renders React) + screenshot zoom inside a
+// clipped wrapper. Pointer-fine only: the handler bails on touch /
+// coarse pointers and the overlay's hover opacity is gated behind
+// @media (pointer: fine), so a tap never leaves a stuck glow.
+// Under reduced motion the handler bails too — the overlay then
+// shows as a static centred colour wash (colour kept, movement
+// removed, per the index.css tiering). The old fixed amber ambient
+// glow is replaced by the spotlight; card lift, text, links,
+// numbering and tags are unchanged. No transition-all, no
+// backdrop-blur (v6 flicker lesson).
 // Phase 3.5 v2 — PREPARATION ONLY, not applied. v2: card hover lift
 // strengthened (-translate-y-2/scale-1.02 -> -translate-y-3/scale-1.03)
 // so it is clearly visible; no card content changed.
@@ -34,6 +47,21 @@ import { projectData } from '../data/projectsData';
 import Reveal from '../../../components/ui/Reveal';
 import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 
+// Spotlight tracking: writes --mx/--my straight onto the card node
+// (no state, no re-render). Guarded to fine pointers with hover, and
+// off under reduced motion (overlay stays a static centred wash).
+const handleSpotlight = (event) => {
+  if (
+    !window.matchMedia('(pointer: fine) and (hover: hover)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+};
+
 const Projects = () => {
   return (
     <div className="mt-32 flex flex-col justify-center items-center mb-20 px-4" id="projects">
@@ -54,23 +82,39 @@ const Projects = () => {
         {projectData.map((project) => (
           <div
             key={project.id}
+            onMouseMove={handleSpotlight}
             className="group relative flex flex-col w-full max-w-[360px]
               rounded-3xl border border-black/10 dark:border-white/10
               bg-white/80 dark:bg-black/50 shadow-md
               transition-transform duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02] overflow-hidden"
           >
-            {/* Project screenshot (placeholder until a real screenshot is supplied) */}
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              width={1200}
-              height={750}
-              loading="lazy"
-              className="w-full aspect-[8/5] object-cover"
-            />
+            {/* Project screenshot (placeholder until a real screenshot is supplied).
+                Clipped wrapper so the hover zoom never paints over the
+                card body below it. */}
+            <div className="overflow-hidden shrink-0">
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={1200}
+                height={750}
+                loading="lazy"
+                className="block w-full aspect-[8/5] object-cover transition-transform duration-500 ease-out [@media(pointer:fine)]:group-hover:scale-105"
+              />
+            </div>
 
-            {/* Soft Ambient Hover Glow */}
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            {/* v13 spotlight: radial accent highlight tracking the
+                pointer via --mx/--my (defaults to card centre).
+                Opacity-only fade, pointer-events-none so links stay
+                clickable, hover gated to fine pointers. color-mix
+                keeps --accent-mid quiet enough to sit over text. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-10 opacity-0 [@media(pointer:fine)]:group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent-mid) 16%, transparent), transparent 70%)',
+              }}
+            />
 
             <div className="flex flex-col flex-1 p-6">
               <div className="flex justify-between items-center mb-3">
