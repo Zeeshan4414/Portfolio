@@ -1,4 +1,11 @@
-// Phase 3 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Phase 3.5 — edited version (PREPARATION ONLY, not applied, nothing pushed).
+// Base: Phase 3 Portfolio.jsx. Phase 3.5 (Lift 2): accent state lives
+// here, persisted like the theme, applied as data-accent on <html>
+// (CSS variables in index.css), passed to Hero's accent dots; the
+// scroll-progress bar uses the accent colour. No auto-advance. Also
+// dropped the pre-existing unused ThemeToggle import (Navbar renders
+// the toggle; the component was imported but never used).
+// Phase 3 changes kept:
 // Source: main @ e2df5c36, src/pages/Portfolio.jsx.
 // Changes vs main:
 // - Deleted the fake 1200ms preloader: no `loading` state, no setTimeout,
@@ -15,7 +22,6 @@ import Hero from '../features/portfolio/components/Hero';
 import About from '../features/portfolio/components/About';
 import Services from '../features/portfolio/components/Services';
 import ScrollToTopButton from '../components/ui/ScrollToTop';
-import Theme from '../components/ui/ThemeToggle';
 import '../styles/Theme.css';
 import '../App.css';
 import Footer from '../components/layout/Footer';
@@ -26,6 +32,10 @@ import { motion, useScroll } from 'framer-motion';
 
 const Portfolio = () => {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [accent, setAccent] = useState(() => {
+    const saved = localStorage.getItem('accent');
+    return ['indigo', 'emerald', 'rose'].includes(saved) ? saved : 'indigo';
+  });
   const { scrollYProgress } = useScroll();
 
   const toggleTheme = () => {
@@ -33,6 +43,40 @@ const Portfolio = () => {
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
   };
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-accent', accent);
+    localStorage.setItem('accent', accent);
+  }, [accent]);
+
+  // Phase 3.5 v5: fresh load at /#services (etc.) stayed at the hero
+  // because the browser tries the anchor before React renders the
+  // sections, so the target does not exist yet. After mount, if the
+  // hash names a known section, jump to it once. scrollIntoView
+  // honours the CSS scroll-margin-top, so the heading + splash land
+  // clear of the sticky navbar. Instant behaviour: no smooth-scroll
+  // journey from the hero on first load (also correct for
+  // reduced-motion). No hash / unknown hash: untouched, normal load.
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '');
+    const sections = ['about', 'experience', 'services', 'projects', 'contact'];
+    if (!sections.includes(id)) return;
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+    // Double rAF: wait for first paint/layout of all sections.
+    const raf = requestAnimationFrame(() => requestAnimationFrame(jump));
+    // Late layout (fonts/images) can shift the target; one short
+    // correction, only while the hash still points at this section.
+    const timer = setTimeout(() => {
+      if (window.location.hash === `#${id}`) jump();
+    }, 300);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -56,7 +100,7 @@ const Portfolio = () => {
     <>
       {/* Scroll Progress Bar — kept: useScroll + scaleX is transform-only */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-yellow-400 via-orange-500 to-indigo-500 origin-left z-[100]"
+        className="accent-bg fixed top-0 left-0 right-0 h-1.5 origin-left z-[100]"
         style={{ scaleX: scrollYProgress }}
       />
 
@@ -71,7 +115,7 @@ const Portfolio = () => {
           theme={theme}
           toggleTheme={toggleTheme}
         />
-        <Hero />
+        <Hero accent={accent} setAccent={setAccent} />
         <About />
         <Experience />
         <Services />

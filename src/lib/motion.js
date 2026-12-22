@@ -13,13 +13,16 @@
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-// The single section-reveal variant. 0.5s, fires once via Reveal.jsx.
+// The single section-reveal variant. v2 (2026-12-21, user feedback:
+// animation was not visible enough): travel raised 24px -> 44px and
+// duration 0.5s -> 0.65s so the rise is actually noticeable, still
+// transform/opacity only, fires once via Reveal.jsx.
 export const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 44 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: EASE },
+    transition: { duration: 0.65, ease: EASE },
   },
 };
 
@@ -42,4 +45,97 @@ export const fadeOnly = {
     opacity: 1,
     transition: { duration: 0.15, ease: "easeOut" },
   },
+};
+
+// --- Phase 3.5 additions -------------------------------------------------
+// Written against framer-motion (dependency on main today), same as the
+// rest of this module, so the Phase 4 motion/react migration still
+// touches only this file and Reveal.jsx.
+
+// Lift 1 (v4, throw-in): one character of the hero name, thrown in
+// like the section headings (user request 2026-12-21). Each letter
+// arcs in from up-left (x -0.35em, y -0.9em, rotate -14deg), falls
+// to its slot, lands with a squash (scaleY 0.88), bounces once
+// (y -0.12em) and settles. Keyframes, 0.65s per letter; SplitReveal
+// staggers 40ms/char, 14 chars, delay 0.1s in Hero -> last letter
+// lands ~1.27s. Transform only, layout box never moves (no shift,
+// comma is part of the split text), opacity starts at 0.85 so the
+// headline is painted immediately (no LCP delay).
+export const splitChar = {
+  hidden: { x: "-0.35em", y: "-0.9em", rotate: -14, scaleX: 1, scaleY: 1, opacity: 0.85 },
+  visible: {
+    x: ["-0.35em", "-0.12em", "0em", "0em", "0em"],
+    y: ["-0.9em", "-0.55em", "0em", "-0.12em", "0em"],
+    rotate: [-14, 5, -2, 1, 0],
+    scaleX: [1, 0.98, 1.05, 0.99, 1],
+    scaleY: [1, 1.03, 0.88, 1.02, 1],
+    opacity: [0.85, 1, 1, 1, 1],
+    transition: {
+      duration: 0.65,
+      times: [0, 0.35, 0.62, 0.82, 1],
+      ease: ["easeOut", "easeIn", "easeOut", "easeIn"],
+    },
+  },
+};
+
+// Lift 2 (v2, stronger): idle float for ONE hero element (the avatar).
+// User feedback was that a few px was invisible, so amplitude is now a
+// clearly visible 16px bob with +-2.5deg tilt on a 5s cycle. These
+// are the only repeat: Infinity animations in the bundle, and Hero.jsx
+// only applies them when the element is on screen and reduced motion
+// is off; the Phase 3 CSS baseline also collapses them under
+// prefers-reduced-motion.
+export const idleFloat = {
+  animate: { y: [0, -16, 0], rotate: [0, 2.5, 0, -2.5, 0] },
+  transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+};
+
+// Companion shadow for the float: as the avatar rises the shadow
+// shrinks and lightens, as it lands the shadow grows back — the
+// levitation cue the reference site uses. Same 5s cycle, transform/
+// opacity only, same on-screen + reduced-motion gating in Hero.jsx.
+export const idleShadow = {
+  animate: { scale: [1, 0.78, 1], opacity: [1, 0.5, 1] },
+  transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+};
+
+// --- Phase 3.5 v13: "Ink & Interface" heading -------------------
+// Paint splash behind every heading retired (user-approved
+// modern direction). Heading rises blur-to-sharp, paint-stroke
+// underline draws in, one droplet pops. Every variant has a
+// "settled" state (final values, no transition) for the v12
+// visibility failsafe and reduced motion. Transform/opacity
+// only, except blur <0.7s on the one heading element.
+
+export const inkRise = {
+  hidden: { y: 26, opacity: 0, filter: "blur(6px)" },
+  visible: {
+    y: 0,
+    opacity: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.65, ease: EASE },
+  },
+  settled: { y: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0 } },
+};
+
+// SVG path draw: pathLength 0 -> 1 after the heading lands.
+export const strokeDraw = {
+  hidden: { pathLength: 0, opacity: 0 },
+  visible: {
+    pathLength: 1,
+    opacity: 1,
+    transition: { delay: 0.35, duration: 0.7, ease: "easeInOut" },
+  },
+  settled: { pathLength: 1, opacity: 1, transition: { duration: 0 } },
+};
+
+// Droplet pop at the stroke end, spring overshoot.
+export const dropletPop = {
+  hidden: { scale: 0, opacity: 0 },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: { delay: 0.95, type: "spring", stiffness: 420, damping: 14 },
+  },
+  settled: { scale: 1, opacity: 1, transition: { duration: 0 } },
 };

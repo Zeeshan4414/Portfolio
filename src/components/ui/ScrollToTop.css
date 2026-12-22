@@ -1,42 +1,65 @@
+/* Phase 3.5 v15 Part A — premium scroll-to-top.
+   Circular glass button on the design tokens: hairline border,
+   soft layered shadow, accent hover, gentle lift. Hidden state
+   is fully inert (visibility + pointer-events), not just faded. */
 .scroll-to-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: transparent;
-    border: 1px solid grey;
-    color: #fff;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    z-index: 1000;
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-glass-scrolled);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.96);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-to-top.visible:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent-text-color);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px) scale(1);
+}
+
+.scroll-to-top.visible:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.scroll-to-top:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-top,
+  .scroll-to-top.visible,
+  .scroll-to-top.visible:hover,
+  .scroll-to-top.visible:active {
+    transform: none;
   }
-  [data-theme="light"] .scroll-to-top{
-    
-    color: grey;
-  }
-  [data-theme="light"] .scroll-to-top:hover{
-   
-    color: white;
-  }
-  
-  .scroll-to-top.visible {
-    opacity: 0.5;
-    transform: translateX(0);
-  }
-  
-  .scroll-to-top:hover {
-    background: linear-gradient(135deg, #f8f8f8, #585858);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-    opacity: 1;
-  }
-  
-  .scroll-to-top:active {
-    transform: scale(1.1);
-  }
-  
+}

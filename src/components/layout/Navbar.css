@@ -1,42 +1,99 @@
-.nav{
-    
-    box-shadow: 0 2px 10px rgba(32, 32, 32, 0.4);
-    background-color: rgb(46, 45, 45);
-    border-radius: 10px;
-    margin: 20px 70px;
-    overflow: hidden;
-    height: 5rem;
-    padding: 0 10px;
+/* Phase 3.5 v15 Part A — premium navbar chrome.
+   PREPARATION ONLY. This file was dead legacy CSS (.nav/.navItems,
+   never imported by Navbar.jsx); it now holds the navbar's token-
+   driven surfaces and Navbar.jsx imports it. Layout/spacing stays
+   in Tailwind classes in the JSX; colour/surface/shadow live here
+   so they follow the design tokens in index.css exactly. */
+
+/* Floating glass pill: hairline border all round (the bottom edge
+   is the hairline the eye reads), saturated blur, soft nav shadow.
+   Resting state is quieter; .is-scrolled firms up opacity/shadow
+   so content passing underneath stays legible. */
+.premium-nav {
+  background-color: var(--surface-glass);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.premium-nav.is-scrolled {
+  background-color: var(--surface-glass-scrolled);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-nav);
 }
 
-.navItems li {
-    position: relative;
-    list-style: none;
-    padding-bottom: 5px; 
-  }
-  
-  .navItems li::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0; 
-    height: 2px;
-    background-color: rgb(114, 198, 219); 
-    transition: width 0.5s ease-in-out; 
-  }
-  
-  .navItems li:hover::after {
-    width: 100%;
-  }
-  .navItems li:hover {
-    cursor: pointer;
-  }
-  .navItems li a{
-    text-decoration: none;
-    color: whitesmoke
-  }
-  .navItems li a:hover{
-    color: rgb(114, 198, 219)
-  }
+/* Desktop links: 14px medium, secondary -> primary on hover.
+   The accent underline sweep itself is `nav a` in index.css;
+   padding-bottom gives it a consistent baseline offset. */
+.premium-nav-link {
+  display: inline-block;
+  padding-bottom: 0.25rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.premium-nav-link:hover,
+.premium-nav-link:focus-visible {
+  color: var(--text-primary);
+}
 
+/* Mobile menu panel: same glass family as the pill, one step more
+   opaque (it floats over content), card radius, layered shadow.
+   Works in light theme too — it was hard-coded dark before. */
+.premium-mobile-panel {
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+}
+.premium-mobile-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.premium-mobile-link:hover,
+.premium-mobile-link:focus-visible {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+/* Round icon button (mobile menu toggle): hairline + muted glass,
+   matching the theme toggle's pill weight. */
+.premium-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-glass);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.premium-icon-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
