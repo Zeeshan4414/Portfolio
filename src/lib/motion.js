@@ -99,152 +99,88 @@ export const idleShadow = {
   transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
 };
 
-// --- Phase 3.5 v4: real "throw-in" --------------------------------------
-// User asked for headings thrown in like a real object: arc, landing
-// bounce/settle, coloured background staying visible (Head.jsx).
-// Gravity feel via keyframes: easeOut while rising to the arc peak,
-// easeIn while falling, squash on landing (scaleY down / scaleX out,
-// origin-bottom in Head.jsx), then two decaying bounces. Transform +
-// opacity only. Fires once via whileInView in Head.jsx.
-//
-// Desktop trajectory (0.95s): launched from x -170px / y +24px,
-// rotated -11deg; peaks at y -84px around 32% (x -95, rotate +7);
-// falls to land at 68% (x 0, y 0, squash 0.86/1.06); bounces to
-// y -16px at 82% and y -6px at 92%; settles at 100% fully visible.
-export const throwIn = {
-  hidden: { x: -170, y: 24, rotate: -11, scaleX: 1, scaleY: 1, opacity: 0 },
-  visible: {
-    x: [-170, -95, -25, 0, 0, 0, 0],
-    y: [24, -84, -38, 0, -16, -6, 0],
-    rotate: [-11, 7, -3, 1.5, -1, 0.4, 0],
-    scaleX: [1, 0.98, 1, 1.06, 0.99, 1, 1],
-    scaleY: [1, 1.04, 1, 0.86, 1.03, 0.98, 1],
-    opacity: [0, 1, 1, 1, 1, 1, 1],
-    transition: {
-      duration: 0.95,
-      times: [0, 0.32, 0.55, 0.68, 0.82, 0.92, 1],
-      ease: ["easeOut", "easeIn", "easeIn", "easeOut", "easeIn", "easeOut"],
-    },
-  },
-};
-
-// Mobile (<640px): same throw, roughly half the distance/rotation so
-// the heading never leaves a 360-390px viewport mid-flight.
-export const throwInSmall = {
-  hidden: { x: -80, y: 16, rotate: -6, scaleX: 1, scaleY: 1, opacity: 0 },
-  visible: {
-    x: [-80, -45, -12, 0, 0, 0, 0],
-    y: [16, -48, -20, 0, -10, -4, 0],
-    rotate: [-6, 4, -2, 1, -0.6, 0.3, 0],
-    scaleX: [1, 0.99, 1, 1.05, 0.99, 1, 1],
-    scaleY: [1, 1.03, 1, 0.88, 1.02, 0.99, 1],
-    opacity: [0, 1, 1, 1, 1, 1, 1],
-    transition: {
-      duration: 0.9,
-      times: [0, 0.32, 0.55, 0.68, 0.82, 0.92, 1],
-      ease: ["easeOut", "easeIn", "easeIn", "easeOut", "easeIn", "easeOut"],
-    },
-  },
-};
-
-// --- Phase 3.5 v8/v10: paint thrown FROM THE FRONT, readable ---
-// v10: splash is the real paint-splash.webp asset (droplets/drips
-// baked in), start scale retuned 3.2 -> 2.8 desktop / 2.2 mobile
-// for the larger settled size (620px / <=340px, see Head.jsx).
-// User correction 2026-12-22: throw colour from the FRONT side,
-// self-made splash, colours matching the previous multicolour
-// image. v7 QA: sequencing read, but the throw was too fast/small
-// to register — the large/close start was never seen. v8 slows
-// the approach so the eye tracks large+blurred (close to camera)
-// shrinking away to the wall, then splat. x stays 0 throughout.
-//
-// Timeline (desktop, total 1.75s shared with headingFall):
-//  0.00s  scale 2.80, y +72, rotate -8, blur 10px, opacity 0
-//         (paint right in front of the viewer, low in frame)
-//  0.25s  scale 2.00, y +40, blur 6px — flying away, shrinking
-//  0.50s  IMPACT: scaleX 1.38 / scaleY 0.76 spread squash,
-//         blur 0; multicolour droplets burst (delay 0.50)
-//  0.66s  recoil scaleX 0.94 / scaleY 1.08
-//  0.82s  settled paint scale 1; drips run (paintDrip ~0.85+)
-//  0.95s  heading starts falling; lands 1.35s, splash pulses
-//         at impact, bounces, all settled by 1.75s.
-// Blur is filter-only, <0.5s, one element: the depth cue.
+// --- Phase 3.5 v11: front throw, professional choreography ---
+// Paint thrown FROM THE FRONT (x stays 0, starts large/close/
+// blurred on the viewer side, shrinks away to the wall), splat,
+// short pause, heading falls onto the paint. v11 tightens the
+// total 1.75s -> 1.35s desktop (1.25s mobile): five headings a
+// page must feel like a signature, not a wait. Beats stay
+// readable: approach 0.38s, impact, recoil, settled paint by
+// 0.62s, heading falls 0.72s, lands 1.05s with squash/bounces,
+// splash pulses at impact, settled 1.35s. Transform/opacity
+// only except blur <0.4s on the one paint element (depth cue).
+// No will-change in Head.jsx: framer-motion promotes during the
+// animation and releases after, avoiding five permanent layers.
 
 export const paintThrow = {
-  hidden: { x: 0, y: 72, rotate: -8, scaleX: 2.8, scaleY: 2.8, opacity: 0, filter: "blur(10px)" },
+  hidden: { x: 0, y: 48, rotate: -6, scaleX: 2.4, scaleY: 2.4, opacity: 0, filter: "blur(8px)" },
   visible: {
     x: [0, 0, 0, 0, 0, 0, 0, 0],
-    y: [72, 40, 3, -4, 0, 0, 4, 0],
-    rotate: [-8, -4, 2, -1.2, 0, 0, 0, 0],
-    scaleX: [2.8, 2.0, 1.38, 0.94, 1, 1, 1.09, 1],
-    scaleY: [2.8, 2.0, 0.76, 1.08, 1, 1, 0.92, 1],
-    opacity: [0, 1, 1, 1, 1, 1, 1, 1],
-    filter: ["blur(10px)", "blur(6px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
-    transition: {
-      duration: 1.75,
-      times: [0, 0.14, 0.29, 0.38, 0.47, 0.74, 0.79, 0.88],
-      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
-    },
-  },
-};
-
-// Mobile (<640px): same front throw, start scale 2.20 so the
-// near-camera paint fills but never swallows a 360-390px screen.
-export const paintThrowSmall = {
-  hidden: { x: 0, y: 54, rotate: -7, scaleX: 2.2, scaleY: 2.2, opacity: 0, filter: "blur(8px)" },
-  visible: {
-    x: [0, 0, 0, 0, 0, 0, 0, 0],
-    y: [54, 30, 3, -3, 0, 0, 3, 0],
-    rotate: [-7, -3.5, 1.6, -1, 0, 0, 0, 0],
-    scaleX: [2.2, 1.62, 1.34, 0.95, 1, 1, 1.08, 1],
-    scaleY: [2.2, 1.62, 0.79, 1.06, 1, 1, 0.93, 1],
+    y: [48, 26, 2, -3, 0, 0, 3, 0],
+    rotate: [-6, -3, 1.6, -1, 0, 0, 0, 0],
+    scaleX: [2.4, 1.78, 1.32, 0.95, 1, 1, 1.07, 1],
+    scaleY: [2.4, 1.78, 0.8, 1.06, 1, 1, 0.94, 1],
     opacity: [0, 1, 1, 1, 1, 1, 1, 1],
     filter: ["blur(8px)", "blur(4px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
     transition: {
-      duration: 1.65,
-      times: [0, 0.15, 0.27, 0.37, 0.46, 0.74, 0.79, 0.88],
+      duration: 1.35,
+      times: [0, 0.15, 0.28, 0.38, 0.46, 0.78, 0.83, 0.93],
       ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
     },
   },
 };
 
-// Heading falls onto the paint: held above (invisible) while the
-// paint flies and splats, then gravity drop, squash, bounce.
-export const headingFall = {
-  // v9: fully hidden pre-trigger (opacity 0 + clipped wrapper in
-  // Head.jsx, no ghost peek); fall starts at -120 inside the clip
-  // box, never under the navbar on anchor landing.
-  hidden: { y: -120, rotate: -4, scaleX: 1, scaleY: 1, opacity: 0 },
+// Mobile (<640px): start scale 1.95 — near-camera paint fills
+// the heading zone without swallowing a 360-390px viewport.
+export const paintThrowSmall = {
+  hidden: { x: 0, y: 38, rotate: -5, scaleX: 1.95, scaleY: 1.95, opacity: 0, filter: "blur(7px)" },
   visible: {
-    y: [-120, -120, 0, -24, 0, -8, 0],
-    rotate: [-4, -4, 1.5, -1, 0.5, -0.2, 0],
-    scaleX: [1, 1, 1.08, 0.99, 1.03, 1, 1],
-    scaleY: [1, 1, 0.82, 1.05, 0.94, 1.01, 1],
+    x: [0, 0, 0, 0, 0, 0, 0, 0],
+    y: [38, 20, 2, -2, 0, 0, 2, 0],
+    rotate: [-5, -2.5, 1.3, -0.8, 0, 0, 0, 0],
+    scaleX: [1.95, 1.5, 1.29, 0.96, 1, 1, 1.06, 1],
+    scaleY: [1.95, 1.5, 0.82, 1.05, 1, 1, 0.95, 1],
+    opacity: [0, 1, 1, 1, 1, 1, 1, 1],
+    filter: ["blur(7px)", "blur(3px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)", "blur(0px)"],
+    transition: {
+      duration: 1.25,
+      times: [0, 0.16, 0.29, 0.39, 0.47, 0.78, 0.83, 0.93],
+      ease: ["easeIn", "easeIn", "easeOut", "easeInOut", "linear", "easeOut", "easeOut"],
+    },
+  },
+};
+
+// Heading falls onto the paint: held invisible above while the
+// paint flies/splats (clipped wrapper in Head.jsx, no ghost),
+// gravity drop, squash, two decaying bounces, settle.
+export const headingFall = {
+  hidden: { y: -92, rotate: -3.5, scaleX: 1, scaleY: 1, opacity: 0 },
+  visible: {
+    y: [-92, -92, 0, -18, 0, -6, 0],
+    rotate: [-3.5, -3.5, 1.2, -0.8, 0.4, -0.15, 0],
+    scaleX: [1, 1, 1.07, 0.99, 1.02, 1, 1],
+    scaleY: [1, 1, 0.84, 1.04, 0.95, 1.01, 1],
     opacity: [0, 0, 1, 1, 1, 1, 1],
     transition: {
-      duration: 1.75,
-      times: [0, 0.54, 0.77, 0.86, 0.93, 0.97, 1],
+      duration: 1.35,
+      times: [0, 0.53, 0.78, 0.87, 0.94, 0.98, 1],
       ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
     },
   },
 };
 
 export const headingFallSmall = {
-  hidden: { y: -92, rotate: -3, scaleX: 1, scaleY: 1, opacity: 0 },
+  hidden: { y: -72, rotate: -2.5, scaleX: 1, scaleY: 1, opacity: 0 },
   visible: {
-    y: [-92, -92, 0, -16, 0, -6, 0],
-    rotate: [-3, -3, 1, -0.7, 0.3, -0.1, 0],
-    scaleX: [1, 1, 1.07, 0.99, 1.02, 1, 1],
-    scaleY: [1, 1, 0.84, 1.04, 0.95, 1.01, 1],
+    y: [-72, -72, 0, -13, 0, -5, 0],
+    rotate: [-2.5, -2.5, 0.9, -0.6, 0.3, -0.1, 0],
+    scaleX: [1, 1, 1.06, 0.99, 1.02, 1, 1],
+    scaleY: [1, 1, 0.86, 1.03, 0.96, 1.01, 1],
     opacity: [0, 0, 1, 1, 1, 1, 1],
     transition: {
-      duration: 1.65,
-      times: [0, 0.55, 0.76, 0.85, 0.92, 0.97, 1],
+      duration: 1.25,
+      times: [0, 0.54, 0.78, 0.87, 0.94, 0.98, 1],
       ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
     },
   },
 };
-
-// v10: paintDroplet / paintDrip variants removed — droplets and
-// drips are baked into paint-splash.webp; an extra burst layer on
-// top of the real asset would look doubled/fake.
