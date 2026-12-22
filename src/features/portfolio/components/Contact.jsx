@@ -75,10 +75,14 @@ const ContactForm = ({ theme }) => {
           delay={0}
           className="md:col-span-5 flex flex-col gap-6 w-full h-full"
         >
-          <div className="h-full flex flex-col justify-center p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
-            <h3 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-7">Let's Connect</h3>
-            <div className="flex flex-col gap-6">
-              <div className="flex items-center gap-4">
+          {/* v17: content distributed over the full card height
+              (justify-between + hairline-separated rows) instead
+              of a centred cluster with void above/below. Same
+              content, no invented rows. */}
+          <div className="h-full flex flex-col justify-between gap-10 p-7 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
+            <h3 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">Let's Connect</h3>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-4 py-6 border-t border-black/[0.07] dark:border-white/10">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
                   <FaEnvelope size={20} />
                 </div>
@@ -102,7 +106,7 @@ const ContactForm = ({ theme }) => {
                 </div>
               </div> */}
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 py-6 border-t border-b border-black/[0.07] dark:border-white/10">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
                   <FaMapMarkerAlt size={20} />
                 </div>
@@ -122,7 +126,7 @@ const ContactForm = ({ theme }) => {
           delay={0.1}
           className="md:col-span-7 w-full h-full"
         >
-          <div className="h-full p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+          <div className="h-full p-7 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
           <form ref={form} onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>

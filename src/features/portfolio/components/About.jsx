@@ -62,7 +62,7 @@ const About = () => {
         {/* Card 1: Biography (col-span-8) */}
         <Reveal delay={0} className="md:col-span-8">
         <div
-          className="h-full p-7 sm:p-9 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-center"
+          className="h-full p-7 sm:p-9 rounded-3xl bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-center"
         >
           <h3 className="text-[22px] sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white mb-5">My Story</h3>
           <div className="flex flex-col gap-4 text-[15px] sm:text-base text-gray-600 dark:text-gray-300 leading-[1.75]">
@@ -82,7 +82,7 @@ const About = () => {
         {/* Card 2: Profile Picture (col-span-4) */}
         <Reveal delay={0.07} className="md:col-span-4">
         <div
-          className="h-full p-3 sm:p-4 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex items-center justify-center overflow-hidden"
+          className="h-full p-3 sm:p-4 rounded-3xl bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex items-center justify-center overflow-hidden"
         >
           <img
             src={Profile}
@@ -95,7 +95,7 @@ const About = () => {
         {/* Card 3: Skills Categories (col-span-8) */}
         <Reveal delay={0.14} className="md:col-span-8">
         <div
-          className="h-full p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1"
+          className="h-full p-7 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1"
         >
           <h3 className="text-[22px] sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white mb-7">Technical Capabilities</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6">
@@ -124,7 +124,7 @@ const About = () => {
         {/* Card 4: Quick Achievements (col-span-4) */}
         <Reveal delay={0.21} className="md:col-span-4">
         <div
-          className="h-full p-7 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-center divide-y divide-black/[0.05] dark:divide-white/[0.06]"
+          className="h-full p-7 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] hover:border-[var(--accent-mid)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-16px_rgba(15,23,42,0.18)] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-center divide-y divide-black/[0.05] dark:divide-white/[0.06]"
         >
           {[
             { icon: <FaLaptopCode size={19} className="text-[var(--accent-text-color)]" />, number: "15+", label: "Projects Completed" },

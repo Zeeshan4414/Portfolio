@@ -91,7 +91,7 @@ const ACCENTS = [
 const INK_BLOBS = [
   {
     // Main swirl: conic sweep of the accent, slowly rotating.
-    className: 'inset-0 opacity-45 dark:opacity-35',
+    className: 'inset-0 opacity-[0.65] dark:opacity-35',
     background:
       'conic-gradient(from 210deg at 50% 50%, var(--accent-mid), transparent 26%, var(--accent-mid) 52%, transparent 72%, var(--accent-strong))',
     animate: { rotate: [0, 360], scale: [1, 1.08, 1] },
@@ -100,7 +100,7 @@ const INK_BLOBS = [
   },
   {
     // Accent pool drifting toward the top-right.
-    className: '-top-6 -right-4 h-3/5 w-3/5 opacity-50 dark:opacity-40',
+    className: '-top-6 -right-4 h-3/5 w-3/5 opacity-70 dark:opacity-40',
     background:
       'radial-gradient(circle at 50% 50%, var(--accent-mid) 0%, transparent 70%)',
     animate: { x: [0, 14, -8, 0], y: [0, -10, 6, 0], scale: [1, 1.12, 0.96, 1] },
@@ -109,7 +109,7 @@ const INK_BLOBS = [
   },
   {
     // Soft accent pool bottom-left (v16: amber retired, one accent).
-    className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-30 dark:opacity-25',
+    className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-45 dark:opacity-25',
     background:
       'radial-gradient(circle at 50% 50%, var(--accent-soft) 0%, transparent 70%)',
     animate: { x: [0, -12, 8, 0], y: [0, 8, -6, 0], scale: [1, 0.94, 1.1, 1] },
@@ -121,7 +121,7 @@ const INK_BLOBS = [
 const InkMesh = ({ active }) => (
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute -inset-x-6 sm:-inset-x-10 -top-6 sm:-top-8 -bottom-2 z-0"
+    className="pointer-events-none absolute -inset-x-10 sm:-inset-x-24 -top-8 sm:-top-12 -bottom-4 z-0"
   >
     {INK_BLOBS.map((blob, i) => (
       <motion.div
@@ -206,13 +206,13 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
   const floatEnabled = avatarInView && !reduceMotion;
 
   return (
-    <div className="flex flex-col items-center gap-5 sm:gap-7 mt-12 sm:mt-16 mb-16 sm:mb-20 text-center px-5" id="home">
+    <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 sm:gap-7 mt-12 sm:mt-16 mb-16 sm:mb-20 text-center px-5" id="home">
 
       {/* Availability Status Badge */}
       <Reveal
         delay={0}
         y={16}
-        className="inline-flex items-center gap-2.5 bg-white/70 dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 border border-black/[0.08] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.05)] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.06em]"
+        className="inline-flex items-center gap-2.5 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.05)] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.06em]"
       >
         <span className="relative flex h-2 w-2">
           <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50"></span>
@@ -276,7 +276,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       {/* Headline — stable lines, comma inside the split name so it
           can never detach or hang. Full text in aria-label; every
           visible span is aria-hidden. */}
-      <div className="max-w-4xl flex flex-col mt-4">
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center mt-4">
         <h1
           aria-label="I'm Zeeshan Ahmad, MERN Stack Developer"
           className="font-black tracking-tight text-gray-900 dark:text-white"
@@ -305,7 +305,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
 
       {/* Subdescription */}
       <Reveal delay={0.42} y={16}>
-        <p className="max-w-xl text-[15px] sm:text-base text-gray-600 dark:text-gray-400 leading-[1.75]">
+        <p className="mx-auto max-w-2xl text-[15px] sm:text-base text-gray-600 dark:text-gray-400 leading-[1.75]">
           I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.
         </p>
       </Reveal>
@@ -332,7 +332,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           download={'Resume'}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] bg-white/80 dark:bg-white/[0.05] hover:bg-white dark:hover:bg-white/10 text-gray-800 dark:text-white font-semibold tracking-[0.01em] border border-black/[0.08] dark:border-white/10 hover:border-black/[0.16] dark:hover:border-white/20 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-[background-color,border-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
+          className="flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] bg-white dark:bg-white/[0.05] hover:bg-white dark:hover:bg-white/10 text-gray-800 dark:text-white font-semibold tracking-[0.01em] border border-black/[0.08] dark:border-white/10 hover:border-black/[0.16] dark:hover:border-white/20 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-[background-color,border-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
         >
           <FaDownload size={14} />
           <span>My Resume</span>
@@ -342,7 +342,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       {/* Accent switcher — centred group under the CTAs, readable
           label aligned with the dots. Dots are visually 28px inside
           44px touch targets; selected ring is accent-coloured. */}
-      <Reveal delay={0.58} y={16} className="flex items-center justify-center gap-0.5 rounded-full border border-black/[0.06] dark:border-white/10 bg-white/60 dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.04)] py-1 pl-5 pr-2">
+      <Reveal delay={0.58} y={16} className="flex items-center justify-center gap-0.5 rounded-full border border-black/[0.10] dark:border-white/10 bg-white dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.04)] py-1 pl-5 pr-2">
         <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
           Accent
         </span>

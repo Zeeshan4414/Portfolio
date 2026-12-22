@@ -81,23 +81,30 @@ const Projects = () => {
             key={project.id}
             onMouseMove={handleSpotlight}
             className={`group relative flex flex-col w-full h-full max-w-[360px] lg:col-span-2 ${index === 3 ? 'lg:col-start-2' : ''} ${index === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}
-              rounded-3xl border border-black/[0.08] dark:border-white/10 hover:border-[var(--accent-mid)]
-              bg-white/80 dark:bg-white/[0.03]
-              shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]
+              rounded-3xl border border-black/[0.10] dark:border-white/10 hover:border-[var(--accent-mid)]
+              bg-white dark:bg-white/[0.03]
+              shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]
               hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]
               transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 overflow-hidden`}
           >
             {/* Project screenshot (placeholder until a real screenshot is supplied).
                 Clipped wrapper so the hover zoom never paints over the
                 card body below it. */}
-            <div className="relative overflow-hidden shrink-0 m-3 mb-0 rounded-2xl ring-1 ring-black/[0.06] dark:ring-white/10">
+            {/* v17: wrapper carries the artwork's native 8/5
+                (1200x750) aspect and the img is object-contain
+                with padding — v16 forced aspect-[4/3]
+                object-cover scale-1.02, which cropped the
+                baked-in poster text at the left edge of every
+                card. Padding is the text safe margin: hover
+                zoom 1.04 stays inside it, nothing clips. */}
+            <div className="relative aspect-[8/5] overflow-hidden shrink-0 m-3 mb-0 rounded-2xl bg-[var(--surface-muted)] ring-1 ring-black/[0.08] dark:ring-white/10">
               <img
                 src={project.image}
                 alt={project.imageAlt}
                 width={1200}
                 height={750}
                 loading="lazy"
-                className="block w-full aspect-[4/3] object-cover scale-[1.02] [filter:grayscale(45%)_saturate(0.55)_contrast(1.03)] transition-[transform,filter] duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-[1.07] [@media(pointer:fine)]:group-hover:[filter:grayscale(10%)_saturate(0.9)_contrast(1.02)] motion-reduce:transition-none"
+                className="absolute inset-0 block h-full w-full object-contain p-2 sm:p-2.5 [filter:grayscale(45%)_saturate(0.55)_contrast(1.03)] transition-[transform,filter] duration-700 ease-out [@media(pointer:fine)]:group-hover:scale-[1.04] [@media(pointer:fine)]:group-hover:[filter:grayscale(10%)_saturate(0.9)_contrast(1.02)] motion-reduce:transition-none"
               />
               {/* Accent multiply wash calms the rainbow placeholder
                   artwork into the one-accent system; fades on hover

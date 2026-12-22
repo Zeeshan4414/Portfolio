@@ -45,7 +45,7 @@ export default function SkillsPicker({ skills }) {
   const reset = () => setPicked([]);
 
   return (
-    <div className="w-full max-w-6xl text-left rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] p-6 sm:p-8">
+    <div className="w-full max-w-6xl text-left rounded-3xl bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.14)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_44px_-20px_rgba(0,0,0,0.65)] p-6 sm:p-8">
       <div className="flex flex-wrap items-center gap-3 mb-2">
         <h3 className="text-xl sm:text-[22px] font-bold tracking-tight text-gray-900 dark:text-white">
           Build Your Stack
@@ -76,7 +76,7 @@ export default function SkillsPicker({ skills }) {
               <div
                 key={`empty-${slot}`}
                 aria-hidden="true"
-                className="flex h-11 items-center justify-center rounded-full border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-white/50 dark:bg-transparent text-xs font-medium tabular-nums text-gray-400 dark:text-gray-600"
+                className="flex h-11 items-center justify-center rounded-full border border-dashed border-black/[0.10] dark:border-white/[0.08] bg-white/50 dark:bg-transparent text-xs font-medium tabular-nums text-gray-400 dark:text-gray-600"
               >
                 {slot + 1}
               </div>
@@ -117,7 +117,7 @@ export default function SkillsPicker({ skills }) {
               className={`inline-flex h-11 items-center px-4 rounded-full text-sm font-medium border shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[transform,background-color,border-color,color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)] ${
                 selected
                   ? "accent-bg accent-border text-white ring-1 ring-inset ring-white/15 shadow-[0_8px_20px_-8px_var(--accent-soft)]"
-                  : "bg-white/70 dark:bg-white/[0.04] border-black/[0.08] dark:border-white/10 text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-white/[0.08] hover:border-black/[0.16] dark:hover:border-white/20"
+                  : "bg-white/70 dark:bg-white/[0.04] border-black/[0.10] dark:border-white/10 text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-white/[0.08] hover:border-black/[0.16] dark:hover:border-white/20"
               } ${disabled ? "opacity-40 cursor-not-allowed shadow-none" : "cursor-pointer motion-safe:hover:-translate-y-0.5"}`}
             >
               {skill}
@@ -132,7 +132,7 @@ export default function SkillsPicker({ skills }) {
           type="button"
           onClick={undo}
           disabled={picked.length === 0}
-          className="h-11 px-5 rounded-full text-sm font-semibold bg-transparent text-gray-700 dark:text-gray-200 border border-black/[0.08] dark:border-white/10 transition-[background-color,border-color,color] duration-200 hover:bg-black/[0.03] dark:hover:bg-white/[0.06] hover:border-black/[0.16] dark:hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent"
+          className="h-11 px-5 rounded-full text-sm font-semibold bg-transparent text-gray-700 dark:text-gray-200 border border-black/[0.10] dark:border-white/10 transition-[background-color,border-color,color] duration-200 hover:bg-black/[0.03] dark:hover:bg-white/[0.06] hover:border-black/[0.16] dark:hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent"
         >
           Undo last
         </button>
@@ -140,7 +140,7 @@ export default function SkillsPicker({ skills }) {
           type="button"
           onClick={reset}
           disabled={picked.length === 0}
-          className="h-11 px-5 rounded-full text-sm font-semibold bg-transparent text-gray-700 dark:text-gray-200 border border-black/[0.08] dark:border-white/10 transition-[background-color,border-color,color] duration-200 hover:bg-black/[0.03] dark:hover:bg-white/[0.06] hover:border-black/[0.16] dark:hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent"
+          className="h-11 px-5 rounded-full text-sm font-semibold bg-transparent text-gray-700 dark:text-gray-200 border border-black/[0.10] dark:border-white/10 transition-[background-color,border-color,color] duration-200 hover:bg-black/[0.03] dark:hover:bg-white/[0.06] hover:border-black/[0.16] dark:hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent"
         >
           Reset
         </button>

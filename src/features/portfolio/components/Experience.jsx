@@ -135,7 +135,7 @@ const Experience = () => {
               <Reveal
                 className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] relative`}
               >
-              <div className="group p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/10 hover:border-[var(--accent-mid)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1">
+              <div className="group p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 hover:border-[var(--accent-mid)] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1">
                 {/* Micro Briefcase Icon */}
                 <div className="inline-flex items-center gap-2 mb-5 text-[11px] tracking-[0.14em] uppercase font-mono font-semibold text-[var(--accent-text-color)] border border-[var(--accent-soft)] bg-black/[0.02] dark:bg-white/[0.03] px-3 py-1.5 rounded-full">
                   <FaBriefcase />
