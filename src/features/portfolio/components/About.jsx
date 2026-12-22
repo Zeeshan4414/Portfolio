@@ -45,7 +45,7 @@ const About = () => {
 
   return (
     <div
-      className="about md:py-4 px-6 md:px-20 flex flex-col items-center gap-16"
+      className="about md:py-4 px-6 md:px-20 flex flex-col items-center gap-10 md:gap-12"
       id="about"
     >
       {/* Section Heading */}
@@ -56,7 +56,7 @@ const About = () => {
         {/* Card 1: Biography (col-span-8) */}
         <Reveal delay={0} className="md:col-span-8">
         <div
-          className="h-full p-8 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl flex flex-col justify-center transition-[transform,border-color] duration-300 hover:-translate-y-2"
+          className="h-full p-8 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/20 hover:border-[var(--accent-mid)] shadow-xl flex flex-col justify-center transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">My Story</h3>
           <div className="flex flex-col gap-4 text-sm sm:text-base text-gray-650 dark:text-gray-300 leading-relaxed text-justify">
@@ -76,7 +76,7 @@ const About = () => {
         {/* Card 2: Profile Picture (col-span-4) */}
         <Reveal delay={0.07} className="md:col-span-4">
         <div
-          className="h-full p-4 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl flex items-center justify-center overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-2"
+          className="h-full p-4 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/20 hover:border-[var(--accent-mid)] shadow-xl flex items-center justify-center overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           <img
             src={Profile}
@@ -89,7 +89,7 @@ const About = () => {
         {/* Card 3: Skills Categories (col-span-8) */}
         <Reveal delay={0.14} className="md:col-span-8">
         <div
-          className="h-full p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl transition-[transform,border-color] duration-300 hover:-translate-y-2"
+          className="h-full p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/20 hover:border-[var(--accent-mid)] shadow-xl transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Technical Capabilities</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -103,7 +103,7 @@ const About = () => {
                   {category.list.map((skill, sIdx) => (
                     <span
                       key={sIdx}
-                      className="text-xs bg-gray-500/10 dark:bg-white/5 border border-gray-450/10 dark:border-white/5 text-gray-700 dark:text-gray-300 px-2 py-1 rounded-md"
+                      className="text-xs bg-gray-500/10 dark:bg-white/5 border border-gray-450/10 dark:border-white/10 text-gray-700 dark:text-gray-300 px-2 py-1 rounded-md"
                     >
                       {skill}
                     </span>
@@ -118,7 +118,7 @@ const About = () => {
         {/* Card 4: Quick Achievements (col-span-4) */}
         <Reveal delay={0.21} className="md:col-span-4">
         <div
-          className="h-full p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 hover:border-[var(--accent-mid)] shadow-xl flex flex-col justify-center gap-5 transition-[transform,border-color] duration-300 hover:-translate-y-2"
+          className="h-full p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/20 hover:border-[var(--accent-mid)] shadow-xl flex flex-col justify-center gap-5 transition-[transform,border-color] duration-300 hover:-translate-y-2"
         >
           {[
             { icon: <FaLaptopCode size={20} className="text-sky-400" />, number: "15+", label: "Projects Completed" },
@@ -133,7 +133,7 @@ const About = () => {
                 <h4 className="text-2xl font-black text-gray-800 dark:text-white leading-none font-mono">
                   {ach.number}
                 </h4>
-                <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold font-mono mt-1 uppercase">
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold font-mono mt-1 uppercase">
                   {ach.label}
                 </p>
               </div>

@@ -6,7 +6,7 @@
 // layout shift, pointer-events-none, static under reduced motion
 // and paused off-screen (same gate as the avatar float).
 // (2) Magnetic CTAs — pointer-fine + hover-capable devices only,
-// max ~6px toward the cursor on a spring, reset on leave; touch
+// max ~8px toward the cursor on a spring, reset on leave; touch
 // and keyboard unaffected, off under reduced motion. The old
 // hover:scale-105/active:scale-95 utilities were dropped from the
 // CTAs: framer-motion's inline transform overrides Tailwind's
@@ -86,16 +86,16 @@ const ACCENTS = [
 const INK_BLOBS = [
   {
     // Main swirl: conic sweep of the accent, slowly rotating.
-    className: 'inset-0 opacity-45 dark:opacity-60',
+    className: 'inset-0 opacity-70 dark:opacity-60',
     background:
-      'conic-gradient(from 210deg at 50% 50%, var(--accent-mid), transparent 32%, var(--accent-soft) 55%, transparent 76%, var(--accent-strong))',
+      'conic-gradient(from 210deg at 50% 50%, var(--accent-mid), transparent 26%, var(--accent-mid) 52%, transparent 72%, var(--accent-strong))',
     animate: { rotate: [0, 360], scale: [1, 1.08, 1] },
     rest: { rotate: 0, scale: 1, x: 0, y: 0 },
     transition: { duration: 24, repeat: Infinity, ease: 'linear' },
   },
   {
     // Accent pool drifting toward the top-right.
-    className: '-top-6 -right-4 h-3/5 w-3/5 opacity-50 dark:opacity-65',
+    className: '-top-6 -right-4 h-3/5 w-3/5 opacity-75 dark:opacity-65',
     background:
       'radial-gradient(circle at 50% 50%, var(--accent-mid) 0%, transparent 70%)',
     animate: { x: [0, 14, -8, 0], y: [0, -10, 6, 0], scale: [1, 1.12, 0.96, 1] },
@@ -104,7 +104,7 @@ const INK_BLOBS = [
   },
   {
     // Warm counterpoint bottom-left, matching the ring's amber.
-    className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-35 dark:opacity-45',
+    className: '-bottom-6 -left-4 h-1/2 w-1/2 opacity-50 dark:opacity-45',
     background:
       'radial-gradient(circle at 50% 50%, #f59e0b 0%, transparent 70%)',
     animate: { x: [0, -12, 8, 0], y: [0, 8, -6, 0], scale: [1, 0.94, 1.1, 1] },
@@ -124,7 +124,7 @@ const InkMesh = ({ active }) => (
         initial={false}
         animate={active ? blob.animate : blob.rest}
         transition={active ? blob.transition : { duration: 0.6, ease: 'easeOut' }}
-        className={`absolute rounded-full blur-2xl ${blob.className}`}
+        className={`absolute rounded-full blur-xl ${blob.className}`}
         style={{ backgroundImage: blob.background }}
       />
     ))}
@@ -135,14 +135,14 @@ const InkMesh = ({ active }) => (
    on a spring and settles back on leave. Only on hover-capable,
    fine-pointer devices and only when motion is allowed — touch
    taps and keyboard focus behave exactly as before (the element
-   is still a plain link; only its transform moves, max 6px). */
+   is still a plain link; only its transform moves, max 8px). */
 const MagneticAnchor = ({ reduceMotion, children, ...props }) => {
   const ref = useRef(null);
   const [finePointer, setFinePointer] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 180, damping: 16, mass: 0.35 });
-  const springY = useSpring(y, { stiffness: 180, damping: 16, mass: 0.35 });
+  const springX = useSpring(x, { stiffness: 220, damping: 14, mass: 0.35 });
+  const springY = useSpring(y, { stiffness: 220, damping: 14, mass: 0.35 });
 
   useEffect(() => {
     const query = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -168,8 +168,8 @@ const MagneticAnchor = ({ reduceMotion, children, ...props }) => {
     const rect = ref.current.getBoundingClientRect();
     const dx = event.clientX - (rect.left + rect.width / 2);
     const dy = event.clientY - (rect.top + rect.height / 2);
-    x.set(Math.max(-6, Math.min(6, dx * 0.18)));
-    y.set(Math.max(-4, Math.min(4, dy * 0.18)));
+    x.set(Math.max(-8, Math.min(8, dx * 0.28)));
+    y.set(Math.max(-6, Math.min(6, dy * 0.28)));
   };
 
   const reset = () => {
@@ -201,7 +201,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
   const floatEnabled = avatarInView && !reduceMotion;
 
   return (
-    <div className="flex flex-col items-center gap-5 sm:gap-6 mt-10 sm:mt-14 mb-20 sm:mb-24 text-center px-4" id="home">
+    <div className="flex flex-col items-center gap-5 sm:gap-6 mt-10 sm:mt-14 mb-12 sm:mb-16 text-center px-4" id="home">
 
       {/* Availability Status Badge */}
       <Reveal

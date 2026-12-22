@@ -74,7 +74,7 @@ const Experience = () => {
 
   return (
     <div
-      className="mt-32 mb-20 flex flex-col justify-center items-center px-4 md:px-20"
+      className="mt-14 md:mt-16 mb-14 md:mb-16 flex flex-col justify-center items-center px-4 md:px-20"
       id="experience"
     >
       <Head name="Experience" width="md:w-[300px]" />
@@ -82,10 +82,10 @@ const Experience = () => {
       {/* Timeline container */}
       <div
         ref={timelineRef}
-        className="relative flex flex-col gap-16 mt-16 w-full max-w-4xl"
+        className="relative flex flex-col gap-10 md:gap-12 w-full max-w-4xl"
       >
         {/* Timeline Central Vertical Line */}
-        <div className="absolute left-[20px] md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-yellow-400 via-orange-500 to-indigo-500 rounded-full transform -translate-x-1/2" />
+        <div className="absolute left-[20px] md:left-1/2 top-4 bottom-4 w-1 rounded-full transform -translate-x-1/2 opacity-30" style={{ backgroundImage: "linear-gradient(to bottom, var(--accent-mid), #8b5cf6, #ec4899)" }} />
 
         {/* v13 scroll fill over the line above: same track, accent
             gradient, scaleY from the top. Left offsets centre the
@@ -113,10 +113,10 @@ const Experience = () => {
             >
               {/* Central Node — static dot now, no infinite pulse */}
               <div
-                className="absolute left-[20px] md:left-1/2 top-7 md:top-1/2 w-6 h-6 bg-gray-900 border-4 border-yellow-400 dark:border-yellow-300 rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-lg"
+                className="absolute left-[20px] md:left-1/2 top-7 md:top-1/2 w-6 h-6 bg-gray-900 border-4 border-[var(--accent-mid)] rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-lg"
               >
                 <div
-                  className="w-2.5 h-2.5 bg-yellow-400 rounded-full"
+                  className="w-2.5 h-2.5 accent-bg rounded-full"
                 />
               </div>
 
@@ -130,9 +130,9 @@ const Experience = () => {
               <Reveal
                 className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] relative`}
               >
-              <div className="p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/10 shadow-xl transition-transform duration-300 hover:-translate-y-1">
+              <div className="p-6 rounded-3xl bg-white/70 dark:bg-black/50 border border-white/20 dark:border-white/20 shadow-xl transition-transform duration-300 hover:-translate-y-1">
                 {/* Micro Briefcase Icon */}
-                <div className="flex items-center gap-2 mb-3 text-xs tracking-widest font-mono font-semibold text-yellow-500 dark:text-yellow-400">
+                <div className="flex items-center gap-2 mb-3 text-xs tracking-widest font-mono font-semibold text-amber-700 dark:text-amber-400">
                   <FaBriefcase />
                   <span>{exp.duration}</span>
                 </div>
@@ -140,7 +140,7 @@ const Experience = () => {
                 <h3 className="text-xl font-bold text-gray-800 dark:text-white">
                   {exp.role}
                 </h3>
-                <h4 className="text-md font-semibold text-indigo-500 dark:text-indigo-400 mt-1 mb-3">
+                <h4 className="text-md font-semibold text-[var(--accent-text-color)] mt-1 mb-3">
                   {exp.company}
                 </h4>
 

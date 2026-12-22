@@ -64,27 +64,19 @@ const handleSpotlight = (event) => {
 
 const Projects = () => {
   return (
-    <div className="mt-32 flex flex-col justify-center items-center mb-20 px-4" id="projects">
+    <div className="mt-14 md:mt-16 flex flex-col justify-center items-center mb-14 md:mb-16 px-4" id="projects">
       <Head name="My Projects" width="md:w-[460px]" />
 
-      {/* Accent marker above the grid. Decorative, so aria-hidden;
-          Reveal is transform/opacity only and renders plainly under
-          reduced motion. */}
-      <Reveal className="mt-8 flex items-center gap-3">
-        <span className="accent-bg block w-3 h-3 rounded-full" />
-        <span className="accent-bg block h-0.5 w-16 rounded-full opacity-60" />
-        <span className="accent-bg block w-2 h-2 rounded-full opacity-60" />
-      </Reveal>
 
       <Reveal
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 sm:mt-20 place-items-center w-full max-w-6xl"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center w-full max-w-6xl"
       >
         {projectData.map((project) => (
           <div
             key={project.id}
             onMouseMove={handleSpotlight}
             className="group relative flex flex-col w-full max-w-[360px]
-              rounded-3xl border border-black/10 dark:border-white/10
+              rounded-3xl border border-black/10 dark:border-white/20
               bg-white/80 dark:bg-black/50 shadow-md
               transition-transform duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02] overflow-hidden"
           >
@@ -118,12 +110,12 @@ const Projects = () => {
 
             <div className="flex flex-col flex-1 p-6">
               <div className="flex justify-between items-center mb-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-amber-500 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full uppercase">
+                <span className="text-xs font-mono font-bold tracking-widest text-[var(--accent-text-color)] bg-black/5 dark:bg-white/5 border border-[var(--accent-soft)] px-3 py-1 rounded-full uppercase">
                   {project.type}
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-[var(--accent-text-color)] transition-colors duration-300">
                 {project.title}
               </h3>
 
@@ -131,7 +123,7 @@ const Projects = () => {
                 {project.description}
               </p>
 
-              <p className="text-sm font-medium text-amber-600 dark:text-amber-400 leading-relaxed mb-4">
+              <p className="text-sm font-medium text-[var(--accent-text-color)] leading-relaxed mb-4">
                 {project.outcome}
               </p>
 
@@ -140,20 +132,20 @@ const Projects = () => {
                 {(project.tags || []).map((tag, idx) => (
                   <span
                     key={idx}
-                    className="text-[11px] font-medium bg-gray-500/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 border border-gray-400/10 dark:border-white/5 px-2 py-0.5 rounded-md"
+                    className="text-[11px] font-medium bg-gray-500/10 dark:bg-white/5 text-gray-600 dark:text-gray-300 border border-gray-400/10 dark:border-white/10 px-2 py-0.5 rounded-md"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-white/10 dark:border-white/5 flex items-center justify-between gap-3">
+              <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
                 {project.demoUrl ? (
                   <a
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-sky-500 dark:text-yellow-400 hover:text-sky-600 dark:hover:text-yellow-300 transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-text-color)] hover:brightness-125 transition-colors"
                   >
                     <span>{project.id === 2 ? 'This site' : 'Live Demo'}</span>
                     <FaExternalLinkAlt size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
@@ -168,7 +160,7 @@ const Projects = () => {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-[var(--accent-text-color)] transition-colors"
                   >
                     <FaGithub size={14} />
                     <span>Source Code</span>

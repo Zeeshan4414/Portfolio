@@ -41,10 +41,10 @@ const iconMap = {
 
 const Services = () => {
   return (
-    <div className="mt-32 mb-20 flex flex-col justify-center items-center px-4" id="services">
+    <div className="mt-14 md:mt-16 mb-14 md:mb-16 flex flex-col justify-center items-center px-4" id="services">
       <Head name="My Services" width="md:w-[460px]" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 sm:mt-20 place-items-center w-full max-w-6xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center w-full max-w-6xl">
         {cardData.map((card, index) => (
           <Reveal
             key={card.id}
@@ -54,11 +54,11 @@ const Services = () => {
           <div
             className="group relative flex flex-col w-full h-[21rem]
               bg-white/80 dark:bg-black/50
-              border border-black/10 dark:border-white/10 hover:border-[var(--accent-mid)]
+              border border-black/10 dark:border-white/20 hover:border-[var(--accent-mid)]
               rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-md transition-[transform,border-color] duration-300 hover:cursor-pointer hover:-translate-y-2 hover:scale-[1.02]"
           >
             {/* Ambient Background Glow on Hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ backgroundImage: "linear-gradient(to bottom right, var(--accent-soft), transparent 55%)" }} />
 
             <div className="flex justify-between items-center mb-6">
               {/* Icon Container — static now, no floating loop */}
@@ -67,12 +67,12 @@ const Services = () => {
               >
                 {iconMap[card.id] || <FaLaptopCode size={28} />}
               </div>
-              <span className="text-xs font-mono tracking-widest text-gray-400 dark:text-gray-500 bg-white/5 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded-full">
                 SERVICE {card.number}
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-indigo-400 dark:group-hover:text-indigo-300 transition-colors duration-300">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white mb-3 group-hover:text-[var(--accent-text-color)] transition-colors duration-300">
               {card.title}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -80,7 +80,7 @@ const Services = () => {
             </p>
 
             {/* Bottom arrow interaction — static now, no x loop */}
-            <div className="mt-auto pt-4 flex items-center gap-2 text-sm font-semibold text-indigo-500 dark:text-indigo-400 group-hover:underline">
+            <div className="mt-auto pt-4 flex items-center gap-2 text-sm font-semibold text-[var(--accent-text-color)] group-hover:underline">
               <span>{card.link || "Learn More"}</span>
               <span>
                 →
