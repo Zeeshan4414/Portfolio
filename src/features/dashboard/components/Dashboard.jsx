@@ -16,14 +16,14 @@ import ThemeToggle from '../../../components/ui/ThemeToggle.jsx';
 import useAdminTheme from './useAdminTheme.js';
 import './Admin.css';
 import { FaHome, FaUser, FaFolderOpen, FaLaptopCode, FaSignOutAlt, FaBars, FaTimes, FaBriefcase } from 'react-icons/fa';
-import { signOut } from 'firebase/auth';
-import { auth } from '../../../services/firebase';
+import { useAuth } from '../../auth/auth-context.js';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const DashBoard = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const { theme, toggleTheme } = useAdminTheme();
 
   const navItems = [
@@ -36,7 +36,7 @@ const DashBoard = () => {
 
   const handleLogout = async () => {
     try {
-      await signOut(auth);
+      await logout();
       navigate('/');
     } catch (err) {
       console.error("Sign out error:", err);
