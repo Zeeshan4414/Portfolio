@@ -1,3 +1,9 @@
+// Phase 3.5 v21 — premium + stylish admin shell.
+// Presentation only: routes, nav paths, logout (signOut -> "/")
+// and mobile drawer behaviour are identical to before. Restyle:
+// glass sidebar/topbar on the site tokens, generated Z logo +
+// wordmark (old Logo.png retired), editorial numbered nav with
+// accent active state, theme toggle (same persistence as site).
 import React, { useState } from 'react';
 import { Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
 import Home from '../pages/Home';
@@ -5,7 +11,10 @@ import Personal from '../pages/Personal';
 import Projects from '../pages/Projects';
 import Skills from '../pages/Skills';
 import Experience from '../pages/Experience';
-import logo from '../../../assets/Logo.png';
+import Wordmark from '../../../components/ui/Wordmark.jsx';
+import ThemeToggle from '../../../components/ui/ThemeToggle.jsx';
+import useAdminTheme from './useAdminTheme.js';
+import './Admin.css';
 import { FaHome, FaUser, FaFolderOpen, FaLaptopCode, FaSignOutAlt, FaBars, FaTimes, FaBriefcase } from 'react-icons/fa';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../../services/firebase';
@@ -15,13 +24,14 @@ const DashBoard = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useAdminTheme();
 
   const navItems = [
-    { name: 'Home', path: 'Home', icon: <FaHome size={18} /> },
-    { name: 'Personal Info', path: 'personalInfo', icon: <FaUser size={18} /> },
-    { name: 'Projects', path: 'projects', icon: <FaFolderOpen size={18} /> },
-    { name: 'Skills', path: 'skill', icon: <FaLaptopCode size={18} /> },
-    { name: 'Experience', path: 'experience', icon: <FaBriefcase size={18} /> },
+    { name: 'Home', path: 'Home', icon: <FaHome size={17} /> },
+    { name: 'Personal Info', path: 'personalInfo', icon: <FaUser size={17} /> },
+    { name: 'Projects', path: 'projects', icon: <FaFolderOpen size={17} /> },
+    { name: 'Skills', path: 'skill', icon: <FaLaptopCode size={17} /> },
+    { name: 'Experience', path: 'experience', icon: <FaBriefcase size={17} /> },
   ];
 
   const handleLogout = async () => {
@@ -41,15 +51,16 @@ const DashBoard = () => {
   };
 
   const SidebarContent = () => (
-    <div className="h-full flex flex-col justify-between">
-      <div className="flex flex-col gap-8">
-        {/* Logo */}
-        <div className="flex items-center justify-center py-2">
-          <img src={logo} alt="Logo" className="h-20 w-auto filter invert" />
+    <div className="h-full flex flex-col justify-between gap-10">
+      <div className="flex flex-col gap-9">
+        <div className="flex flex-col gap-3 px-1 pt-1">
+          <Wordmark />
+          <p className="admin-eyebrow">
+            <span className="admin-eyebrow-num">Admin</span> — Portfolio Panel
+          </p>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="flex flex-col gap-2">
+        <nav className="flex flex-col gap-1.5" aria-label="Dashboard">
           {navItems.map((item, index) => {
             const isActive = location.pathname.includes(item.path);
             return (
@@ -57,64 +68,60 @@ const DashBoard = () => {
                 key={index}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 font-semibold text-sm ${
-                  isActive
-                    ? 'bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-orange-500/30 text-orange-400'
-                    : 'text-gray-400 hover:bg-white/5 hover:text-white border border-transparent'
-                }`}
+                aria-current={isActive ? 'page' : undefined}
+                className={`admin-nav-link ${isActive ? 'is-active' : ''}`}
               >
                 {item.icon}
                 <span>{item.name}</span>
+                <span className="admin-nav-num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </Link>
             );
           })}
         </nav>
       </div>
 
-      {/* Logout */}
-      <button
-        onClick={handleLogout}
-        className="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 font-semibold text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 border border-transparent"
-      >
-        <FaSignOutAlt size={18} />
-        <span>Sign Out</span>
-      </button>
+      <div className="flex flex-col gap-3">
+        <div className="h-px bg-[var(--border-hairline)]" aria-hidden="true" />
+        <button onClick={handleLogout} className="admin-signout">
+          <FaSignOutAlt size={17} />
+          <span>Sign Out</span>
+        </button>
+      </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-955 via-slate-900 to-indigo-955 text-white flex overflow-hidden">
-      
-      {/* Desktop Sidebar (Hidden on mobile) */}
-      <aside className="w-64 bg-slate-900/40 border-r border-white/10 backdrop-blur-xl hidden md:flex flex-col p-6 flex-shrink-0">
+    <div className="admin-shell">
+      <aside className="admin-sidebar hidden md:flex flex-col p-6">
         <SidebarContent />
       </aside>
 
-      {/* Mobile Drawer Navigation (AnimatePresence) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
+              animate={{ opacity: 0.55 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
               className="fixed inset-0 bg-black z-40 md:hidden"
             />
-            {/* Drawer */}
             <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 20, stiffness: 150 }}
-              className="fixed top-0 left-0 bottom-0 w-64 bg-slate-950 border-r border-white/10 p-6 z-50 md:hidden flex flex-col"
+              transition={{ type: 'spring', damping: 24, stiffness: 180 }}
+              className="admin-sidebar fixed top-0 left-0 bottom-0 z-50 md:hidden flex flex-col p-6"
+              style={{ background: 'var(--surface-overlay)' }}
             >
-              <button 
+              <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-white p-2"
+                aria-label="Close menu"
+                className="admin-icon-btn absolute top-4 right-4"
               >
-                <FaTimes size={18} />
+                <FaTimes size={16} />
               </button>
               <SidebarContent />
             </motion.aside>
@@ -122,34 +129,29 @@ const DashBoard = () => {
         )}
       </AnimatePresence>
 
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col overflow-y-auto">
-        {/* Top Header */}
-        <header className="h-[70px] border-b border-white/5 bg-slate-900/20 backdrop-blur-md flex items-center justify-between px-4 md:px-8 z-30 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            {/* Hamburger Button on Mobile */}
+      <main className="flex-1 flex flex-col overflow-y-auto min-w-0">
+        <header className="admin-topbar sticky top-0 z-30">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="p-2 text-gray-400 hover:text-white md:hidden hover:bg-white/5 rounded-xl"
+              aria-label="Open menu"
+              className="admin-icon-btn md:hidden"
             >
-              <FaBars size={18} />
+              <FaBars size={16} />
             </button>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-              <span>Admin</span>
-              <span>/</span>
-              <span className="text-orange-400 font-bold">{getBreadcrumb()}</span>
+            <div className="admin-eyebrow truncate">
+              Admin <span aria-hidden="true">/</span>{' '}
+              <span className="admin-eyebrow-num">{getBreadcrumb()}</span>
             </div>
           </div>
-          
-          <div className="flex items-center gap-4">
-            <div className="h-8 w-8 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center font-bold text-orange-400 text-xs">
-              ZA
-            </div>
+
+          <div className="flex items-center gap-3">
+            <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+            <div className="admin-avatar" aria-hidden="true">ZA</div>
           </div>
         </header>
 
-        {/* Content Panel */}
-        <section className="flex-1 p-4 md:p-8 max-w-5xl w-full mx-auto">
+        <section className="flex-1 w-full max-w-4xl mx-auto p-4 sm:p-6 md:p-10">
           <Routes>
             <Route path='Home' element={<Home />} />
             <Route path='personalInfo' element={<Personal />} />
