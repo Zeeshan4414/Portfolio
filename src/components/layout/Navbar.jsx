@@ -37,9 +37,8 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
     setLoading(true);
     if (buttonText === "Logout") {
       try {
-        const { signOut } = await import("firebase/auth");
-        const { auth } = await import("../../services/firebase");
-        await signOut(auth);
+        const { logout } = await import("../../services/api.js");
+        await logout();
       } catch (err) {
         console.error("Error signing out:", err);
       }
