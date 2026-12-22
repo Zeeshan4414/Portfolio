@@ -133,13 +133,15 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           aria-label="I'm Zeeshan Ahmad, MERN Stack Developer"
           className="font-black tracking-tight text-gray-800 dark:text-white"
         >
-          <span aria-hidden="true" className="block text-lg sm:text-xl md:text-2xl leading-tight">
+          {/* relative z-10 + extra name margin (v5): thrown letters
+              arc upward and momentarily overlapped "I'm" (QA). */}
+          <span aria-hidden="true" className="relative z-10 block text-lg sm:text-xl md:text-2xl leading-tight">
             I'm
           </span>
           <SplitReveal
             text="ZEESHAN AHMAD,"
             delay={0.1}
-            className="accent-text block whitespace-nowrap text-[clamp(1.65rem,7.5vw,3.75rem)] leading-[1.05] font-sans font-black"
+            className="accent-text block whitespace-nowrap mt-2 text-[clamp(1.65rem,7.5vw,3.75rem)] leading-[1.05] font-sans font-black"
           />
           <span aria-hidden="true" className="accent-text block text-lg sm:text-xl md:text-2xl lg:text-3xl leading-tight font-bold mt-1">
             MERN Stack Developer
