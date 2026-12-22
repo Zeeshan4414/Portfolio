@@ -41,11 +41,12 @@
 
 import { useRef } from "react";
 import Head from "../../../components/ui/Head";
+import PropTypes from "prop-types";
 import { FaBriefcase } from "react-icons/fa6";
 import Reveal from "../../../components/ui/Reveal";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
-const Experience = () => {
+const Experience = ({ items }) => {
   // v13 timeline fill: progress runs 0 -> 1 while the timeline
   // container travels from 75% down the viewport to its end reaching
   // mid-viewport, so the fill roughly tracks the reading position.
@@ -62,7 +63,7 @@ const Experience = () => {
     mass: 0.4,
     restDelta: 0.001,
   });
-  const experienceData = [
+  const bundledExperience = [
     {
       company: "Xcatalyst Software Company",
       role: "Junior MERN Stack Developer",
@@ -86,6 +87,9 @@ const Experience = () => {
       ]
     },
   ];
+  const experienceData = Array.isArray(items) && items.length
+    ? items.map((x) => ({ ...x, description: Array.isArray(x.description) ? x.description : [x.description].filter(Boolean) }))
+    : bundledExperience;
 
   return (
     <div
@@ -184,5 +188,7 @@ const Experience = () => {
     </div>
   );
 };
+
+Experience.propTypes = { items: PropTypes.arrayOf(PropTypes.object) };
 
 export default Experience;
