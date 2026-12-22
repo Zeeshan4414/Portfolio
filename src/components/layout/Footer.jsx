@@ -1,72 +1,80 @@
+// Phase 3.5 v15 Part A — premium footer (PREPARATION ONLY).
+// Content, links (incl. placeholder Twitter) and copyright year
+// are byte-unchanged; only presentation: full-bleed grounded
+// surface (was reading as an inset card inside .cont), top
+// hairline, smaller logo with no animate-pulse, meta-style
+// headings, accent hover (green retired), bordered circular
+// social buttons with labels, refined copyright bar.
 import React from 'react';
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa';
 import logo from '../../assets/Logo.png';
 
+const linkClass =
+  'text-sm text-white/65 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)]';
+const headingClass =
+  'mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/45';
+const socialClass =
+  'grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors duration-200 hover:border-[color:var(--accent-mid)] hover:bg-white/5 hover:text-white';
+
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white ">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-5 mb-8">
-        
-        <div className="flex flex-col items-center">
-          <div className="flex items-center space-1 text-xl font-bold animate-pulse">
-            <img src={logo} alt="Zeeshan" className="h-36 w-auto object-contain filter invert" />
-          </div>
-          <p className="mt-0 text-center italic">"Coding is not just a skill, it's a way to create future solutions."</p>
+    <footer className="footer-full-bleed border-t border-white/10 bg-[color:var(--surface-footer)] text-white">
+      <div className="section-shell grid grid-cols-1 gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-10 md:py-16">
+
+        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+          <img src={logo} alt="Zeeshan" className="h-20 md:h-24 w-auto object-contain opacity-90 filter invert" />
+          <p className="mt-4 max-w-xs text-sm italic leading-relaxed text-white/55">"Coding is not just a skill, it's a way to create future solutions."</p>
         </div>
 
-        
-        <div className="flex flex-col items-center md:mt-12">
-          <h4 className="text-2xl font-semibold mb-4">Sections</h4>
-          <div className="grid grid-cols-2 gap-4">
-            
-            <ul className="space-y-2">
+        <div className="flex flex-col items-center md:items-start md:pt-2">
+          <h4 className={headingClass}>Sections</h4>
+          <div className="grid grid-cols-2 gap-x-12 gap-y-3">
+            <ul className="space-y-3">
               <li>
-                <a href="#home" className="hover:text-green-400 transition duration-300">Home</a>
+                <a href="#home" className={linkClass}>Home</a>
               </li>
               <li>
-                <a href="#about" className="hover:text-green-400 transition duration-300">About</a>
+                <a href="#about" className={linkClass}>About</a>
               </li>
               <li>
-                <a href="#services" className="hover:text-green-400 transition duration-300">Services</a>
+                <a href="#services" className={linkClass}>Services</a>
               </li>
             </ul>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               <li>
-                <a href="#projects" className="hover:text-green-400 transition duration-300">Projects</a>
+                <a href="#projects" className={linkClass}>Projects</a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-green-400 transition duration-300">Contact</a>
+                <a href="#contact" className={linkClass}>Contact</a>
               </li>
             </ul>
           </div>
         </div>
 
-        
-        <div className="flex flex-col items-center md:mt-12">
-          <h4 className="text-2xl font-semibold mb-4">Follow Me</h4>
-          <div className="flex space-x-4">
-            <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition duration-300">
-              <FaGithub size={28} />
+        <div className="flex flex-col items-center md:items-start md:pt-2">
+          <h4 className={headingClass}>Follow Me</h4>
+          <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+            <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialClass}>
+              <FaGithub size={17} />
             </a>
-            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition duration-300">
-              <FaLinkedin size={28} />
+            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
+              <FaLinkedin size={17} />
             </a>
-            <a href="https://twitter.com/your-username" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition duration-300">
-              <FaTwitter size={28} />
+            <a href="https://twitter.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={socialClass}>
+              <FaTwitter size={17} />
             </a>
-            <a href="https://facebook.com/profile.php?id=100044468180622" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition duration-300">
-              <FaFacebook size={28} />
+            <a href="https://facebook.com/profile.php?id=100044468180622" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={socialClass}>
+              <FaFacebook size={17} />
             </a>
-            <a href="https://www.instagram.com/zeeshan_ahmad_4414/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition duration-300">
-              <FaInstagram size={28} />
+            <a href="https://www.instagram.com/zeeshan_ahmad_4414/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={socialClass}>
+              <FaInstagram size={17} />
             </a>
           </div>
         </div>
       </div>
 
-      
-      <div className="bg-black py-2 mt-2">
-        <p className="text-center text-sm font-semibold">Copyright &copy; 2025 <span className='font-bold text-blue-400 hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
+      <div className="border-t border-white/10">
+        <p className="section-shell py-5 text-center text-xs text-white/45 md:text-left">Copyright &copy; 2025 <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
       </div>
     </footer>
   );
