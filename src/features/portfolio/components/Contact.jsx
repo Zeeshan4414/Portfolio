@@ -66,7 +66,7 @@ const ContactForm = () => {
         },
         (error) => {
           console.log("EmailJS Error:", error.text);
-          setStatus({ type: "error", message: "There was an issue sending your message. Please try again later." });
+          setStatus({ type: "error", message: `There was an issue sending your message. (${error?.status || "no-status"}: ${error?.text || error?.message || "unknown"})` });
         }
       )
       .finally(() => {
