@@ -11,7 +11,7 @@ import { notFoundHandler, errorHandler } from './middleware/error.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // Render proxy; needed for rate-limit IP + secure cookies.
+  app.set('trust proxy', 1); // Vercel proxy; needed for rate-limit IP + secure cookies.
   app.use(helmet());
   app.use(cors({
     origin(origin, callback) {
