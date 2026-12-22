@@ -162,17 +162,14 @@ html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55
   transition: color 0.5s ease;
 }
 
-/* Phase 3.5 v5: 6.5rem cleared the heading TEXT on anchor landing
-   but the colour splash behind it still slid under the sticky
-   navbar (QA 2026-12-22, every anchor). Splash geometry (Head.jsx):
-   theme image is h-28 (112px) mobile / md:h-40 (160px), anchored
-   bottom-[-1.1rem] / md:bottom-[-1.3rem], so it extends roughly
-   40px (mobile) to 62px (desktop) ABOVE the heading box. The
-   margin must clear navbar PLUS that upward splash extension.
-   v8: splash is ~1.35x larger and centred on the heading, and
-   v7 QA still tucked the splash top under the navbar, so margins
-   raised to 13.5rem mobile / 15rem md (+64px over v7 both).
-   Geometry in PHASE3-5-V8-CHANGES.md.
+/* Phase 3.5 v10 anchor clearance: the Head wrapper now RESERVES
+   the full splash height in flow (620x281px desktop, <=340x154px
+   mobile, aspect 1000/453), so the splash no longer extends
+   above the heading box into the navbar zone. Margin only needs
+   navbar (~90px worst case) + gap: 7.5rem = 120px clears it by
+   ~30px even with zero section top padding. (v8/v9 needed
+   13.5/15rem because the splash was absolutely centred on a
+   ~77px heading box and stuck out ~112px above it.)
    #home keeps the smaller margin: no splash heading at the top. */
 #home {
   scroll-margin-top: 6.5rem;
@@ -183,7 +180,7 @@ html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55
 #services,
 #projects,
 #contact {
-  scroll-margin-top: 13.5rem;
+  scroll-margin-top: 7.5rem;
 }
 
 @media (min-width: 768px) {
@@ -192,32 +189,10 @@ html.dark { --heading-on-paint: #ffffff; --heading-paint-shadow: rgba(0,0,0,0.55
   #services,
   #projects,
   #contact {
-    scroll-margin-top: 15rem;
+    scroll-margin-top: 7.5rem;
   }
 }
 
-/* Phase 3.5 v8: MULTICOLOUR paint palette matching the previous
-   splash image (user correction 2026-12-22: self-made shape,
-   colours like the previous image — magenta/teal/cyan/green/
-   orange/blue/violet mixed paint). Same palette for every
-   accent; accent switch does not recolour the paint. Dark theme
-   deepens each colour so the white heading keeps >= 5:1
-   contrast on every paint colour. */
-:root {
-  --paint-1: #ec4899; /* magenta-pink */
-  --paint-2: #14b8a6; /* teal */
-  --paint-3: #06b6d4; /* cyan */
-  --paint-4: #22c55e; /* green */
-  --paint-5: #f97316; /* orange */
-  --paint-6: #3b82f6; /* blue */
-  --paint-7: #8b5cf6; /* violet */
-}
-html.dark {
-  --paint-1: #be185d;
-  --paint-2: #0f766e;
-  --paint-3: #0e7490;
-  --paint-4: #15803d;
-  --paint-5: #c2410c;
-  --paint-6: #1d4ed8;
-  --paint-7: #6d28d9;
-}
+/* Phase 3.5 v10: --paint-* palette removed — splash is now the
+   real paint-splash.webp asset; heading contrast colours above
+   (--heading-on-paint) are unchanged and verified on composites. */
