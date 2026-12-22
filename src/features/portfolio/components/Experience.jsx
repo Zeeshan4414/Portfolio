@@ -39,7 +39,7 @@
 // - Text, roles, durations and descriptions are unchanged, including
 //   "Junior MERN Stack Developer" (do not change title wording).
 
-import React, { useRef } from "react";
+import { useRef } from "react";
 import Head from "../../../components/ui/Head";
 import { FaBriefcase } from "react-icons/fa6";
 import Reveal from "../../../components/ui/Reveal";

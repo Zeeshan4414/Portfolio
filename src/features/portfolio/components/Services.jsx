@@ -26,7 +26,6 @@
 // deleted, CSS-only hover. If PR #1 merges first, this file now applies
 // cleanly instead of conflicting on that one line.
 
-import React from 'react';
 import Head from '../../../components/ui/Head';
 import { cardData } from '../data/servicesData';
 import Reveal from '../../../components/ui/Reveal';
