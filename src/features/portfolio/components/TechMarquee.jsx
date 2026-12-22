@@ -74,7 +74,7 @@ const TechList = ({ duplicate = false }) => (
     {TECH.map((tech) => (
       <li
         key={tech}
-        className="flex items-center whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500 dark:text-gray-400 sm:text-xs"
+        className="flex items-center whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-gray-600 dark:text-gray-400 sm:text-xs"
       >
         {tech}
         <span

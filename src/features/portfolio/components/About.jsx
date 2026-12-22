@@ -21,7 +21,8 @@
 // fight); Phase 3.5 Lift 3 SkillsPicker fed the flattened
 // existing skillsData lists.
 
-import Profile from "../../../assets/My.png";
+import Profile360 from "../../../assets/about-360.webp";
+import Profile480 from "../../../assets/about-480.webp";
 import Head from "../../../components/ui/Head";
 import { FaCode, FaUserCheck, FaLaptopCode, FaTools, FaDatabase, FaLayerGroup } from "react-icons/fa";
 import Reveal from "../../../components/ui/Reveal";
@@ -77,8 +78,14 @@ const About = () => {
         <Reveal delay={0} className="md:col-span-2 md:row-span-2">
           <div className={`${tileClass} min-h-[320px] sm:min-h-[380px] md:min-h-full`}>
             <img
-              src={Profile}
+              src={Profile480}
+              srcSet={`${Profile360} 360w, ${Profile480} 480w`}
+              sizes="(min-width: 768px) 370px, 100vw"
               alt="My Profile"
+              width={480}
+              height={473}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover bg-gray-100 dark:bg-white/5 motion-safe:hover:scale-[1.03] transition-transform duration-700 ease-out cursor-pointer"
             />
             {/* Depth wash so the photo sits in the tile system;
@@ -125,7 +132,7 @@ const About = () => {
                 <h4 className="text-4xl sm:text-[40px] font-extrabold tracking-tight tabular-nums text-gray-900 dark:text-white leading-none">
                   {ach.number}
                 </h4>
-                <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold tracking-[0.14em] mt-2 uppercase">
+                <p className="text-[11px] text-gray-600 dark:text-gray-400 font-semibold tracking-[0.14em] mt-2 uppercase">
                   {ach.label}
                 </p>
               </div>

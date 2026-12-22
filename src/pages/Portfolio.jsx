@@ -104,6 +104,9 @@ const Portfolio = () => {
         style={{ scaleX: scrollYProgress }}
       />
 
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <div className="cont">
 
         <Navbar
@@ -115,12 +118,14 @@ const Portfolio = () => {
           theme={theme}
           toggleTheme={toggleTheme}
         />
-        <Hero accent={accent} setAccent={setAccent} />
-        <About />
-        <Experience />
-        <Services />
-        <Projects />
-        <ContactForm />
+        <main id="main-content" tabIndex={-1}>
+          <Hero accent={accent} setAccent={setAccent} />
+          <About />
+          <Experience />
+          <Services />
+          <Projects />
+          <ContactForm />
+        </main>
         <ScrollToTopButton />
         <Footer navItems={navItems} isMainNavbar={true}/>
       </div>

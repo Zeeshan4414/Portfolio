@@ -65,7 +65,8 @@
 // reduced-motion paths, all wording/links unchanged.
 
 import { useEffect, useRef, useState } from "react";
-import Profile from '../../../assets/Profile.png';
+import Profile220 from '../../../assets/profile-220.webp';
+import Profile440 from '../../../assets/profile-440.webp';
 import Resume from '../../../assets/Zeeshan_Resume(Updated).pdf';
 import Reveal from '../../../components/ui/Reveal';
 import SplitReveal from '../../../components/ui/SplitReveal';
@@ -265,7 +266,7 @@ const HeroBackdrop = () => (
    a slow loop, static under reduced motion. */
 const ScrollIndicator = ({ reduceMotion }) => (
   <div aria-hidden="true" className="mt-1 flex flex-col items-center gap-2.5">
-    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.34em] text-gray-400 dark:text-gray-500">
+    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.34em] text-gray-600 dark:text-gray-400">
       <span className="-mr-[0.34em]">Scroll</span>
     </span>
     <span className="flex h-9 w-[22px] justify-center rounded-full border border-black/[0.14] pt-1.5 dark:border-white/20">
@@ -350,10 +351,14 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
             }}
           >
             <img
-              src={Profile}
+              src={Profile220}
+              srcSet={`${Profile220} 220w, ${Profile440} 440w`}
+              sizes="(min-width: 640px) 220px, 176px"
               alt="Profile"
               width={220}
               height={220}
+              fetchPriority="high"
+              decoding="async"
               className="rounded-full w-[176px] h-[176px] sm:w-[220px] sm:h-[220px] object-cover bg-gray-900 border-[3px] border-white dark:border-white/10"
             />
           </div>
@@ -380,7 +385,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
         >
           {/* relative z-10 + extra name margin (v5): thrown letters
               arc upward and momentarily overlapped "I'm" (QA). */}
-          <span aria-hidden="true" className="relative z-10 block text-[13px] sm:text-sm font-semibold uppercase tracking-[0.24em] text-gray-500 dark:text-gray-400 leading-tight">
+          <span aria-hidden="true" className="relative z-10 block text-[13px] sm:text-sm font-semibold uppercase tracking-[0.24em] text-gray-600 dark:text-gray-400 leading-tight">
             I&rsquo;m
           </span>
           <SplitReveal
@@ -394,7 +399,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
         </h1>
         {/* Other roles as plain sub-copy (was the typewriter's word list) */}
         <Reveal delay={0.35} y={16}>
-          <p className="mt-5 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-gray-500 dark:text-gray-400">
+          <p className="mt-5 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-gray-600 dark:text-gray-400">
             AI Enthusiast &middot; UI/UX Designer
           </p>
         </Reveal>
@@ -451,7 +456,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           label aligned with the dots. Dots are visually 28px inside
           44px touch targets; selected ring is accent-coloured. */}
       <Reveal delay={0.58} y={16} className="flex items-center justify-center gap-0.5 rounded-full border border-black/[0.10] dark:border-white/10 bg-white dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.04)] py-1 pl-5 pr-2">
-        <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+        <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-600 dark:text-gray-400">
           Accent
         </span>
         {ACCENTS.map((a) => (

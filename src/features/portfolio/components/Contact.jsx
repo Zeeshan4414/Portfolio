@@ -129,7 +129,7 @@ const ContactForm = () => {
                   <FaEnvelope size={20} />
                 </div>
                 <div>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Email Me</p>
+                  <p className="text-[11px] text-gray-600 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Email Me</p>
                   <a href="mailto:zeeshanahmad4414@gmail.com" className="text-[15px] font-semibold text-gray-800 dark:text-gray-100 break-all underline decoration-black/15 dark:decoration-white/20 underline-offset-4 hover:text-[var(--accent-text-color)] hover:decoration-[var(--accent-mid)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)] rounded-sm">
                     zeeshanahmad4414@gmail.com
                   </a>
@@ -141,7 +141,7 @@ const ContactForm = () => {
                   <FaMapMarkerAlt size={20} />
                 </div>
                 <div>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Location</p>
+                  <p className="text-[11px] text-gray-600 dark:text-gray-400 font-semibold font-mono uppercase tracking-[0.14em] mb-1">Location</p>
                   <span className="text-[15px] font-semibold text-gray-800 dark:text-gray-100">
                     Punjab, Pakistan
                   </span>
@@ -151,7 +151,7 @@ const ContactForm = () => {
 
             <div className="relative flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="mb-3.5 text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">Follow Me</p>
+                <p className="mb-3.5 text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-600 dark:text-gray-400">Follow Me</p>
                 <div className="flex gap-2.5">
                   <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={contactSocialClass}>
                     <FaGithub size={17} />
@@ -190,26 +190,26 @@ const ContactForm = () => {
           <form ref={form} onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="contact-name" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Name</label>
+                <label htmlFor="contact-name" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-600 dark:text-gray-400 mb-2">Name</label>
                 <input
                   type="text"
                   name="name1"
                   value={formData.name1}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                  className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
                   id="contact-name" placeholder="Name"
                   required
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Email</label>
+                <label htmlFor="contact-email" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-600 dark:text-gray-400 mb-2">Email</label>
                 <input
                   type="email"
                   name="emailFrom"
                   value={formData.emailFrom}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                  className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
                   id="contact-email" placeholder="Email"
                   required
                 />
@@ -217,13 +217,13 @@ const ContactForm = () => {
             </div>
 
             <div>
-              <label htmlFor="contact-subject" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Subject</label>
+              <label htmlFor="contact-subject" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-600 dark:text-gray-400 mb-2">Subject</label>
               <input
                 type="text"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
                 id="contact-subject" placeholder="Subject"
                 required
               />
@@ -231,14 +231,14 @@ const ContactForm = () => {
 
             {/* Message Field */}
             <div>
-              <label htmlFor="contact-message" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-2">Message</label>
+              <label htmlFor="contact-message" className="block text-[11px] font-semibold font-mono uppercase tracking-[0.14em] text-gray-600 dark:text-gray-400 mb-2">Message</label>
               <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
                 rows="5"
                 id="contact-message" placeholder="Message"
-                className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 resize-none leading-7 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
+                className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.03] px-4 py-3 resize-none leading-7 text-[15px] text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-mid)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-[border-color,box-shadow] duration-200"
                 required
               />
             </div>
@@ -254,8 +254,8 @@ const ContactForm = () => {
               </button>
               {status && (
                 <p
-                  role="status"
-                  aria-live="polite"
+                  role={status.type === "error" ? "alert" : "status"}
+                  aria-live={status.type === "error" ? "assertive" : "polite"}
                   className={`w-full rounded-xl border px-4 py-3 text-sm leading-6 ${
                     status.type === "success"
                       ? "border-[var(--accent-soft)] bg-black/[0.02] dark:bg-white/[0.03] text-[var(--accent-text-color)]"
