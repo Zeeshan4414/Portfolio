@@ -172,7 +172,7 @@ html.dark { --accent-ring-offset: #030712; }
 #services,
 #projects,
 #contact {
-  scroll-margin-top: 9rem;
+  scroll-margin-top: 9.5rem;
 }
 
 @media (min-width: 768px) {
@@ -181,6 +181,19 @@ html.dark { --accent-ring-offset: #030712; }
   #services,
   #projects,
   #contact {
-    scroll-margin-top: 10rem;
+    scroll-margin-top: 11rem;
   }
 }
+
+/* Phase 3.5 v7: self-made paint splash colours (Head.jsx inline
+   SVG). Light base + mid body per accent; dark theme deepens the
+   base so the accent heading text stays readable on the paint.
+   Switching accent recolours the splash live via these vars. */
+:root,
+html[data-accent="indigo"] { --splash-base: #c7d2fe; --splash-body: #6366f1; }
+html[data-accent="emerald"] { --splash-base: #a7f3d0; --splash-body: #10b981; }
+html[data-accent="rose"] { --splash-base: #fecdd3; --splash-body: #f43f5e; }
+html.dark,
+html.dark[data-accent="indigo"] { --splash-base: #312e81; --splash-body: #6366f1; }
+html.dark[data-accent="emerald"] { --splash-base: #064e3b; --splash-body: #10b981; }
+html.dark[data-accent="rose"] { --splash-base: #881337; --splash-body: #f43f5e; }
