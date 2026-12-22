@@ -3,19 +3,31 @@
 Node.js + Express + MongoDB Atlas backend for JWT admin auth and dashboard CMS content. Stage 1 backend only; frontend integration is Stage 2.
 
 ## Local setup
-1. Create a free MongoDB Atlas M0 cluster, database user, and network access entry. For Render free (dynamic egress IPs) Atlas network access generally must allow `0.0.0.0/0`; use a strong unique DB password and least-privilege user.
+1. Create a free MongoDB Atlas M0 cluster, database user, and network access entry. For Vercel serverless (dynamic egress IPs) Atlas network access generally must allow `0.0.0.0/0`; use a strong unique DB password and least-privilege user.
 2. Copy `.env.example` to `.env`, fill values. Generate two different 32+ char JWT secrets.
 3. `npm install`
 4. `npm run seed:admin` with `ADMIN_EMAIL` plus `ADMIN_PASSWORD_HASH` (preferred) or temporary `ADMIN_PASSWORD`.
 5. `npm run seed:content`
 6. `npm run dev`
 
-## Render free setup
-- Blueprint: repo-root `render.yaml`, root directory `server`, health check `/health`.
-- Set `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` in Render Environment. JWT secrets can be Render-generated.
-- `CORS_ORIGINS=https://zeeshansportfolio.vercel.app` (add preview origin only deliberately; exact match, no wildcard with credentials).
-- `COOKIE_SAMESITE=none` in production because frontend (Vercel) and API (Render) are cross-site; cookie is `httpOnly; Secure; SameSite=None; Path=/api/auth`.
-- Free services sleep after inactivity; first request can take about a minute. Frontend must use bundled-data fallback and show admin waking state.
+## Vercel serverless setup (production)
+- Frontend and API deploy together from the repo root: Vite build for the
+  site, `api/index.js` as a Node serverless function for every `/api/*`
+  route (`vercel.json` rewrites `/api/(.*)` to the function BEFORE the SPA
+  fallback; immutable `/assets/*` cache headers preserved).
+- Server dependencies live in the ROOT `package.json` so Vercel installs
+  them for the function. `server/package.json` remains for local runs/seeds.
+- Set in Vercel Project Settings -> Environment Variables (Production +
+  Preview): `MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`
+  (two different 32+ char secrets), `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`,
+  `COOKIE_SAMESITE=lax`, `CORS_ORIGINS=https://zeeshansportfolio.vercel.app`.
+- Same origin now: refresh cookie is `httpOnly; Secure; SameSite=Lax;
+  Path=/api/auth` — no cross-site cookie, no third-party-cookie blocking.
+- Atlas network access must allow `0.0.0.0/0` (Vercel egress IPs are
+  dynamic); strong DB password + least-privilege user essential.
+- Seeds still run locally once (`npm run seed:admin`, `npm run
+  seed:content` from repo root, secrets only in your terminal).
+- No `render.yaml` needed; delete it from the branch.
 
 ## API
 - `GET /health`, `GET /api/health`
