@@ -35,4 +35,19 @@ export default [
       ],
     },
   },
+  {
+    // Backend (Express server + Vercel serverless entry) runs on Node,
+    // not in the browser: declare Node globals (process, Buffer,
+    // console, ...) so no-undef does not flag them. The `globals`
+    // package is already a devDependency; no new dependency needed.
+    files: ['server/**/*.js', 'api/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: globals.node,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      },
+    },
+  },
 ]
