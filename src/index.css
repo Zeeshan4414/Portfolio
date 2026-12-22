@@ -332,20 +332,26 @@ html.dark { --accent-ring-offset: #0c0d0f; }
   margin: -0.08em -0.12em;
 }
 
-/* Nav link underline sweep (v13, refined v15): 1.5px accent line,
-   background-size trick, no layout shift. Desktop links live in
-   <nav>; the mobile panel and footer are outside it and define
-   their own hover states. */
+/* Nav link underline sweep (v13, refined v15, stylish v20):
+   2px single-accent gradient line (accent ink -> accent mid,
+   follows the switcher), background-size trick, no layout
+   shift. Position flips with state (not transitioned) so the
+   line sweeps in from the left and out to the right. Desktop
+   links live in <nav>; the Wordmark is not a link, and the
+   mobile panel and footer are outside <nav> with their own
+   hover states. Reduced motion: global baseline above
+   collapses the transition, line still appears. */
 nav a {
-  background-image: linear-gradient(var(--accent-mid), var(--accent-mid));
-  background-size: 0% 1.5px;
-  background-position: 0 100%;
+  background-image: linear-gradient(90deg, var(--accent-text-color), var(--accent-mid));
+  background-size: 0% 2px;
+  background-position: 100% 100%;
   background-repeat: no-repeat;
-  transition: background-size 0.3s ease, color 0.2s ease;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 nav a:hover,
 nav a:focus-visible {
-  background-size: 100% 1.5px;
+  background-size: 100% 2px;
+  background-position: 0 100%;
 }
 
 /* Anchor clearance (v13, kept): heading block is in normal flow.
@@ -540,4 +546,97 @@ nav a:focus-visible {
 
 /* Theme toggle: rebuilt self-contained in ThemeToggle.jsx (v19);
    old Theme.css clip/glass overrides removed. */
+
+/* ------------------------------------------------------------------
+   Stylish editorial utilities (v20). Additive only: no token,
+   toggle or logo rule above is touched; selection styling
+   already exists near the top.
+
+   .glass-card        Services/Projects cards: glass fill +
+                      gradient border (padding-box fill over
+                      border-box gradient, 1px transparent
+                      border), backdrop blur, accent hover glow.
+                      Callers transition transform+box-shadow
+                      explicitly — never transition-all with
+                      backdrop-filter (v6 flicker lesson).
+   .footer-wordmark   oversized muted-gradient footer name
+                      (decorative, aria-hidden in Footer.jsx).
+   .grain             faint film-grain overlay (SVG turbulence,
+                      no asset, no animation). */
+.glass-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.58)) padding-box,
+    linear-gradient(150deg, rgba(255, 255, 255, 0.95), var(--border-hairline) 42%, color-mix(in srgb, var(--accent-mid) 30%, transparent)) border-box;
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  backdrop-filter: blur(12px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 16px 36px -16px rgba(0, 0, 0, 0.26);
+}
+html.dark .glass-card,
+html[data-theme="dark"] .glass-card {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02)) padding-box,
+    linear-gradient(150deg, rgba(255, 255, 255, 0.16), var(--border-hairline) 42%, color-mix(in srgb, var(--accent-mid) 38%, transparent)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 16px 36px -16px rgba(0, 0, 0, 0.55);
+}
+/* Hover glow is fine-pointer only, so a tap never leaves a
+   stuck glow; the border gradient deepens toward the accent
+   while lift + shadow ease via the caller's transition list. */
+@media (hover: hover) and (pointer: fine) {
+  .glass-card:hover {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62)) padding-box,
+      linear-gradient(150deg, color-mix(in srgb, var(--accent-mid) 45%, rgba(255, 255, 255, 0.9)), var(--border-strong) 45%, var(--accent-mid)) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 20px 40px -16px rgba(0, 0, 0, 0.22),
+      0 18px 44px -18px color-mix(in srgb, var(--accent-mid) 55%, transparent);
+  }
+  html.dark .glass-card:hover,
+  html[data-theme="dark"] .glass-card:hover {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)) padding-box,
+      linear-gradient(150deg, color-mix(in srgb, var(--accent-mid) 55%, rgba(255, 255, 255, 0.16)), var(--border-strong) 45%, var(--accent-mid)) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.4),
+      0 20px 40px -16px rgba(0, 0, 0, 0.6),
+      0 18px 44px -18px color-mix(in srgb, var(--accent-mid) 60%, transparent);
+  }
+}
+/* Hover lift is movement: remove its end state under reduced
+   motion (the Tailwind hover: utility would otherwise win). */
+@media (prefers-reduced-motion: reduce) {
+  .glass-card:hover {
+    transform: none !important;
+  }
+}
+
+.footer-wordmark {
+  font-size: clamp(2.5rem, 8.5vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.24),
+    color-mix(in srgb, var(--accent-mid) 30%, rgba(255, 255, 255, 0.07)) 55%,
+    rgba(255, 255, 255, 0.06)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
 
