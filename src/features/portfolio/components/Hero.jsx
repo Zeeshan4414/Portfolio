@@ -1,3 +1,10 @@
+// Phase 3.5 v20 EDITORIAL LAYER (Hero) — stylish, restrained:
+// broad accent gradient mesh + fine SVG grain behind the whole
+// hero (static, pointer-events-none, edge-masked), CTA arrow
+// slide on hover, a quiet scroll indicator, and the TechMarquee
+// ticker as the hero's last full-width element. Content, links,
+// title, letter throw, float, magnetic CTAs, accent picker and
+// reduced-motion paths unchanged.
 // Phase 3.5 v15 PREMIUM PASS (part B, Hero) — restraint: neutral
 // availability pill, softer/restrained ink mesh, thin gradient ring
 // + layered shadow, eyebrow/name/role hierarchy, primary-filled vs
@@ -70,7 +77,8 @@ import {
   useReducedMotion,
   useSpring,
 } from 'framer-motion';
-import { FaPaperPlane, FaDownload } from 'react-icons/fa';
+import { FaPaperPlane, FaDownload, FaArrowRight } from 'react-icons/fa';
+import TechMarquee from './TechMarquee';
 
 const ACCENTS = [
   { id: 'indigo', label: 'Indigo accent', dot: '#4338ca' },
@@ -195,6 +203,80 @@ const MagneticAnchor = ({ reduceMotion, children, ...props }) => {
   );
 };
 
+/* Hero backdrop (v20): broad accent mesh + fine grain. Static
+   (the avatar's InkMesh already carries the living motion), so
+   zero animation cost and nothing to disable under reduced
+   motion. Absolute inside the hero root, pointer-events-none,
+   masked to fade at every edge so it never reads as a box or
+   hurts text contrast; colour comes from the accent vars, so
+   it recolors with the switcher. Grain is one tiny inline SVG
+   feTurbulence tile at ~4% opacity — no image request. */
+const GRAIN =
+  'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'160\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'2\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\' opacity=\'0.55\'/%3E%3C/svg%3E")';
+
+const HeroBackdrop = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    style={{
+      WebkitMaskImage:
+        'radial-gradient(ellipse 90% 80% at 50% 42%, black 55%, transparent 100%)',
+      maskImage:
+        'radial-gradient(ellipse 90% 80% at 50% 42%, black 55%, transparent 100%)',
+    }}
+  >
+    {/* Wide accent pool behind the headline/avatar */}
+    <div
+      className="absolute -top-40 left-1/2 h-[480px] w-[min(860px,120vw)] -translate-x-1/2 rounded-full opacity-[0.16] blur-3xl dark:opacity-[0.22]"
+      style={{
+        backgroundImage:
+          'radial-gradient(ellipse at center, var(--accent-mid) 0%, transparent 68%)',
+      }}
+    />
+    {/* Soft counter-pool low right, keeps the mesh off-axis */}
+    <div
+      className="absolute -bottom-32 -right-24 h-[340px] w-[340px] rounded-full opacity-[0.12] blur-3xl dark:opacity-[0.16]"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at center, var(--accent-soft) 0%, transparent 70%)',
+      }}
+    />
+    {/* Fine grain over the mesh */}
+    <div
+      className="absolute inset-0 opacity-[0.04] dark:opacity-[0.05]"
+      style={{ backgroundImage: GRAIN, backgroundSize: '160px 160px' }}
+    />
+  </div>
+);
+
+/* Scroll indicator (v20): quiet mouse-outline cue under the
+   accent picker. Decorative (aria-hidden — the page scrolls
+   natively and the nav carries the anchors); the dot drifts on
+   a slow loop, static under reduced motion. */
+const ScrollIndicator = ({ reduceMotion }) => (
+  <div aria-hidden="true" className="mt-1 flex flex-col items-center gap-2.5">
+    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.34em] text-gray-400 dark:text-gray-500">
+      <span className="-mr-[0.34em]">Scroll</span>
+    </span>
+    <span className="flex h-9 w-[22px] justify-center rounded-full border border-black/[0.14] pt-1.5 dark:border-white/20">
+      <motion.span
+        className="accent-bg block h-1.5 w-1.5 rounded-full"
+        initial={false}
+        animate={
+          reduceMotion
+            ? { y: 0, opacity: 0.9 }
+            : { y: [0, 12, 0], opacity: [0.9, 0.25, 0.9] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 1.9, repeat: Infinity, ease: 'easeInOut' }
+        }
+      />
+    </span>
+  </div>
+);
+
 const Hero = ({ accent = 'indigo', setAccent }) => {
   const reduceMotion = useReducedMotion();
 
@@ -206,7 +288,8 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
   const floatEnabled = avatarInView && !reduceMotion;
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 sm:gap-7 mt-12 sm:mt-16 mb-16 sm:mb-20 text-center px-5" id="home">
+    <div className="relative isolate mx-auto flex w-full max-w-6xl flex-col items-center gap-5 sm:gap-7 mt-12 sm:mt-16 mb-14 sm:mb-16 text-center px-5" id="home">
+      <HeroBackdrop />
 
       {/* Availability Status Badge */}
       <Reveal
@@ -321,10 +404,16 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           href="https://wa.me/qr/ZTM6KULLWXRZH1"
           target="_blank"
           rel="noreferrer"
-          className="accent-bg flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] text-white font-semibold tracking-[0.01em] rounded-2xl ring-1 ring-inset ring-white/15 shadow-[0_1px_2px_rgba(15,23,42,0.12),0_14px_28px_-10px_var(--accent-soft)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.12),0_18px_36px_-10px_var(--accent-soft)] transition-[background-color,filter,box-shadow] duration-300 hover:brightness-110 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
+          className="accent-bg group flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] text-white font-semibold tracking-[0.01em] rounded-2xl ring-1 ring-inset ring-white/15 shadow-[0_1px_2px_rgba(15,23,42,0.12),0_14px_28px_-10px_var(--accent-soft)] hover:shadow-[0_2px_4px_rgba(15,23,42,0.12),0_18px_36px_-10px_var(--accent-soft)] transition-[background-color,filter,box-shadow] duration-300 hover:brightness-110 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
         >
-          <FaPaperPlane size={14} />
+          <FaPaperPlane size={14} aria-hidden="true" focusable="false" />
           <span>Connect Me</span>
+          <FaArrowRight
+            size={13}
+            aria-hidden="true"
+            focusable="false"
+            className="transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          />
         </MagneticAnchor>
         <MagneticAnchor
           reduceMotion={reduceMotion}
@@ -332,9 +421,14 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           download={'Resume'}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] bg-white dark:bg-white/[0.05] hover:bg-white dark:hover:bg-white/10 text-gray-800 dark:text-white font-semibold tracking-[0.01em] border border-black/[0.08] dark:border-white/10 hover:border-black/[0.16] dark:hover:border-white/20 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-[background-color,border-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
+          className="group flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] bg-white dark:bg-white/[0.05] hover:bg-white dark:hover:bg-white/10 text-gray-800 dark:text-white font-semibold tracking-[0.01em] border border-black/[0.08] dark:border-white/10 hover:border-black/[0.16] dark:hover:border-white/20 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-[background-color,border-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
         >
-          <FaDownload size={14} />
+          <FaDownload
+            size={14}
+            aria-hidden="true"
+            focusable="false"
+            className="transition-transform duration-300 ease-out group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+          />
           <span>My Resume</span>
         </MagneticAnchor>
       </Reveal>
@@ -365,6 +459,13 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           </button>
         ))}
       </Reveal>
+
+      {/* Scroll cue, then the tech ticker closes the hero
+          full-width (v20 editorial layer). */}
+      <ScrollIndicator reduceMotion={reduceMotion} />
+      <div className="mt-2 w-full sm:mt-4">
+        <TechMarquee />
+      </div>
     </div>
   );
 };

@@ -1,3 +1,8 @@
+// Phase 3.5 v20 stylish editorial (PREPARATION ONLY): numbered
+// section head (03), glass gradient-border cards (.glass-card in
+// index.css: padding-box/border-box layers, backdrop blur, accent
+// hover glow; transition lists transform+box-shadow only, never
+// transition-all — v6 flicker lesson). Content/numbering unchanged.
 // Phase 3.5 v15 premium pass (PREPARATION ONLY): restraint — one
 // accent-tinted icon treatment (multicolour icons retired), hairline
 // borders, softer shadow, lift without scale, tighter type hierarchy.
@@ -47,7 +52,7 @@ const iconMap = {
 const Services = () => {
   return (
     <div className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4" id="services">
-      <Head name="My Services" width="md:w-[460px]" />
+      <Head name="My Services" number="03" width="md:w-[460px]" />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 place-items-center w-full max-w-6xl mt-4">
         {cardData.map((card, index) => (
@@ -57,13 +62,9 @@ const Services = () => {
             className="w-full max-w-[360px]"
           >
           <div
-            className="group relative flex flex-col w-full h-[22rem]
-              bg-white dark:bg-white/[0.03]
-              border border-black/[0.10] dark:border-white/10 hover:border-[var(--accent-mid)]
+            className="glass-card group relative flex flex-col w-full h-[22rem]
               rounded-3xl p-7 sm:p-8 overflow-hidden
-              shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]
-              hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]
-              transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5"
+              transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5"
           >
             {/* Ambient Background Glow on Hover */}
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ backgroundImage: "linear-gradient(to bottom right, color-mix(in srgb, var(--accent-mid) 7%, transparent), transparent 55%)" }} />
@@ -71,7 +72,7 @@ const Services = () => {
             <div className="flex justify-between items-start mb-7">
               {/* Icon Container — static now, no floating loop */}
               <div
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] transition-colors duration-300 group-hover:border-[var(--accent-soft)]"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] transition-[border-color,box-shadow] duration-300 group-hover:border-[var(--accent-soft)] group-hover:shadow-[0_10px_24px_-10px_var(--accent-soft)]"
               >
                 {iconMap[card.id] || <FaLaptopCode size={24} className="text-[var(--accent-text-color)]" />}
               </div>

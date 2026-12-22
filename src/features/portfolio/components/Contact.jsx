@@ -1,3 +1,12 @@
+// Phase 3.5 v20 stylish editorial pass (PREPARATION ONLY):
+// numbered section head (Head number="05", API updated in
+// parallel); both panels join the .premium-card system with a
+// translucent glass surface, inset ring and one-accent gradient
+// hairline on the top edge; socials gain a glass fill and a
+// motion-safe lift. No backdrop-blur, no blanket transition.
+// Filled three-zone layout, socials, wordmark, location text,
+// links, form logic and the send call are untouched. The unused
+// FaPhoneAlt import was dropped.
 // Phase 3.5 v15 premium pass (PREPARATION ONLY): boxed inputs with
 // static meta labels, accent focus ring, hairline cards (blur removed
 // from the Reveal wrapper — it repaints per entrance frame), accent
@@ -21,13 +30,13 @@ import React, { useRef, useState } from "react";
 import Head from "../../../components/ui/Head";
 import emailjs from "emailjs-com";
 import Reveal from "../../../components/ui/Reveal";
-import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane, FaGithub, FaLinkedin, FaFacebook, FaInstagram } from "react-icons/fa";
+import { FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedin, FaFacebook, FaInstagram } from "react-icons/fa";
 import Wordmark from "../../../components/ui/Wordmark";
 
 // v18: socials reuse the exact profile links already in
 // Footer.jsx (placeholder Twitter deliberately not duplicated).
 const contactSocialClass =
-  "grid h-11 w-11 place-items-center rounded-full border border-black/[0.08] dark:border-white/10 text-gray-600 dark:text-gray-300 transition-colors duration-200 hover:border-[var(--accent-mid)] hover:text-[var(--accent-text-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]";
+  "grid h-11 w-11 place-items-center rounded-full border border-black/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.03] shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-gray-600 dark:text-gray-300 transition-[transform,color,border-color,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[var(--accent-mid)] hover:bg-[var(--accent-soft-bg)] hover:text-[var(--accent-text-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]";
 
 const ContactForm = ({ theme }) => {
   const [formData, setFormData] = useState({
@@ -73,7 +82,7 @@ const ContactForm = ({ theme }) => {
 
   return (
     <div id="contact" className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4">
-      <Head name="Contact Me" width="md:w-[460px]" />
+      <Head name="Contact Me" number="05" width="md:w-[460px]" />
 
       <div className="w-full max-w-6xl mt-4 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         {/* Left Side: Contact Information Cards */}
@@ -87,7 +96,16 @@ const ContactForm = ({ theme }) => {
               rows, bottom: socials (Footer links) + wordmark.
               Subtle accent ink mesh + ghost monogram give the
               middle atmosphere instead of a void. */}
-          <div className="relative h-full overflow-hidden flex flex-col justify-between gap-10 p-7 sm:p-9 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
+          <div className="premium-card relative h-full overflow-hidden flex flex-col justify-between gap-10 p-7 sm:p-9 rounded-[28px] bg-white/85 dark:bg-white/[0.04] border-black/[0.08] dark:border-white/10 ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
+            {/* One-accent gradient hairline, top edge */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px opacity-70"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, transparent, var(--accent-mid), transparent)",
+              }}
+            />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
@@ -113,7 +131,7 @@ const ContactForm = ({ theme }) => {
 
             <div className="relative flex flex-col">
               <div className="flex items-center gap-4 py-7 border-t border-black/[0.07] dark:border-white/10">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent-soft)] bg-[var(--accent-soft-bg)] shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-[var(--accent-text-color)]">
                   <FaEnvelope size={20} />
                 </div>
                 <div>
@@ -125,7 +143,7 @@ const ContactForm = ({ theme }) => {
               </div>
 
               <div className="flex items-center gap-4 py-7 border-t border-b border-black/[0.07] dark:border-white/10">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[var(--accent-text-color)]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent-soft)] bg-[var(--accent-soft-bg)] shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-[var(--accent-text-color)]">
                   <FaMapMarkerAlt size={20} />
                 </div>
                 <div>
@@ -165,7 +183,16 @@ const ContactForm = ({ theme }) => {
           delay={0.1}
           className="md:col-span-7 w-full h-full"
         >
-          <div className="h-full p-7 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
+          <div className="premium-card relative h-full overflow-hidden p-7 sm:p-8 rounded-[28px] bg-white/85 dark:bg-white/[0.04] border-black/[0.08] dark:border-white/10 ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]">
+            {/* One-accent gradient hairline, top edge */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-px opacity-70"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, transparent, var(--accent-mid), transparent)",
+              }}
+            />
           <form ref={form} onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>

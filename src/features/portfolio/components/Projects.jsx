@@ -1,3 +1,10 @@
+// Phase 3.5 v20 stylish editorial (PREPARATION ONLY): numbered
+// section head (04), glass gradient-border cards (.glass-card in
+// index.css, accent hover glow, spotlight kept), hover-reveal
+// "View" chip over the artwork (fine-pointer + focus-within,
+// decorative aria-hidden duplicate of the links below — links
+// themselves unchanged). v18 image treatment untouched:
+// aspect-[13/10] object-cover object-left, nothing clipped.
 // Phase 3.5 v15 premium pass (PREPARATION ONLY): equal-height cards,
 // taller image area with a subtle bottom gradient, hairline borders,
 // softer shadow, lift without card scale (image zoom + spotlight
@@ -70,7 +77,7 @@ const handleSpotlight = (event) => {
 const Projects = () => {
   return (
     <div className="mt-14 md:mt-20 flex flex-col justify-center items-center mb-14 md:mb-20 px-4" id="projects">
-      <Head name="My Projects" width="md:w-[460px]" />
+      <Head name="My Projects" number="04" width="md:w-[460px]" />
 
 
       <Reveal
@@ -81,11 +88,8 @@ const Projects = () => {
             key={project.id}
             onMouseMove={handleSpotlight}
             className={`group relative flex flex-col w-full h-full max-w-[360px] lg:col-span-2 ${index === 3 ? 'lg:col-start-2' : ''} ${index === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}
-              rounded-3xl border border-black/[0.10] dark:border-white/10 hover:border-[var(--accent-mid)]
-              bg-white dark:bg-white/[0.03]
-              shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)]
-              hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]
-              transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 overflow-hidden`}
+              glass-card rounded-3xl
+              transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 overflow-hidden`}
           >
             {/* Project screenshot (placeholder until a real screenshot is supplied).
                 Clipped wrapper so the hover zoom never paints over the
@@ -126,6 +130,18 @@ const Projects = () => {
                 }}
               />
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent" />
+              {/* v20 hover-reveal chip: slides in over the
+                  artwork's empty right side on fine-pointer
+                  hover (and keyboard focus-within); decorative
+                  only, the real links stay in the card footer.
+                  Reduced motion: no slide, appears in place. */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 right-3 z-20 inline-flex translate-x-3 items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-md transition-[opacity,transform] duration-300 [@media(pointer:fine)]:group-hover:translate-x-0 [@media(pointer:fine)]:group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-none"
+              >
+                View
+                <FaExternalLinkAlt size={10} />
+              </span>
             </div>
 
             {/* v13 spotlight: radial accent highlight tracking the

@@ -1,3 +1,13 @@
+// Phase 3.5 v20 stylish editorial pass (PREPARATION ONLY):
+// numbered section head (Head number="02", API updated in
+// parallel); company cards join the .premium-card /
+// .premium-card-hover system with a translucent glass surface,
+// inset ring and one-accent gradient hairline on the top edge.
+// The old hover:-translate-y-1 (not motion-safe) is replaced by
+// .premium-card-hover, which the index.css reduced-motion
+// baseline neutralises. Timeline fill, roles, durations, text
+// and title wording unchanged; no backdrop-blur, no blanket
+// transition (v6 flicker lesson).
 // Phase 3.5 v15 premium pass (PREPARATION ONLY): accent-only timeline
 // (purple/pink retired), refined node, date pill in accent meta style
 // (amber retired), hairline card + softer shadow, left-ragged body
@@ -82,7 +92,7 @@ const Experience = () => {
       className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4 md:px-20"
       id="experience"
     >
-      <Head name="Experience" width="md:w-[300px]" />
+      <Head name="Experience" number="02" width="md:w-[300px]" />
 
       {/* Timeline container */}
       <div
@@ -118,7 +128,7 @@ const Experience = () => {
             >
               {/* Central Node — static dot now, no infinite pulse */}
               <div
-                className="absolute left-[20px] md:left-1/2 top-8 md:top-1/2 w-5 h-5 bg-white dark:bg-gray-950 border-[3px] border-[var(--accent-mid)] rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.18)]"
+                className="absolute left-[20px] md:left-1/2 top-8 md:top-1/2 w-5 h-5 bg-white dark:bg-gray-950 border-[3px] border-[var(--accent-mid)] rounded-full transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.18)] ring-4 ring-[var(--accent-soft-bg)]"
               >
                 <div
                   className="w-1.5 h-1.5 accent-bg rounded-full"
@@ -135,14 +145,23 @@ const Experience = () => {
               <Reveal
                 className={`ml-10 md:ml-0 w-[calc(100%-3rem)] md:w-[44%] relative`}
               >
-              <div className="group p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-black/[0.10] dark:border-white/10 hover:border-[var(--accent-mid)] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1">
+              <div className="premium-card premium-card-hover group relative overflow-hidden p-6 sm:p-8 rounded-[28px] bg-white/85 dark:bg-white/[0.04] border-black/[0.08] dark:border-white/10 ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.06] hover:border-[var(--accent-mid)] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-16px_rgba(0,0,0,0.26)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_-16px_rgba(0,0,0,0.22)]">
+                {/* One-accent gradient hairline, top edge */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-10 top-0 h-px opacity-70"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, transparent, var(--accent-mid), transparent)",
+                  }}
+                />
                 {/* Micro Briefcase Icon */}
-                <div className="inline-flex items-center gap-2 mb-5 text-[11px] tracking-[0.14em] uppercase font-mono font-semibold text-[var(--accent-text-color)] border border-[var(--accent-soft)] bg-black/[0.02] dark:bg-white/[0.03] px-3 py-1.5 rounded-full">
+                <div className="inline-flex items-center gap-2 mb-5 text-[11px] tracking-[0.14em] uppercase font-mono font-semibold text-[var(--accent-text-color)] border border-[var(--accent-soft)] bg-[var(--accent-soft-bg)] px-3 py-1.5 rounded-full">
                   <FaBriefcase />
                   <span>{exp.duration}</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-gray-900 dark:text-white">
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-gray-900 dark:text-white transition-colors duration-300 group-hover:text-[var(--accent-text-color)]">
                   {exp.role}
                 </h3>
                 <h4 className="text-[15px] font-semibold text-[var(--accent-text-color)] mt-1.5 mb-4">
