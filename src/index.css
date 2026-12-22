@@ -538,41 +538,6 @@ nav a:focus-visible {
   margin-inline: calc(50% - 50vw);
 }
 
-/* Theme toggle containment (v15): Theme.css (outside this bundle)
-   owns the pill/knob; the sun/moon icon was overflowing the pill.
-   These rules only clip and size the icons — position/animation
-   from Theme.css is untouched. Higher specificity than a plain
-   class rule so import order cannot undo the clip. */
-html .toggle-container,
-html .toggle-label {
-  overflow: hidden;
-  border-radius: 999px;
-}
-html .toggle-label .icon {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-html .toggle-container:focus-within {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-/* v16: premium glass toggle — Theme.css (outside bundle) gave a
-   chunky yellow sun on a saturated pill. Neutral glass surface,
-   hairline border, muted icons; active icon takes the accent.
-   Colour/surface only; pill geometry from Theme.css untouched. */
-html .toggle-label {
-  background-color: var(--surface-glass);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-xs);
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-}
-html .toggle-label .icon {
-  width: 0.875rem;
-  height: 0.875rem;
-  color: var(--text-muted);
-}
-html .toggle-label .icon.active {
-  color: var(--accent-text-color);
-}
+/* Theme toggle: rebuilt self-contained in ThemeToggle.jsx (v19);
+   old Theme.css clip/glass overrides removed. */
+
