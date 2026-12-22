@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../../services/firebase';
+import logoZ from '../../assets/logo-z.webp';
 
 const ProtectedRoute = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -18,8 +19,23 @@ const ProtectedRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-gray-950">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
+      <div
+        className="min-h-screen w-full flex flex-col items-center justify-center gap-5"
+        style={{ background: 'var(--surface-page)', color: 'var(--text-primary)' }}
+        role="status"
+        aria-label="Checking admin session"
+      >
+        <img
+          src={logoZ}
+          alt=""
+          width={512}
+          height={483}
+          className="h-14 w-auto animate-pulse object-contain"
+        />
+        <div
+          className="animate-spin rounded-full h-9 w-9 border-2 border-[var(--border-hairline)]"
+          style={{ borderTopColor: 'var(--accent-strong)' }}
+        />
       </div>
     );
   }

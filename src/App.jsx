@@ -6,7 +6,7 @@
 
 import React from 'react'
 import Portfolio from './pages/Portfolio.jsx'
-import { BrowserRouter as Router, Route, Routes} from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate} from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Admin from './features/auth/components/AdminLogin.jsx';
 import DashBoard from './features/dashboard/components/Dashboard.jsx';
@@ -27,6 +27,7 @@ const App = () => {
           </ProtectedRoute>
         }
       />
+      <Route path='*' element={<Navigate to='/' replace/>}/>
       </Routes>
     </Router>
     </MotionConfig>
