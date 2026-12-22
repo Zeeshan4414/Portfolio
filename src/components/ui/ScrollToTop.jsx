@@ -2,7 +2,7 @@
 // Same show-after-300px behaviour; refined glass button (CSS),
 // labelled, removed from tab order while hidden, and smooth
 // scrolling now respects prefers-reduced-motion.
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './ScrollToTop.css';
 
 const ScrollToTopButton = () => {

@@ -10,7 +10,6 @@
 // hairline, smaller logo with no animate-pulse, meta-style
 // headings, accent hover (green retired), bordered circular
 // social buttons with labels, refined copyright bar.
-import React from 'react';
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa';
 import Wordmark from '../ui/Wordmark';
 
@@ -29,7 +28,7 @@ const Footer = () => {
 
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <Wordmark size="lg" tone="dark" />
-          <p className="mt-5 max-w-xs text-sm italic leading-relaxed text-white/55">"Coding is not just a skill, it's a way to create future solutions."</p>
+          <p className="mt-5 max-w-xs text-sm italic leading-relaxed text-white/55">&quot;Coding is not just a skill, it&apos;s a way to create future solutions.&quot;</p>
         </div>
 
         <div className="flex flex-col items-center md:items-start md:pt-2">

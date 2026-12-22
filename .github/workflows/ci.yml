@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # TODO: switch to `npm ci` once package-lock.json is regenerated
+      # after the Phase 4 dependency removals and committed.
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
+        env:
+          # Placeholders so the build embeds defined values in CI.
+          # Real values live in Vercel environment variables.
+          VITE_EMAILJS_SERVICE_ID: ci-placeholder
+          VITE_EMAILJS_TEMPLATE_ID: ci-placeholder
+          VITE_EMAILJS_PUBLIC_KEY: ci-placeholder

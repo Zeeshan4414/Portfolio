@@ -21,7 +21,6 @@
 // fight); Phase 3.5 Lift 3 SkillsPicker fed the flattened
 // existing skillsData lists.
 
-import React from "react";
 import Profile from "../../../assets/My.png";
 import Head from "../../../components/ui/Head";
 import { FaCode, FaUserCheck, FaLaptopCode, FaTools, FaDatabase, FaLayerGroup } from "react-icons/fa";
@@ -102,13 +101,13 @@ const About = () => {
             </div>
             <div className="flex flex-col gap-4 text-[15px] sm:text-base text-gray-600 dark:text-gray-300 leading-[1.75]">
               <p className="text-base sm:text-[17px] leading-[1.7] text-gray-700 dark:text-gray-200">
-                Hi, I'm a dedicated MERN Stack Developer and AI enthusiast. I specialize in building modern, responsive, and high-performance web applications that merge user-centric frontend experiences with clean, secure backend architectures.
+                Hi, I&rsquo;m a dedicated MERN Stack Developer and AI enthusiast. I specialize in building modern, responsive, and high-performance web applications that merge user-centric frontend experiences with clean, secure backend architectures.
               </p>
               <p>
                 Whether crafting custom admin panels, developing AI-driven automation components, or optimizing database endpoints, I focus on delivering clean code structures and high-speed responsiveness.
               </p>
               <p>
-                I'm currently serving as a <strong className="font-semibold text-gray-900 dark:text-white">Junior MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
+                I&rsquo;m currently serving as a <strong className="font-semibold text-gray-900 dark:text-white">Junior MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
               </p>
             </div>
           </div>

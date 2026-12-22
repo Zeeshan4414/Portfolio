@@ -53,7 +53,6 @@
 //     no borderColor/boxShadow whileHover). No other text, class, link
 //     or tag changed.
 
-import React from 'react';
 import Head from '../../../components/ui/Head';
 import { projectData } from '../data/projectsData';
 import Reveal from '../../../components/ui/Reveal';

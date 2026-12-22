@@ -3,7 +3,7 @@
 // /Admin/Dashboard/Home, failure shows the same message (now an
 // inline error instead of alert()). Split layout: accent brand
 // panel with the generated Z logo (desktop), glass form card.
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../../services/firebase';
 import { useNavigate } from 'react-router-dom';
