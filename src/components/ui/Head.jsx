@@ -25,20 +25,24 @@
 // API unchanged: <Head name width /> (width/size accepted by
 // callers, intentionally unused — one proportion system).
 // Still an <h2>; anchors/spacing in index.css.
+//
+// v15 premium pass: typography refinement ONLY (slightly smaller
+// display size, tighter leading, thinner/shorter stroke, softer
+// droplet). Animation + visibility logic below is untouched.
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { inkRise, strokeDraw, dropletPop } from "../../lib/motion";
 
 const headingClass =
-  "ink-heading md:text-[4rem] text-[2.7rem] leading-tight font-semibold font-[kalam] text-center";
+  "ink-heading md:text-[3.5rem] text-[2.5rem] leading-[1.05] tracking-[0.005em] font-semibold font-[kalam] text-center";
 
 // Paint-stroke underline + droplet. Decorative: aria-hidden.
 // Gradient id is unique per heading (useId) so five headings on
 // one page never collide.
 const PaintStroke = ({ phase, gradientId }) => (
   <svg
-    className="mt-1 w-[min(240px,62vw)] overflow-visible"
+    className="mt-2 w-[min(200px,52vw)] overflow-visible"
     viewBox="0 0 240 16"
     fill="none"
     aria-hidden="true"
@@ -47,16 +51,15 @@ const PaintStroke = ({ phase, gradientId }) => (
     <defs>
       <linearGradient id={gradientId} x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stopColor="var(--accent-text-color)" />
-        <stop offset="45%" stopColor="var(--accent-mid)" />
-        <stop offset="78%" stopColor="#8b5cf6" />
-        <stop offset="100%" stopColor="#ec4899" />
+        <stop offset="70%" stopColor="var(--accent-mid)" />
+        <stop offset="100%" stopColor="#ec4899" stopOpacity="0.85" />
       </linearGradient>
     </defs>
     {/* Slight hand-drawn arc, tapered feel via round cap. */}
     <motion.path
       d="M4 10 C 60 3, 150 14, 232 6"
       stroke={`url(#${gradientId})`}
-      strokeWidth="5"
+      strokeWidth="3.5"
       strokeLinecap="round"
       variants={strokeDraw}
       initial="hidden"
@@ -66,8 +69,9 @@ const PaintStroke = ({ phase, gradientId }) => (
     <motion.circle
       cx="238"
       cy="5"
-      r="3.2"
+      r="2.6"
       fill="#ec4899"
+      fillOpacity="0.9"
       style={{ originX: "238px", originY: "5px" }}
       variants={dropletPop}
       initial="hidden"
