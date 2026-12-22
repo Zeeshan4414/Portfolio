@@ -34,15 +34,18 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { inkRise, strokeDraw, dropletPop } from "../../lib/motion";
 
+// v17: premium geometric sans (Kalam script retired — it
+// clashed with the premium system). Bold, tight tracking,
+// gradient accent ink + paint-stroke underline kept.
 const headingClass =
-  "ink-heading md:text-[3.5rem] text-[2.5rem] leading-[1.05] tracking-[0.005em] font-semibold font-[kalam] text-center";
+  "ink-heading font-sans font-bold tracking-[-0.03em] leading-[1.08] text-[2.25rem] sm:text-[2.75rem] md:text-[3.25rem] text-center";
 
 // Paint-stroke underline + droplet. Decorative: aria-hidden.
 // Gradient id is unique per heading (useId) so five headings on
 // one page never collide.
 const PaintStroke = ({ phase, gradientId }) => (
   <svg
-    className="mt-2 w-[min(200px,52vw)] overflow-visible"
+    className="mt-3 w-[min(200px,52vw)] overflow-visible"
     viewBox="0 0 240 16"
     fill="none"
     aria-hidden="true"
