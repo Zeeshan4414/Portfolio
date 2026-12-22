@@ -43,6 +43,9 @@ export default function Reveal({ children, delay = 0, y = 44, className }) {
   return (
     <motion.div
       className={className}
+      // v6 anti-flicker: own compositor layer + hidden backface so
+      // the rise never repaints card shadows/blur per frame.
+      style={{ willChange: "transform, opacity", backfaceVisibility: "hidden", transform: "translateZ(0)" }}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
