@@ -8,9 +8,12 @@ export const defaultContent = {
     name: 'Zeeshan Ahmad',
     work: 'MERN Stack Developer',
     country: 'Punjab, Pakistan',
+    profileImage: null,
+    resume: null,
     description: 'I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.',
   },
   personal: {
+    aboutImage: null,
     introduction: "Hi, I'm a dedicated MERN Stack Developer and AI enthusiast. I specialize in building modern, responsive, and high-performance web applications that merge user-centric frontend experiences with clean, secure backend architectures.",
     skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
     projects: 15,

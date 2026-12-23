@@ -24,7 +24,7 @@ export function createApp() {
     allowedHeaders: ['Content-Type', 'Authorization', 'If-None-Match'],
     exposedHeaders: ['ETag'],
   }));
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({ limit: '800kb' }));
   app.use(cookieParser());
   app.get('/health', healthController);
   app.use('/api', apiLimiter, apiRoutes);
