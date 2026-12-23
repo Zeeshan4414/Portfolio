@@ -38,14 +38,14 @@ const Portfolio = () => {
     return ['indigo', 'emerald', 'rose'].includes(saved) ? saved : 'indigo';
   });
   const { scrollYProgress } = useScroll();
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => { try { const cached = localStorage.getItem('portfolio-content-v1'); return cached ? JSON.parse(cached) : null; } catch { return null; } });
   // CMS content with bundled fallback: render bundled data instantly,
   // swap in API sections only if they arrive within 3s and are
   // non-empty. Any failure leaves the site exactly as today.
   useEffect(() => {
     let alive = true;
     getAllContent(3000)
-      .then((data) => { if (alive && data && typeof data === 'object') setContent(data); })
+      .then((data) => { if (!alive || !data || typeof data !== 'object') return; try { const serialized = JSON.stringify(data); if (localStorage.getItem('portfolio-content-v1') !== serialized) { localStorage.setItem('portfolio-content-v1', serialized); setContent(data); } } catch { setContent(data); } })
       .catch(() => {});
     return () => { alive = false; };
   }, []);
