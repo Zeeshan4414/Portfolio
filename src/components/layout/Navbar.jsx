@@ -16,8 +16,7 @@ import Theme from '../ui/ThemeToggle';
 import './Navbar.css';
 
 const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNavbar, isDashboard }) => {
-  const [loading, setLoading] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
 
@@ -34,8 +33,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
   }, []);
 
   const handleClick = async () => {
-    setLoading(true);
-    if (buttonText === "Logout") {
+        if (buttonText === "Logout") {
       try {
         const { logout } = await import("../../services/api.js");
         await logout();
@@ -43,10 +41,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
         console.error("Error signing out:", err);
       }
     }
-    setTimeout(() => {
-      navigate(buttonPath);
-      setLoading(false);
-    }, 1000);
+    navigate(buttonPath);
   };
 
   const toggleMenu = () => {
@@ -56,19 +51,6 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
 
   return (
     <>
-      {loading && (
-        <div
-          className="loader-wrapper"
-          style={{
-            background: 'rgba(12, 13, 15, 0.45)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-          }}
-        >
-          <span aria-hidden="true" className="block h-[90px] w-[90px] animate-spin rounded-full border-4 border-white/20 border-t-white/70 motion-reduce:animate-none" />
-        </div>
-      )}
-
       <header className="sticky top-3 md:top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
         <nav className={`premium-nav ${scrolled ? 'is-scrolled' : ''} mx-auto flex h-16 md:h-[4.5rem] w-full items-center justify-between px-4 sm:px-5 md:px-6 ${isDashboard ? 'max-w-full' : 'max-w-6xl'}`}>
           {/* v17: CSS wordmark replaces Logo.png (QA: tiny/mush
