@@ -11,6 +11,11 @@ const schema = z.object({
   JWT_AUDIENCE: z.string().default('zeeshan-portfolio-admin'),
   CORS_ORIGINS: z.string().default('http://localhost:3000'),
   COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+  // Optional auto-seed bootstrap (bootstrapService): when both are set,
+  // the first cold start creates the admin insert-only. Hash only,
+  // never a plaintext password. Absent = bootstrap skips admin creation.
+  ADMIN_EMAIL: z.string().email().optional(),
+  ADMIN_PASSWORD_HASH: z.string().optional(),
 });
 
 const parsed = schema.safeParse(process.env);

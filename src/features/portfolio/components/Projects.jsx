@@ -54,6 +54,7 @@
 //     or tag changed.
 
 import Head from '../../../components/ui/Head';
+import PropTypes from 'prop-types';
 import { projectData } from '../data/projectsData';
 import Reveal from '../../../components/ui/Reveal';
 import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
@@ -73,7 +74,15 @@ const handleSpotlight = (event) => {
   event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
 };
 
-const Projects = () => {
+const Projects = ({ items }) => {
+  // CMS items keep bundled image/tags/outcome when they match by id
+  // or title (images are build assets, not stored in Mongo).
+  const displayProjects = Array.isArray(items) && items.length
+    ? items.map((item) => {
+        const bundled = projectData.find((b) => b.id === item.id || b.title === item.title) || {};
+        return { ...bundled, ...item, image: item.image?.startsWith('http') ? item.image : bundled.image, tags: item.tags?.length ? item.tags : bundled.tags };
+      })
+    : projectData;
   return (
     <div className="mt-14 md:mt-20 flex flex-col justify-center items-center mb-14 md:mb-20 px-4" id="projects">
       <Head name="My Projects" number="04" width="md:w-[460px]" />
@@ -82,7 +91,7 @@ const Projects = () => {
       <Reveal
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8 items-stretch justify-items-center w-full max-w-6xl mt-4"
       >
-        {projectData.map((project, index) => (
+        {displayProjects.map((project, index) => (
           <div
             key={project.id}
             onMouseMove={handleSpotlight}
@@ -223,5 +232,7 @@ const Projects = () => {
     </div>
   );
 };
+
+Projects.propTypes = { items: PropTypes.arrayOf(PropTypes.object) };
 
 export default Projects;

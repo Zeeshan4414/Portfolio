@@ -1,11 +1,9 @@
-import { useState } from 'react';
+import { useSection } from '../hooks/useSection.js';
 import { motion } from 'framer-motion';
 import { FaPlus, FaTrash, FaSave, FaFolder, FaTag, FaLink, FaParagraph } from 'react-icons/fa';
 
 const Projects = () => {
-  const [projects, setProjects] = useState([
-    { title: "", type: "", link: "", description: "" }
-  ]);
+  const { data: projects, setData: setProjects, status, message, save, busy } = useSection('projects', [{ title: "", type: "", link: "", description: "" }], (s) => s.map((x) => ({ title: '', type: '', link: '', description: '', ...x })));
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
@@ -23,10 +21,7 @@ const Projects = () => {
     setProjects(newProjects);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Projects Data:', projects);
-  };
+  const handleSubmit = (e) => { e.preventDefault(); save(projects); };
 
   return (
     <motion.div
@@ -145,11 +140,16 @@ const Projects = () => {
             <span>Add Project</span>
           </button>
 
+        {message && (
+          <p role={status === 'error' ? 'alert' : 'status'} className="text-sm" style={{ color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
+        )}
+        {status === 'loading' && <p role="status" className="text-sm opacity-70">Loading saved content…</p>}
           {/* Submit Save */}
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
+            disabled={busy}
             className="admin-btn-primary"
           >
             <FaSave size={14} />

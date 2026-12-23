@@ -25,8 +25,18 @@ Node.js + Express + MongoDB Atlas backend for JWT admin auth and dashboard CMS c
   Path=/api/auth` — no cross-site cookie, no third-party-cookie blocking.
 - Atlas network access must allow `0.0.0.0/0` (Vercel egress IPs are
   dynamic); strong DB password + least-privilege user essential.
-- Seeds still run locally once (`npm run seed:admin`, `npm run
-  seed:content` from repo root, secrets only in your terminal).
+- Auto-seed on cold start: with `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH`
+  (bcrypt hash only, never a plaintext password) set, the first API
+  invocation creates the admin and inserts the default content
+  sections, insert-only and race-safe (unique-index upserts). No local
+  seed run and no seed endpoint. Logs show counts only
+  (`bootstrap: admin created, content seeded 6 section(s)`).
+- Insert-only means later cold starts never overwrite dashboard edits,
+  and changing `ADMIN_PASSWORD_HASH` does NOT rotate an existing
+  admin's password. To rotate, run `npm run seed:admin` locally once
+  (secrets only in your terminal), which also revokes sessions.
+  `npm run seed:content` remains available locally and is likewise
+  insert-only.
 - No `render.yaml` needed; delete it from the branch.
 
 ## API

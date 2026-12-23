@@ -24,6 +24,7 @@
 import Profile360 from "../../../assets/about-360.webp";
 import Profile480 from "../../../assets/about-480.webp";
 import Head from "../../../components/ui/Head";
+import PropTypes from "prop-types";
 import { FaCode, FaUserCheck, FaLaptopCode, FaTools, FaDatabase, FaLayerGroup } from "react-icons/fa";
 import Reveal from "../../../components/ui/Reveal";
 import SkillsPicker from "./SkillsPicker";
@@ -50,7 +51,7 @@ const headingRuleStyle = {
     "linear-gradient(to bottom, var(--accent-mid), var(--accent-strong))",
 };
 
-const About = () => {
+const About = ({ content }) => {
   const skillsData = [
     { category: "Frontend", icon: <FaLayerGroup className="text-[var(--accent-text-color)]" />, list: ["React.js", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Bootstrap"] },
     { category: "Backend", icon: <FaDatabase className="text-[var(--accent-text-color)]" />, list: ["Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs"] },
@@ -58,9 +59,9 @@ const About = () => {
   ];
 
   const achievements = [
-    { icon: <FaLaptopCode size={19} className="text-[var(--accent-text-color)]" />, number: "15+", label: "Projects Completed" },
-    { icon: <FaCode size={19} className="text-[var(--accent-text-color)]" />, number: "9+", label: "Offered Services" },
-    { icon: <FaUserCheck size={19} className="text-[var(--accent-text-color)]" />, number: "5+", label: "Happy Clients" },
+    { icon: <FaLaptopCode size={19} className="text-[var(--accent-text-color)]" />, number: content?.projects ? `${content.projects}+` : "15+", label: "Projects Completed" },
+    { icon: <FaCode size={19} className="text-[var(--accent-text-color)]" />, number: content?.services ? `${content.services}+` : "9+", label: "Offered Services" },
+    { icon: <FaUserCheck size={19} className="text-[var(--accent-text-color)]" />, number: content?.clients ? `${content.clients}+` : "5+", label: "Happy Clients" },
   ];
 
   return (
@@ -108,7 +109,7 @@ const About = () => {
             </div>
             <div className="flex flex-col gap-4 text-[15px] sm:text-base text-gray-600 dark:text-gray-300 leading-[1.75]">
               <p className="text-base sm:text-[17px] leading-[1.7] text-gray-700 dark:text-gray-200">
-                Hi, I&rsquo;m a dedicated MERN Stack Developer and AI enthusiast. I specialize in building modern, responsive, and high-performance web applications that merge user-centric frontend experiences with clean, secure backend architectures.
+                {content?.introduction?.trim() ? content.introduction : <>Hi, I&rsquo;m a dedicated MERN Stack Developer and AI enthusiast. I specialize in building modern, responsive, and high-performance web applications that merge user-centric frontend experiences with clean, secure backend architectures.</>}
               </p>
               <p>
                 Whether crafting custom admin panels, developing AI-driven automation components, or optimizing database endpoints, I focus on delivering clean code structures and high-speed responsiveness.
@@ -179,5 +180,7 @@ const About = () => {
     </div>
   );
 };
+
+About.propTypes = { content: PropTypes.object };
 
 export default About;

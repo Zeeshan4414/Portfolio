@@ -29,6 +29,7 @@ import ContactForm from '../features/portfolio/components/Contact';
 import Projects from '../features/portfolio/components/Projects';
 import Experience from '../features/portfolio/components/Experience';
 import { motion, useScroll } from 'framer-motion';
+import { getAllContent } from '../services/api.js';
 
 const Portfolio = () => {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
@@ -37,6 +38,17 @@ const Portfolio = () => {
     return ['indigo', 'emerald', 'rose'].includes(saved) ? saved : 'indigo';
   });
   const { scrollYProgress } = useScroll();
+  const [content, setContent] = useState(null);
+  // CMS content with bundled fallback: render bundled data instantly,
+  // swap in API sections only if they arrive within 3s and are
+  // non-empty. Any failure leaves the site exactly as today.
+  useEffect(() => {
+    let alive = true;
+    getAllContent(3000)
+      .then((data) => { if (alive && data && typeof data === 'object') setContent(data); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
@@ -119,11 +131,11 @@ const Portfolio = () => {
           toggleTheme={toggleTheme}
         />
         <main id="main-content" tabIndex={-1}>
-          <Hero accent={accent} setAccent={setAccent} />
-          <About />
-          <Experience />
-          <Services />
-          <Projects />
+          <Hero accent={accent} setAccent={setAccent} content={content?.hero} />
+          <About content={content?.personal} />
+          <Experience items={content?.experience} />
+          <Services items={content?.services} />
+          <Projects items={content?.projects} />
           <ContactForm />
         </main>
         <ScrollToTopButton />

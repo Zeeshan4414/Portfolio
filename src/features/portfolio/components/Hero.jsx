@@ -292,7 +292,10 @@ ScrollIndicator.propTypes = {
   reduceMotion: PropTypes.bool,
 };
 
-const Hero = ({ accent = 'indigo', setAccent }) => {
+const Hero = ({ accent = 'indigo', setAccent, content }) => {
+  const heroName = content?.name?.trim() ? content.name.trim().toUpperCase() : 'ZEESHAN AHMAD';
+  const heroRole = content?.work?.trim() || content?.role?.trim() || 'MERN Stack Developer';
+  const heroDescription = content?.description?.trim() || 'I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.';
   const reduceMotion = useReducedMotion();
 
   // Idle float only while the avatar is on screen; off under
@@ -380,7 +383,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
           visible span is aria-hidden. */}
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center mt-4">
         <h1
-          aria-label="I'm Zeeshan Ahmad, MERN Stack Developer"
+          aria-label={`I'm ${heroName.charAt(0) + heroName.slice(1).toLowerCase()}, ${heroRole}`}
           className="font-black tracking-tight text-gray-900 dark:text-white"
         >
           {/* relative z-10 + extra name margin (v5): thrown letters
@@ -389,12 +392,12 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
             I&rsquo;m
           </span>
           <SplitReveal
-            text="ZEESHAN AHMAD,"
+            text={`${heroName},`}
             delay={0.1}
             className="accent-text block whitespace-nowrap mt-3 text-[clamp(1.8rem,8vw,4.25rem)] leading-[1.02] tracking-[-0.02em] font-sans font-black"
           />
           <span aria-hidden="true" className="accent-text block text-xl sm:text-2xl lg:text-[28px] leading-tight tracking-tight font-bold mt-3">
-            MERN Stack Developer
+            {heroRole}
           </span>
         </h1>
         {/* Other roles as plain sub-copy (was the typewriter's word list) */}
@@ -408,7 +411,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
       {/* Subdescription */}
       <Reveal delay={0.42} y={16}>
         <p className="mx-auto max-w-2xl text-[15px] sm:text-base text-gray-600 dark:text-gray-400 leading-[1.75]">
-          I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.
+          {heroDescription}
         </p>
       </Reveal>
 
@@ -492,6 +495,7 @@ const Hero = ({ accent = 'indigo', setAccent }) => {
 Hero.propTypes = {
   accent: PropTypes.oneOf(["indigo", "emerald", "rose"]),
   setAccent: PropTypes.func.isRequired,
+  content: PropTypes.object,
 };
 
 export default Hero;

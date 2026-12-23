@@ -1,11 +1,9 @@
-import { useState } from "react";
+import { useSection } from "../hooks/useSection.js";
 import { motion } from "framer-motion";
 import { FaPlus, FaTrash, FaSave, FaBriefcase, FaParagraph } from "react-icons/fa";
 
 const Skill = () => {
-  const [services, setServices] = useState([
-    { serviceName: "", description: "" },
-  ]);
+  const { data: services, setData: setServices, status, message, save, busy } = useSection('services', [{ serviceName: "", description: "" }], (s) => s.map((x) => ({ ...x, serviceName: x.serviceName || x.title || '', description: x.description || '' })));
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
@@ -23,10 +21,7 @@ const Skill = () => {
     setServices(newServices);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Services Data:", services);
-  };
+  const handleSubmit = (e) => { e.preventDefault(); save(services.map(({ serviceName, ...rest }) => ({ ...rest, title: serviceName }))); };
 
   return (
     <motion.div
@@ -108,11 +103,16 @@ const Skill = () => {
             <span>Add Service</span>
           </button>
 
+        {message && (
+          <p role={status === 'error' ? 'alert' : 'status'} className="text-sm" style={{ color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
+        )}
+        {status === 'loading' && <p role="status" className="text-sm opacity-70">Loading saved content…</p>}
           {/* Submit Save */}
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
+            disabled={busy}
             className="admin-btn-primary"
           >
             <FaSave size={14} />

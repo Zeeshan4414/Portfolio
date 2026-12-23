@@ -27,6 +27,7 @@
 // cleanly instead of conflicting on that one line.
 
 import Head from '../../../components/ui/Head';
+import PropTypes from 'prop-types';
 import { cardData } from '../data/servicesData';
 import Reveal from '../../../components/ui/Reveal';
 import {
@@ -48,13 +49,16 @@ const iconMap = {
   6: <FaTachometerAlt size={24} className="text-[var(--accent-text-color)]" />,
 };
 
-const Services = () => {
+const Services = ({ items }) => {
+  const displayCards = Array.isArray(items) && items.length
+    ? items.map((item, i) => ({ id: item.id ?? i + 1, number: item.number || String(i + 1).padStart(2, '0'), title: item.title || item.serviceName || '', description: item.description || '', link: item.link }))
+    : cardData;
   return (
     <div className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4" id="services">
       <Head name="My Services" number="03" width="md:w-[460px]" />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 place-items-center w-full max-w-6xl mt-4">
-        {cardData.map((card, index) => (
+        {displayCards.map((card, index) => (
           <Reveal
             key={card.id}
             delay={index * 0.07}
@@ -101,5 +105,7 @@ const Services = () => {
     </div>
   );
 };
+
+Services.propTypes = { items: PropTypes.arrayOf(PropTypes.object) };
 
 export default Services;
