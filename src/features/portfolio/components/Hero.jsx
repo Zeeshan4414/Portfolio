@@ -357,7 +357,7 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
               src={Profile220}
               srcSet={`${Profile220} 220w, ${Profile440} 440w`}
               sizes="(min-width: 640px) 220px, 176px"
-              alt="Profile"
+              alt="Portrait of Zeeshan Ahmad, Junior MERN Stack Developer at XCATALYST in Lahore, Pakistan"
               width={220}
               height={220}
               fetchPriority="high"
@@ -455,7 +455,7 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
         </MagneticAnchor>
       </Reveal>
 
-      {/* Accent switcher — centred group under the CTAs, readable
+      <p className="mt-4 text-center text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Junior MERN Stack Developer at XCATALYST · <a href="#projects" className="underline underline-offset-4">View selected projects</a></p>{/* Accent switcher — centred group under the CTAs, readable
           label aligned with the dots. Dots are visually 28px inside
           44px touch targets; selected ring is accent-coloured. */}
       <Reveal delay={0.58} y={16} className="flex items-center justify-center gap-0.5 rounded-full border border-black/[0.10] dark:border-white/10 bg-white dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.04)] py-1 pl-5 pr-2">
