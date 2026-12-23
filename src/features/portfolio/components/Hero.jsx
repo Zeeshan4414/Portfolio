@@ -354,8 +354,8 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
             }}
           >
             <img
-              src={Profile220}
-              srcSet={`${Profile220} 220w, ${Profile440} 440w`}
+              src={content?.profileImage || Profile220}
+              srcSet={content?.profileImage ? undefined : `${Profile220} 220w, ${Profile440} 440w`}
               sizes="(min-width: 640px) 220px, 176px"
               alt="Portrait of Zeeshan Ahmad, MERN Stack Developer at XCATALYST in Lahore, Pakistan"
               width={220}
@@ -439,8 +439,8 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
         </MagneticAnchor>
         <MagneticAnchor
           reduceMotion={reduceMotion}
-          href={Resume}
-          download={'Resume'}
+          href={content?.resume?.dataUrl || Resume} download={content?.resume?.fileName || 'Zeeshan Ahmad Resume.pdf'}
+          
           target="_blank"
           rel="noreferrer"
           className="group flex min-h-[52px] items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 text-[15px] bg-white dark:bg-white/[0.05] hover:bg-white dark:hover:bg-white/10 text-gray-800 dark:text-white font-semibold tracking-[0.01em] border border-black/[0.08] dark:border-white/10 hover:border-black/[0.16] dark:hover:border-white/20 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-[background-color,border-color,filter,box-shadow] duration-300 active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-strong)]"
