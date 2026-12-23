@@ -69,8 +69,8 @@ const Admin = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="admin-login-card glass-card"
         >
