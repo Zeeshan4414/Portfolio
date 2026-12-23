@@ -61,7 +61,7 @@ const ContactForm = () => {
       .then(
         (result) => {
           console.log(result.text);
-          setStatus({ type: "success", message: "Thank you for your message! Your email has been sent." });
+          setStatus({ type: "success", message: "Thank you for your message! Your email has been sent." }); setTimeout(() => setStatus({ type: "", message: "" }), 6000);
           setFormData({ name1: "", emailFrom: "", subject: "", message: "" });
         },
         (error) => {
