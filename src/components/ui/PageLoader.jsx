@@ -1,23 +1,40 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
+const WORDMARK = 'ZEESHAN AHMAD';
+const grain = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
+
 export default function PageLoader() {
-  const reduceMotion = useReducedMotion();
+  const reduce = useReducedMotion();
+  const path = (delay) => ({
+    initial: { pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 },
+    animate: { pathLength: 1, opacity: 1 },
+    transition: { duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay, ease: [0.65, 0, 0.35, 1] },
+  });
   return (
-    <div className="grid min-h-screen place-items-center bg-[var(--bg,#0b1020)] px-6" role="status" aria-live="polite" aria-label="Loading">
-      <motion.div className="flex flex-col items-center gap-5 text-center" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.35, ease: 'easeOut' }}>
-        <div className="relative h-20 w-20">
-          <motion.span aria-hidden="true" className="absolute inset-0 rounded-full" style={{ background: 'conic-gradient(from 0deg, transparent 0 65%, var(--accent,#6366f1) 85%, #22d3ee 100%)', WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px))', mask: 'radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px))' }} animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }} transition={reduceMotion ? { duration: 0 } : { duration: 1.1, ease: 'linear', repeat: Infinity }} />
-          <motion.span aria-hidden="true" className="absolute inset-3 grid place-items-center rounded-full bg-white/5 text-lg font-bold tracking-tight backdrop-blur" animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.06, 1] }} transition={reduceMotion ? { duration: 0 } : { duration: 1.6, ease: 'easeInOut', repeat: Infinity }}>ZA</motion.span>
-        </div>
-        <div className="space-y-2">
-          <p className="text-sm font-medium tracking-wide opacity-80">Loading</p>
-          <div className="flex justify-center gap-1.5" aria-hidden="true">
-            {[0, 1, 2].map((i) => (
-              <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-[var(--accent,#6366f1)]" animate={reduceMotion ? { opacity: 0.7 } : { opacity: [0.25, 1, 0.25], y: [0, -3, 0] }} transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: i * 0.15, repeat: Infinity, ease: 'easeInOut' }} />
+    <motion.div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-[#070a14] px-6 text-white" role="status" aria-live="polite" aria-label="Loading Zeeshan Ahmad portfolio" initial={{ opacity: reduce ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: reduce ? 1 : 0.985 }} transition={{ duration: reduce ? 0 : 0.35, ease: 'easeOut' }}>
+      <motion.div aria-hidden="true" className="pointer-events-none absolute h-[34rem] w-[34rem] rounded-full bg-indigo-500/20 blur-3xl" initial={{ opacity: 0, scale: reduce ? 1 : 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduce ? 0 : 1 }} />
+      <motion.div aria-hidden="true" className="pointer-events-none absolute h-72 w-72 translate-x-40 translate-y-24 rounded-full bg-cyan-400/10 blur-3xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduce ? 0 : 1.2 }} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.05]" style={{ backgroundImage: grain }} />
+      <div className="relative flex flex-col items-center text-center">
+        <svg viewBox="0 0 165 100" className="h-24 w-auto sm:h-28" fill="none" aria-hidden="true">
+          <defs><linearGradient id="za-loader" x1="0" y1="0" x2="165" y2="100" gradientUnits="userSpaceOnUse"><stop stopColor="#818cf8" /><stop offset="0.55" stopColor="#6366f1" /><stop offset="1" stopColor="#22d3ee" /></linearGradient></defs>
+          <motion.path d="M18 18 H78 L18 82 H78" stroke="url(#za-loader)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" {...path(0)} />
+          <motion.path d="M92 82 L118 18 L144 82" stroke="url(#za-loader)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" {...path(0.18)} />
+          <motion.path d="M104 58 H132" stroke="url(#za-loader)" strokeWidth="7" strokeLinecap="round" {...path(0.42)} />
+        </svg>
+        <div className="relative mt-7 overflow-hidden px-1 py-1">
+          <p className="flex justify-center text-xl font-bold tracking-[0.32em] sm:text-2xl" aria-hidden="true">
+            {WORDMARK.split('').map((letter, i) => (
+              <motion.span key={i} className={letter === ' ' ? 'w-4 bg-none' : 'bg-gradient-to-r from-indigo-300 via-white to-cyan-300 bg-clip-text text-transparent'} initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.25 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}>{letter === ' ' ? '\u00A0' : letter}</motion.span>
             ))}
-          </div>
+          </p>
+          {!reduce && <motion.span aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" initial={{ x: '-160%', opacity: 0 }} animate={{ x: '340%', opacity: [0, 1, 0] }} transition={{ duration: 1.1, delay: 0.55, ease: 'easeInOut', repeat: Infinity, repeatDelay: 0.9 }} />}
         </div>
-      </motion.div>
-    </div>
+        <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.42em] text-white/45">Portfolio</p>
+        <div className="mt-8 h-px w-56 overflow-hidden bg-white/10 sm:w-64" aria-hidden="true">
+          <motion.div className="h-full origin-left bg-gradient-to-r from-indigo-400 via-violet-300 to-cyan-300" initial={{ scaleX: reduce ? 1 : 0, opacity: 1 }} animate={reduce ? { scaleX: 1 } : { scaleX: [0, 0.62, 0.86] }} transition={reduce ? { duration: 0 } : { duration: 1.4, ease: [0.65, 0, 0.35, 1], repeat: Infinity, repeatType: 'mirror' }} />
+        </div>
+      </div>
+    </motion.div>
   );
 }
