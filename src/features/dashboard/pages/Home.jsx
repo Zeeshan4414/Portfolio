@@ -1,3 +1,5 @@
+import ResumeUploadField from '../components/ResumeUploadField.jsx';
+import resumeFallback from '../../../assets/Zeeshan Ahmad Resume.pdf';
 import ImageUploadField from '../components/ImageUploadField.jsx';
 import profileFallback from '../../../assets/profile-440.webp';
 import { useSection } from '../hooks/useSection.js';
@@ -7,8 +9,8 @@ import { FaUser, FaBriefcase, FaGlobe, FaFileAlt, FaSave } from 'react-icons/fa'
 const Home = () => {
   const { data: formData, setData: setFormData, save, busy } = useSection(
     'hero',
-    { name: '', work: '', country: '', description: '', profileImage: null },
-    (s, init) => ({ ...init, name: s.name || '', work: s.work || s.role || '', country: s.country || s.location || '', description: s.description || s.tagline || '', profileImage: s.profileImage ?? null }),
+    { name: '', work: '', country: '', description: '', profileImage: null, resume: null },
+    (s, init) => ({ ...init, name: s.name || '', work: s.work || s.role || '', country: s.country || s.location || '', description: s.description || s.tagline || '', profileImage: s.profileImage ?? null, resume: s.resume ?? null }),
   );
 
   const handleInputChange = (e) => {
@@ -108,6 +110,7 @@ const Home = () => {
 
         {/* Profile Photo */}
         <ImageUploadField label="Profile Photo" description="Circular hero photo (1:1)." value={formData.profileImage} fallbackSrc={profileFallback} aspectRatio="1 / 1" outputWidth={440} outputHeight={440} maxBytes={200*1024} circular onChange={(profileImage)=>setFormData((f)=>({...f,profileImage}))} />
+        <ResumeUploadField value={formData.resume} fallbackHref={resumeFallback} onChange={(resume)=>setFormData((f)=>({...f,resume}))} />
 
         {/* Save Button */}
         <div className="pt-4 flex justify-end">
