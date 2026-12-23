@@ -87,7 +87,7 @@ const Footer = () => {
       </div>
 
       <div className="relative border-t border-white/10">
-        <p className="section-shell py-5 pr-20 sm:pr-24 text-center text-xs text-white/45 md:text-left">Copyright &copy; {new Date().getFullYear()} <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
+        <p className="section-shell py-5 pr-20 sm:pr-24 text-center text-xs text-white/45 md:text-left">Copyright &copy; {new Date().getFullYear()} <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved. Designed and built by Zeeshan Ahmad with React, Tailwind CSS and Framer Motion, deployed on Vercel.</p>
       </div>
     </footer>
   );

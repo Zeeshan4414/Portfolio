@@ -403,7 +403,7 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
         {/* Other roles as plain sub-copy (was the typewriter's word list) */}
         <Reveal delay={0.35} y={16}>
           <p className="mt-5 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-gray-600 dark:text-gray-400">
-            AI Enthusiast &middot; UI/UX Designer
+            MERN Stack Developer building production web apps with React, Node.js, Express & MongoDB
           </p>
         </Reveal>
       </div>

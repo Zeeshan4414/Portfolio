@@ -147,7 +147,7 @@ const About = ({ content }) => {
             <span aria-hidden="true" className={hairlineClass} style={hairlineStyle} />
             <div className="mb-7 flex items-center gap-3.5">
               <span aria-hidden="true" className={headingRuleClass} style={headingRuleStyle} />
-              <h3 className="text-[22px] sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Technical Capabilities</h3>
+              <h3 className="text-[22px] sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Technical Capabilities</h3><p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>AI-Assisted Development — Claude & Antigravity for planning, scaffolding and debugging; I review, test and own every line that ships.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6">
               {skillsData.map((category, idx) => (
