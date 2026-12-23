@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getAllController, getSectionController, putSectionController } from '../controllers/contentController.js';
+import { requireAuth } from '../middleware/auth.js';
+import { validate, validateParams } from '../middleware/validate.js';
+import { sectionParamSchema, putContentSchema } from '../validation/contentSchemas.js';
+const router = Router();
+router.get('/', getAllController);
+router.get('/:section', validateParams(sectionParamSchema), getSectionController);
+router.put('/:section', requireAuth, validateParams(sectionParamSchema), validate(putContentSchema), putSectionController);
+export default router;
