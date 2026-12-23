@@ -141,7 +141,7 @@ const Experience = () => {
           </button>
 
         {message && (
-          <p role={status === 'error' ? 'alert' : 'status'} className="text-sm" style={{ color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
+          <p role={status === 'error' ? 'alert' : 'status'} className={status === 'saved' ? 'admin-toast' : 'text-sm'} style={status === 'saved' ? undefined : { color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
         )}
         {status === 'loading' && <p role="status" className="text-sm opacity-70">Loading saved content…</p>}
           {/* Submit Save */}

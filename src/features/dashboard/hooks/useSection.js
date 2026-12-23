@@ -30,7 +30,7 @@ export function useSection(section, initial, mapIn) {
     setStatus('saving'); setMessage('');
     try {
       await putSection(section, payload);
-      setStatus('saved'); setMessage('Saved. The public portfolio now serves this content.');
+      setStatus('saved'); setMessage('Saved. The public portfolio now serves this content.'); setTimeout(() => { setStatus('ready'); setMessage(''); }, 4000);
       return true;
     } catch (err) {
       setStatus('error'); setMessage(`Save failed: ${err.message}`);
