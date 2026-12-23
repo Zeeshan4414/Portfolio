@@ -52,7 +52,7 @@ const Admin = () => {
             Zeeshan.
           </h1>
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/75">
-            Manage your header, about info, projects, skills and
+            Manage your header, about info, projects, services and
             experience from one premium panel.
           </p>
           <div className="mt-8 h-[3px] w-14 rounded-full bg-white/80" aria-hidden="true" />

@@ -30,7 +30,7 @@ const DashBoard = () => {
     { name: 'Home', path: 'Home', icon: <FaHome size={17} /> },
     { name: 'Personal Info', path: 'personalInfo', icon: <FaUser size={17} /> },
     { name: 'Projects', path: 'projects', icon: <FaFolderOpen size={17} /> },
-    { name: 'Skills', path: 'skill', icon: <FaLaptopCode size={17} /> },
+    { name: 'Services', path: 'skill', icon: <FaLaptopCode size={17} /> },
     { name: 'Experience', path: 'experience', icon: <FaBriefcase size={17} /> },
   ];
 
@@ -46,7 +46,7 @@ const DashBoard = () => {
   const getBreadcrumb = () => {
     const path = location.pathname.split('/').pop();
     if (path === 'personalInfo') return 'Personal Info';
-    if (path === 'skill') return 'Skills';
+    if (path === 'skill') return 'Services';
     return path || 'Home';
   };
 
