@@ -1,5 +1,5 @@
 import ResumeUploadField from '../components/ResumeUploadField.jsx';
-import resumeFallback from '../../../assets/Zeeshan Ahmad Resume.pdf';
+import resumeFallback from '../../../assets/Zeeshan_Resume(Updated).pdf';
 import ImageUploadField from '../components/ImageUploadField.jsx';
 import profileFallback from '../../../assets/profile-440.webp';
 import { useSection } from '../hooks/useSection.js';
