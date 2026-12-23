@@ -47,7 +47,7 @@ const Footer = () => {
             </ul>
             <ul className="space-y-3">
               <li>
-                <a href="#projects" className={linkClass}>Projects</a>
+                <a href="#projects" className={linkClass}>Projects</a></li><li><a href="#experience" className={linkClass}>Experience</a>
               </li>
               <li>
                 <a href="#contact" className={linkClass}>Contact</a>
@@ -59,10 +59,10 @@ const Footer = () => {
         <div className="flex flex-col items-center md:items-start md:pt-2">
           <h4 className={headingClass}>Follow Me</h4>
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
-            <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialClass}>
+            <a href="https://github.com/Zeeshan4414" target="_blank" rel="me noopener noreferrer" aria-label="GitHub" className={socialClass}>
               <FaGithub size={17} />
             </a>
-            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
+            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
               <FaLinkedin size={17} />
             </a>
             <a href="https://twitter.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={socialClass}>
