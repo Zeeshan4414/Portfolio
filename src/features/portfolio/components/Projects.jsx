@@ -119,7 +119,7 @@ const Projects = ({ items }) => {
             <div className="relative aspect-[13/10] overflow-hidden shrink-0 m-3 mb-0 rounded-2xl bg-[#0b1220] ring-1 ring-black/[0.08] dark:ring-white/10">
               <img
                 src={project.image}
-                alt={project.imageAlt}
+                alt={(project.imageAlt || '').replace(/\s*\([^)]*placeholder[^)]*\)/gi, '').replace(/placeholder/gi, '').trim()}
                 width={1200}
                 height={750}
                 loading="lazy"
@@ -145,7 +145,7 @@ const Projects = ({ items }) => {
                   Reduced motion: no slide, appears in place. */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 right-3 z-20 inline-flex translate-x-3 items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-md transition-[opacity,transform] duration-300 [@media(pointer:fine)]:group-hover:translate-x-0 [@media(pointer:fine)]:group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-none"
+                className="pointer-events-none absolute bottom-2 right-2 z-20 inline-flex whitespace-nowrap translate-x-3 items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-md transition-[opacity,transform] duration-300 [@media(pointer:fine)]:group-hover:translate-x-0 [@media(pointer:fine)]:group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-none"
               >
                 View
                 <FaExternalLinkAlt size={10} />
@@ -198,7 +198,7 @@ const Projects = ({ items }) => {
               </div>
 
               <div className="pt-4 border-t border-black/[0.08] dark:border-white/10 flex items-center justify-between gap-3">
-                {project.demoUrl ? (
+                {/^https?:\/\//.test(project.demoUrl || '') ? (
                   <a
                     href={project.demoUrl}
                     target="_blank"
@@ -213,7 +213,7 @@ const Projects = ({ items }) => {
                     {project.id === 3 ? 'Mobile app — no web demo' : 'No web demo'}
                   </span>
                 )}
-                {project.repoUrl ? (
+                {/^https?:\/\//.test(project.repoUrl || '') ? (
                   <a
                     href={project.repoUrl}
                     target="_blank"
