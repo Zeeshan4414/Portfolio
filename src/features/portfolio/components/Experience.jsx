@@ -37,7 +37,7 @@
 //   is CSS-only via hover:-translate-y-1 (the card already had
 //   transition-all duration-300).
 // - Text, roles, durations and descriptions are unchanged, including
-//   "Junior MERN Stack Developer" (do not change title wording).
+//   "MERN Stack Developer" (do not change title wording).
 
 import { useRef } from "react";
 import Head from "../../../components/ui/Head";
@@ -66,7 +66,7 @@ const Experience = ({ items }) => {
   const bundledExperience = [
     {
       company: "Xcatalyst Software Company",
-      role: "Junior MERN Stack Developer",
+      role: "MERN Stack Developer",
       duration: "Jul 2025 - Present",
       description: [
         "Building and maintaining full-stack applications using the MERN stack (MongoDB, Express.js, React, Node.js), NestJS, and TypeScript.",

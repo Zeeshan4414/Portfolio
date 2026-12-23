@@ -13,7 +13,7 @@
 // lift comes from .premium-card-hover, which the reduced-motion
 // baseline in index.css already neutralises). Photo zoom stays
 // motion-safe only. All text, numbers ("15+", "9+", "5+"),
-// skills lists, title wording ("Junior MERN Stack Developer")
+// skills lists, title wording ("MERN Stack Developer")
 // and the SkillsPicker usage below are unchanged.
 // Prior history: v15 premium card system; v13 "Ink & Interface"
 // per-card Reveal stagger (col-span on the Reveal wrapper, visual
@@ -115,7 +115,7 @@ const About = ({ content }) => {
                 Whether crafting custom admin panels, developing AI-driven automation components, or optimizing database endpoints, I focus on delivering clean code structures and high-speed responsiveness.
               </p>
               <p>
-                I&rsquo;m currently serving as a <strong className="font-semibold text-gray-900 dark:text-white">Junior MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
+                I&rsquo;m currently serving as a <strong className="font-semibold text-gray-900 dark:text-white">MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
               </p>
             </div>
           </div>

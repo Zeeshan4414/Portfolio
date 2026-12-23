@@ -103,7 +103,7 @@ export const defaultContent = {
   experience: [
     {
       company: 'Xcatalyst Software Company',
-      role: 'Junior MERN Stack Developer',
+      role: 'MERN Stack Developer',
       duration: 'Jul 2025 - Present',
       description: [
         'Building and maintaining full-stack applications using the MERN stack (MongoDB, Express.js, React, Node.js), NestJS, and TypeScript.',

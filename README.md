@@ -1,6 +1,6 @@
 # Zeeshan Ahmad — Portfolio
 
-Premium, stylish personal portfolio for **Zeeshan Ahmad**, Junior MERN
+Premium, stylish personal portfolio for **Zeeshan Ahmad**, MERN
 Stack Developer at XCATALYST, based in Punjab, Pakistan.
 
 **Live:** https://zeeshansportfolio.vercel.app

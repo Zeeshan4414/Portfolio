@@ -87,7 +87,7 @@ const Experience = () => {
                   value={exp.role}
                   onChange={(e) => handleInputChange(e, index)}
                   className="admin-input"
-                  placeholder="e.g. Junior MERN Stack Developer"
+                  placeholder="e.g. MERN Stack Developer"
                   required
                 />
               </div>
