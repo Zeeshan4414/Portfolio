@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import Portfolio from './pages/Portfolio.jsx'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
+import PageLoader from './components/ui/PageLoader.jsx';
 import ProtectedRoute from './components/ui/ProtectedRoute.jsx';
 import { AuthProvider } from './features/auth/AuthContext.jsx';
 
@@ -10,11 +11,7 @@ import { AuthProvider } from './features/auth/AuthContext.jsx';
 const Admin = lazy(() => import('./features/auth/components/AdminLogin.jsx'));
 const DashBoard = lazy(() => import('./features/dashboard/components/Dashboard.jsx'));
 
-const RouteFallback = () => (
-  <div className="grid min-h-screen place-items-center" role="status" aria-label="Loading">
-    <span className="h-10 w-10 animate-spin rounded-full border-2 border-current border-t-transparent opacity-60 motion-reduce:animate-none" />
-  </div>
-);
+const RouteFallback = () => <PageLoader />;
 
 const App = () => {
   return (

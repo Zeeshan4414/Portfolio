@@ -79,8 +79,8 @@ const About = ({ content }) => {
         <Reveal delay={0} className="md:col-span-2 md:row-span-2">
           <div className={`${tileClass} min-h-[320px] sm:min-h-[380px] md:min-h-full`}>
             <img
-              src={Profile480}
-              srcSet={`${Profile360} 360w, ${Profile480} 480w`}
+              src={content?.aboutImage || Profile480}
+              srcSet={content?.aboutImage ? undefined : `${Profile360} 360w, ${Profile480} 480w`}
               sizes="(min-width: 768px) 370px, 100vw"
               alt="My Profile"
               width={480}

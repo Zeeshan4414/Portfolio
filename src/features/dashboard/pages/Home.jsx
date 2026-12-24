@@ -1,12 +1,16 @@
+import ResumeUploadField from '../components/ResumeUploadField.jsx';
+import resumeFallback from '../../../assets/Zeeshan_Resume(Updated).pdf';
+import ImageUploadField from '../components/ImageUploadField.jsx';
+import profileFallback from '../../../assets/profile-440.webp';
 import { useSection } from '../hooks/useSection.js';
 import { motion } from 'framer-motion';
-import { FaUser, FaBriefcase, FaGlobe, FaFileAlt, FaCamera, FaSave } from 'react-icons/fa';
+import { FaUser, FaBriefcase, FaGlobe, FaFileAlt, FaSave } from 'react-icons/fa';
 
 const Home = () => {
-  const { data: formData, setData: setFormData, status, message, save, busy } = useSection(
+  const { data: formData, setData: setFormData, save, busy } = useSection(
     'hero',
-    { name: '', work: '', country: '', description: '', profilePhoto: null },
-    (s, init) => ({ ...init, name: s.name || '', work: s.work || s.role || '', country: s.country || s.location || '', description: s.description || s.tagline || '' }),
+    { name: '', work: '', country: '', description: '', profileImage: null, resume: null },
+    (s, init) => ({ ...init, name: s.name || '', work: s.work || s.role || '', country: s.country || s.location || '', description: s.description || s.tagline || '', profileImage: s.profileImage ?? null, resume: s.resume ?? null }),
   );
 
   const handleInputChange = (e) => {
@@ -14,17 +18,10 @@ const Home = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleFileChange = (e) => {
-    setFormData({ ...formData, profilePhoto: e.target.files[0] });
-  };
-
+  
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Photo upload has no storage backend yet: the file is not sent,
-    // the bundled portrait stays. Text fields publish to the hero.
-    const { profilePhoto, ...rest } = formData;
-    void profilePhoto;
-    save(rest);
+    save(formData);
   };
 
   return (
@@ -112,33 +109,9 @@ const Home = () => {
         </div>
 
         {/* Profile Photo */}
-        <div className="flex flex-col gap-2">
-          <label className="admin-label">
-            <FaCamera size={12}  />
-            <span>Profile Avatar Photo</span>
-          </label>
-          <div className="flex items-center justify-center w-full">
-            <label className="admin-dropzone">
-              <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                <FaCamera size={24} className="mb-2 text-[var(--accent-text-color)]" />
-                <p className="text-sm">
-                  {formData.profilePhoto ? formData.profilePhoto.name : "Click to select a profile photo"}
-                </p>
-              </div>
-              <input
-                type="file"
-                name="profilePhoto"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-            </label>
-          </div>
-        </div>
+        <ImageUploadField label="Profile Photo" description="Circular hero photo (1:1)." value={formData.profileImage} fallbackSrc={profileFallback} aspectRatio="1 / 1" outputWidth={440} outputHeight={440} maxBytes={200*1024} circular onChange={(profileImage)=>setFormData((f)=>({...f,profileImage}))} />
+        <ResumeUploadField value={formData.resume} fallbackHref={resumeFallback} onChange={(resume)=>setFormData((f)=>({...f,resume}))} />
 
-        {message && (
-          <p role={status === 'error' ? 'alert' : 'status'} className={status === 'saved' ? 'admin-toast' : 'text-sm'} style={status === 'saved' ? undefined : { color: status === 'error' ? '#dc2626' : 'var(--accent-text-color)' }}>{message}</p>
-        )}
-        {status === 'loading' && <p role="status" className="text-sm opacity-70">Loading saved content…</p>}
         {/* Save Button */}
         <div className="pt-4 flex justify-end">
           <motion.button

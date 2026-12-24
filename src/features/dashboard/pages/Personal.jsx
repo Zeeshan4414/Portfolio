@@ -1,3 +1,5 @@
+import ImageUploadField from '../components/ImageUploadField.jsx';
+import aboutFallback from '../../../assets/about-480.webp';
 import { useSection } from "../hooks/useSection.js";
 import { motion } from "framer-motion";
 import { FaUserEdit, FaBriefcase, FaFolderOpen, FaCheckCircle, FaLaptopCode, FaSave } from "react-icons/fa";
@@ -5,7 +7,7 @@ import { FaUserEdit, FaBriefcase, FaFolderOpen, FaCheckCircle, FaLaptopCode, FaS
 const Personal = () => {
   const { data: formData, setData: setFormData, status, message, save, busy } = useSection(
     'personal',
-    { introduction: "", skills: "", projects: "", services: "", clients: "" },
+    { aboutImage: null, introduction: "", skills: "", projects: "", services: "", clients: "" },
     (s, init) => ({ ...init, ...s, skills: Array.isArray(s.skills) ? s.skills.join(', ') : (s.skills || '') }),
   );
 
@@ -35,6 +37,8 @@ const Personal = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         
+        {/* About Photo */}
+        <ImageUploadField label="About Photo" description="About portrait (3:4)." value={formData.aboutImage} fallbackSrc={aboutFallback} aspectRatio="3 / 4" outputWidth={720} outputHeight={960} maxBytes={350*1024} onChange={(aboutImage)=>setFormData((f)=>({...f,aboutImage}))} />
         {/* Introduction */}
         <div className="flex flex-col gap-2">
           <label className="admin-label">
