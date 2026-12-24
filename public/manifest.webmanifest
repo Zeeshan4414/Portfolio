@@ -1,0 +1,11 @@
+{
+  "name": "Zeeshan Ahmad — MERN Stack Developer",
+  "short_name": "Zeeshan Ahmad",
+  "description": "MERN Stack Developer at XCATALYST in Lahore, Pakistan, building with React, Node.js, Express and MongoDB.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [{ "src": "/og-image.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" }]
+}

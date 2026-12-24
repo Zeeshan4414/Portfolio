@@ -6,7 +6,7 @@
    Functionality untouched: this file is presentation only. */
 
 /* ---- Shell ---------------------------------------------------- */
-.admin-shell {
+.admin-toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; max-width: min(24rem, calc(100vw - 2rem)); padding: 0.875rem 1rem; border-radius: 0.75rem; background: var(--text-primary); color: var(--surface-page); box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.25); font-size: 0.875rem; } .admin-shell {
   min-height: 100vh;
   display: flex;
   overflow: hidden;

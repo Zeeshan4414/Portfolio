@@ -13,7 +13,7 @@
 // lift comes from .premium-card-hover, which the reduced-motion
 // baseline in index.css already neutralises). Photo zoom stays
 // motion-safe only. All text, numbers ("15+", "9+", "5+"),
-// skills lists, title wording ("Junior MERN Stack Developer")
+// skills lists, title wording ("MERN Stack Developer")
 // and the SkillsPicker usage below are unchanged.
 // Prior history: v15 premium card system; v13 "Ink & Interface"
 // per-card Reveal stagger (col-span on the Reveal wrapper, visual
@@ -115,7 +115,7 @@ const About = ({ content }) => {
                 Whether crafting custom admin panels, developing AI-driven automation components, or optimizing database endpoints, I focus on delivering clean code structures and high-speed responsiveness.
               </p>
               <p>
-                I&rsquo;m currently serving as a <strong className="font-semibold text-gray-900 dark:text-white">Junior MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
+                I&rsquo;m currently serving as a <strong className="font-semibold text-gray-900 dark:text-white">MERN Stack Developer</strong> at Xcatalyst, where I collaborate with a fantastic team to create robust production applications.
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ const About = ({ content }) => {
             <span aria-hidden="true" className={hairlineClass} style={hairlineStyle} />
             <div className="mb-7 flex items-center gap-3.5">
               <span aria-hidden="true" className={headingRuleClass} style={headingRuleStyle} />
-              <h3 className="text-[22px] sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Technical Capabilities</h3>
+              <h3 className="text-[22px] sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Technical Capabilities</h3><p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>AI-Assisted Development — Claude & Antigravity for planning, scaffolding and debugging; I review, test and own every line that ships.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6">
               {skillsData.map((category, idx) => (

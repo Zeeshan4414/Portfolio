@@ -28,7 +28,7 @@ export const defaultContent = {
     tags: ["React", "Node.js", "Express", "MongoDB", "AI Caption"],
     image: "social-manager-pro.webp",
     imageAlt:
-      "Social Manager Pro placeholder — schedule posts across platforms with AI-generated captions and analytics",
+      "Social Manager Pro — schedule posts across platforms with AI-generated captions and analytics",
     demoUrl: "https://smpfe.netlify.app/",
     repoUrl: "https://github.com/Zeeshan4414/Smp-fe",
     outcome:
@@ -44,7 +44,7 @@ export const defaultContent = {
     tags: ["React", "Tailwind CSS", "Framer Motion", "Vite"],
     image: "portfolio.webp",
     imageAlt:
-      "Developer Portfolio placeholder — this site, showing skills, experience and selected projects",
+      "Developer Portfolio — this site, showing skills, experience and selected projects",
     demoUrl: "https://zeeshansportfolio.vercel.app/",
     repoUrl: "https://github.com/Zeeshan4414/Portfolio",
     outcome:
@@ -60,7 +60,7 @@ export const defaultContent = {
     tags: ["React Native", "Firebase", "Expo", "Media Upload"],
     image: "z-media.webp",
     imageAlt:
-      "Z-Media App placeholder — mobile social app with accounts, photo posts and media uploads",
+      "Z-Media App — mobile social app with accounts, photo posts and media uploads",
     demoUrl: null,
     repoUrl: "https://github.com/Zeeshan4414/Z-Media",
     outcome:
@@ -76,7 +76,7 @@ export const defaultContent = {
     tags: ["NestJS", "MongoDB", "JWT", "RBAC", "OpenAI"],
     image: "skillbridge.webp",
     imageAlt:
-      "SkillBridge placeholder — project and goal management app with role-based access",
+      "SkillBridge — project and goal management app with role-based access",
     demoUrl: null,
     repoUrl: "https://github.com/Zeeshan4414/SkillBridge",
     outcome:
@@ -92,7 +92,7 @@ export const defaultContent = {
     tags: ["Next.js", "AI Assessment", "Tailwind CSS", "Vercel"],
     image: "hr-automation.webp",
     imageAlt:
-      "HR Automation placeholder — AI-powered recruitment and candidate assessment dashboard",
+      "HR Automation — AI-powered recruitment and candidate assessment dashboard",
     demoUrl: "https://v0-hr-automation-tools-shgkpwmzybb.vercel.app/",
     repoUrl: null,
     outcome:
@@ -103,7 +103,7 @@ export const defaultContent = {
   experience: [
     {
       company: 'Xcatalyst Software Company',
-      role: 'Junior MERN Stack Developer',
+      role: 'MERN Stack Developer',
       duration: 'Jul 2025 - Present',
       description: [
         'Building and maintaining full-stack applications using the MERN stack (MongoDB, Express.js, React, Node.js), NestJS, and TypeScript.',

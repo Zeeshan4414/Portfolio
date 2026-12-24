@@ -47,7 +47,7 @@ const Footer = () => {
             </ul>
             <ul className="space-y-3">
               <li>
-                <a href="#projects" className={linkClass}>Projects</a>
+                <a href="#projects" className={linkClass}>Projects</a></li><li><a href="#experience" className={linkClass}>Experience</a>
               </li>
               <li>
                 <a href="#contact" className={linkClass}>Contact</a>
@@ -59,10 +59,10 @@ const Footer = () => {
         <div className="flex flex-col items-center md:items-start md:pt-2">
           <h4 className={headingClass}>Follow Me</h4>
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
-            <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialClass}>
+            <a href="https://github.com/Zeeshan4414" target="_blank" rel="me noopener noreferrer" aria-label="GitHub" className={socialClass}>
               <FaGithub size={17} />
             </a>
-            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
+            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
               <FaLinkedin size={17} />
             </a>
             <a href="https://twitter.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={socialClass}>
@@ -87,7 +87,7 @@ const Footer = () => {
       </div>
 
       <div className="relative border-t border-white/10">
-        <p className="section-shell py-5 pr-20 sm:pr-24 text-center text-xs text-white/45 md:text-left">Copyright &copy; {new Date().getFullYear()} <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved.</p>
+        <p className="section-shell py-5 pr-20 sm:pr-24 text-center text-xs text-white/45 md:text-left">Copyright &copy; {new Date().getFullYear()} <span className='font-semibold text-white/70 transition-colors duration-200 hover:text-[color:var(--accent-text-on-dark)] hover:underline cursor-pointer'>Zeeshan Inc</span>. All Rights Reserved. Designed and built by Zeeshan Ahmad with React, Tailwind CSS and Framer Motion, deployed on Vercel.</p>
       </div>
     </footer>
   );

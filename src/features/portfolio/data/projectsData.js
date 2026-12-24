@@ -49,7 +49,7 @@ export const projectData = [
     tags: ["React", "Node.js", "Express", "MongoDB", "AI Caption"],
     image: socialManagerProImg,
     imageAlt:
-      "Social Manager Pro placeholder — schedule posts across platforms with AI-generated captions and analytics",
+      "Social Manager Pro — schedule posts across platforms with AI-generated captions and analytics",
     demoUrl: "https://smpfe.netlify.app/",
     repoUrl: "https://github.com/Zeeshan4414/Smp-fe",
     outcome:
@@ -65,7 +65,7 @@ export const projectData = [
     tags: ["React", "Tailwind CSS", "Framer Motion", "Vite"],
     image: portfolioImg,
     imageAlt:
-      "Developer Portfolio placeholder — this site, showing skills, experience and selected projects",
+      "Developer Portfolio — this site, showing skills, experience and selected projects",
     demoUrl: "https://zeeshansportfolio.vercel.app/",
     repoUrl: "https://github.com/Zeeshan4414/Portfolio",
     outcome:
@@ -81,7 +81,7 @@ export const projectData = [
     tags: ["React Native", "Firebase", "Expo", "Media Upload"],
     image: zMediaImg,
     imageAlt:
-      "Z-Media App placeholder — mobile social app with accounts, photo posts and media uploads",
+      "Z-Media App — mobile social app with accounts, photo posts and media uploads",
     demoUrl: null,
     repoUrl: "https://github.com/Zeeshan4414/Z-Media",
     outcome:
@@ -97,7 +97,7 @@ export const projectData = [
     tags: ["NestJS", "MongoDB", "JWT", "RBAC", "OpenAI"],
     image: skillbridgeImg,
     imageAlt:
-      "SkillBridge placeholder — project and goal management app with role-based access",
+      "SkillBridge — project and goal management app with role-based access",
     demoUrl: null,
     repoUrl: "https://github.com/Zeeshan4414/SkillBridge",
     outcome:
@@ -113,7 +113,7 @@ export const projectData = [
     tags: ["Next.js", "AI Assessment", "Tailwind CSS", "Vercel"],
     image: hrAutomationImg,
     imageAlt:
-      "HR Automation placeholder — AI-powered recruitment and candidate assessment dashboard",
+      "HR Automation — AI-powered recruitment and candidate assessment dashboard",
     demoUrl: "https://v0-hr-automation-tools-shgkpwmzybb.vercel.app/",
     repoUrl: null,
     outcome:

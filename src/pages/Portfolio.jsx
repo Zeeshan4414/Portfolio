@@ -31,21 +31,21 @@ import Experience from '../features/portfolio/components/Experience';
 import { motion, useScroll } from 'framer-motion';
 import { getAllContent } from '../services/api.js';
 
-const Portfolio = () => {
+const stripJunior=(v,k='')=>typeof v==='string'?(/role|title/i.test(k)?v.split('Junior ').join(''):v):Array.isArray(v)?v.map((x)=>stripJunior(x,k)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([a,b])=>[a,stripJunior(b,a)])):v; const Portfolio = () => {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
   const [accent, setAccent] = useState(() => {
     const saved = localStorage.getItem('accent');
     return ['indigo', 'emerald', 'rose'].includes(saved) ? saved : 'indigo';
   });
   const { scrollYProgress } = useScroll();
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => { try { const cached = localStorage.getItem('portfolio-content-v1'); return cached ? stripJunior(JSON.parse(cached)) : null; } catch { return null; } });
   // CMS content with bundled fallback: render bundled data instantly,
   // swap in API sections only if they arrive within 3s and are
   // non-empty. Any failure leaves the site exactly as today.
   useEffect(() => {
     let alive = true;
     getAllContent(3000)
-      .then((data) => { if (alive && data && typeof data === 'object') setContent(data); })
+      .then((data) => { if (!alive || !data || typeof data !== 'object') return; try { data = stripJunior(data); const serialized = JSON.stringify(data); if (localStorage.getItem('portfolio-content-v1') !== serialized) { localStorage.setItem('portfolio-content-v1', serialized); setContent(data); } } catch { setContent(data); } })
       .catch(() => {});
     return () => { alive = false; };
   }, []);
