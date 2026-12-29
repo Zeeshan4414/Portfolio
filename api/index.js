@@ -11,7 +11,23 @@ import { ensureBootstrap } from '../server/src/services/bootstrapService.js';
 let app;
 
 export default async function handler(req, res) {
-  await connectDb();
+  try {
+    await connectDb();
+  } catch (error) {
+    // DB down at the serverless boundary: same JSON error envelope as
+    // the API, never a platform HTML 500. Health reports degraded.
+    console.error('database connection failed:', error.message);
+    if (!res.headersSent) {
+      res.statusCode = 503;
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Cache-Control', 'no-store');
+      res.end(JSON.stringify({
+        success: false,
+        error: { code: 'DATABASE_UNAVAILABLE', message: 'Database unavailable, please try again shortly.' },
+      }));
+    }
+    return undefined;
+  }
   await ensureBootstrap();
   if (!app) app = createApp();
   return app(req, res);
