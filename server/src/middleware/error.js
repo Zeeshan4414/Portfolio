@@ -45,7 +45,6 @@ export function notFoundHandler(req, res) {
   res.status(404).json(errorBody(err, req));
 }
 
-// eslint-disable-next-line no-unused-vars
 export function errorHandler(err, req, res, next) {
   if (res.headersSent) return next(err);
   const normalized = normalizeError(err);
