@@ -38,14 +38,22 @@ const stripJunior=(v,k='')=>typeof v==='string'?(/role|title/i.test(k)?v.split('
     return ['indigo', 'emerald', 'rose'].includes(saved) ? saved : 'indigo';
   });
   const { scrollYProgress } = useScroll();
-  const [content, setContent] = useState(() => { try { const cached = localStorage.getItem('portfolio-content-v1'); return cached ? stripJunior(JSON.parse(cached)) : null; } catch { return null; } });
+  const [content, setContent] = useState(() => { try { const cached = JSON.parse(localStorage.getItem('portfolio-content-v2') || 'null'); const sections = cached?.sections; return sections && typeof sections === 'object' && !Array.isArray(sections) ? stripJunior(sections) : null; } catch { return null; } });
   // CMS content with bundled fallback: render bundled data instantly,
   // swap in API sections only if they arrive within 3s and are
   // non-empty. Any failure leaves the site exactly as today.
   useEffect(() => {
     let alive = true;
     getAllContent(3000)
-      .then((data) => { if (!alive || !data || typeof data !== 'object') return; try { data = stripJunior(data); const serialized = JSON.stringify(data); if (localStorage.getItem('portfolio-content-v1') !== serialized) { localStorage.setItem('portfolio-content-v1', serialized); setContent(data); } } catch { setContent(data); } })
+      .then((data) => {
+        if (!alive || !data || typeof data !== 'object') return;
+        // API returns { content: { hero, personal, ... }, updatedAt };
+        // sections live under .content (tolerate a flat shape too).
+        const sections = stripJunior(data.content ?? data);
+        if (!sections || typeof sections !== 'object' || Array.isArray(sections)) return;
+        setContent(sections);
+        try { localStorage.setItem('portfolio-content-v2', JSON.stringify({ savedAt: Date.now(), sections })); localStorage.removeItem('portfolio-content-v1'); } catch { /* quota/private mode: cache is only a first-paint optimisation */ }
+      })
       .catch(() => {});
     return () => { alive = false; };
   }, []);
