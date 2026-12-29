@@ -67,18 +67,41 @@ async function ensureContent() {
 // skills: [] before the Skills editor existed, and insert-only
 // bootstrap would never fill it. Fill only when still empty, so
 // owner edits are never overwritten. Safe to run on every cold start.
+//
+// The empty check MUST use $size: Mongoose casts a plain
+// { data: [] } filter on a Mixed path to { data: { $in: [] } },
+// which matches nothing, so the original migration silently never
+// ran in production (verified 2026-12-30). $size: 0 only matches a
+// stored empty array; null/missing cover legacy shapes. A non-empty
+// owner-edited array can never match any branch.
+export function skillsFillFilter() {
+  return {
+    section: 'skills',
+    $or: [{ data: { $size: 0 } }, { data: null }, { data: { $exists: false } }],
+  };
+}
+
+export function isEmptySkillsData(data) {
+  return data == null || (Array.isArray(data) && data.length === 0);
+}
+
 async function ensureSkills() {
   const result = await Content.updateOne(
-    { section: 'skills', $or: [{ data: [] }, { data: null }] },
+    skillsFillFilter(),
     { $set: { data: defaultContent.skills }, $inc: { version: 1 } },
   );
   return result.modifiedCount;
 }
 
 async function bootstrap() {
-  const admin = await ensureAdmin();
-  const seeded = await ensureContent();
-  const skillsFilled = await ensureSkills();
+  // Each step is isolated: a failure in one (e.g. admin env) must
+  // not block the others (content seed, skills fill) on cold start.
+  let admin = 'error';
+  let seeded = 0;
+  let skillsFilled = 0;
+  try { admin = await ensureAdmin(); } catch (error) { console.error('bootstrap admin failed:', error.message); }
+  try { seeded = await ensureContent(); } catch (error) { console.error('bootstrap content failed:', error.message); }
+  try { skillsFilled = await ensureSkills(); } catch (error) { console.error('bootstrap skills failed:', error.message); }
   if (skillsFilled) console.log('bootstrap: skills section filled from defaults (was empty)');
   console.log(`bootstrap: admin ${admin}, content seeded ${seeded} section(s)`);
 }

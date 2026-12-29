@@ -38,7 +38,7 @@ const Services = () => {
         <div className="admin-title-rule" aria-hidden="true" />
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} noValidate className="space-y-8">
         
         {services.map((service, index) => (
           <div 

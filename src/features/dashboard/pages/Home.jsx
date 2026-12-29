@@ -39,7 +39,7 @@ const Home = () => {
         <div className="admin-title-rule" aria-hidden="true" />
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
         
         {/* Name */}
         <div className="flex flex-col gap-2">

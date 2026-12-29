@@ -40,7 +40,7 @@ const Skills = () => {
         <div className="admin-title-rule" aria-hidden="true" />
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} noValidate className="space-y-8">
         {categories.map((cat, index) => (
           <div key={index} className="admin-subcard">
             {categories.length > 1 && (
