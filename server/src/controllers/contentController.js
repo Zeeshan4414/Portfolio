@@ -5,7 +5,9 @@ import { getAllContent, getSection, putSection } from '../services/contentServic
 function cacheHeaders(res, payload) {
   const etag = `"${crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex')}"`;
   res.set('ETag', etag);
-  res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  // Owner edits must appear on the very next load: store but always
+  // revalidate. Unchanged content costs a cheap 304 via ETag.
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   return etag;
 }
 export const getAllController = asyncHandler(async (req, res) => {
