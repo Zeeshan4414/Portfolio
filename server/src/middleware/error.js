@@ -9,6 +9,7 @@ export function errorBody(err, req) {
       code: err.code || defaultCode(err.status || 500),
       message: err.message,
       ...(err.details ? { details: err.details } : {}),
+      ...(err.currentVersion !== undefined ? { currentVersion: err.currentVersion } : {}),
       ...(req?.id ? { requestId: req.id } : {}),
     },
   };

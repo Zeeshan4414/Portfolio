@@ -22,7 +22,7 @@ export const getSectionController = asyncHandler(async (req, res) => {
   res.json({ success: true, data });
 });
 export const putSectionController = asyncHandler(async (req, res) => {
-  const doc = await putSection(req.params.section, req.body.data, req.admin._id);
+  const doc = await putSection(req.params.section, req.body.data, req.admin._id, req.body.expectedVersion);
   res.set('Cache-Control', 'no-store');
   res.json({ success: true, data: { section: doc.section, data: doc.data, version: doc.version, updatedAt: doc.updatedAt } });
 });
