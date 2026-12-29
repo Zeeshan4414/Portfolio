@@ -36,7 +36,7 @@ const Personal = () => {
         <div className="admin-title-rule" aria-hidden="true" />
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
         
         {/* About Photo */}
         <ImageUploadField label="About Photo" description="About portrait (3:4)." value={formData.aboutImage} fallbackSrc={aboutFallback} aspectRatio="3 / 4" outputWidth={720} outputHeight={960} maxBytes={350*1024} onChange={(aboutImage)=>setFormData((f)=>({...f,aboutImage}))} />

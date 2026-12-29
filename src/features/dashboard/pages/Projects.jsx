@@ -38,7 +38,7 @@ const Projects = () => {
         <div className="admin-title-rule" aria-hidden="true" />
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} noValidate className="space-y-8">
         
         {projects.map((project, index) => (
           <div 

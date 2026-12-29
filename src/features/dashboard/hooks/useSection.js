@@ -5,7 +5,9 @@ import { getSection, putSection } from '../../../services/api.js';
 // mapIn(serverData, initial) -> form state; empty/unseeded sections
 // keep the initial (bundled/blank) state and say so instead of
 // wiping the form. Save errors surface field-level details inline;
-// form state is never lost on error. The loaded version is sent back
+// form state is never lost on error. Section forms use noValidate:
+// native browser validation (required/type=url/type=number) would
+// block submit before these friendly server field errors can show. The loaded version is sent back
 // as expectedVersion so a stale tab gets a 409 instead of silently
 // overwriting a newer save.
 function focusFirstError(details) {
