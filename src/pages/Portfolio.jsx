@@ -140,7 +140,7 @@ const stripJunior=(v,k='')=>typeof v==='string'?(/role|title/i.test(k)?v.split('
         />
         <main id="main-content" tabIndex={-1}>
           <Hero accent={accent} setAccent={setAccent} content={content?.hero} />
-          <About content={content?.personal} />
+          <About content={content?.personal} skills={content?.skills} />
           <Experience items={content?.experience} />
           <Services items={content?.services} />
           <Projects items={content?.projects} />

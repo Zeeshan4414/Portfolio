@@ -11,11 +11,12 @@ import Personal from '../pages/Personal';
 import Projects from '../pages/Projects';
 import Services from '../pages/Services';
 import Experience from '../pages/Experience';
+import Skills from '../pages/Skills';
 import Wordmark from '../../../components/ui/Wordmark.jsx';
 import ThemeToggle from '../../../components/ui/ThemeToggle.jsx';
 import useAdminTheme from './useAdminTheme.js';
 import './Admin.css';
-import { FaHome, FaUser, FaFolderOpen, FaLaptopCode, FaSignOutAlt, FaBars, FaTimes, FaBriefcase } from 'react-icons/fa';
+import { FaHome, FaUser, FaFolderOpen, FaLaptopCode, FaSignOutAlt, FaBars, FaTimes, FaBriefcase, FaTools } from 'react-icons/fa';
 import { useAuth } from '../../auth/auth-context.js';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -32,6 +33,7 @@ const DashBoard = () => {
     { name: 'Projects', path: 'projects', icon: <FaFolderOpen size={17} /> },
     { name: 'Services', path: 'services', icon: <FaLaptopCode size={17} /> },
     { name: 'Experience', path: 'experience', icon: <FaBriefcase size={17} /> },
+    { name: 'Skills', path: 'skills', icon: <FaTools size={17} /> },
   ];
 
   const handleLogout = async () => {
@@ -160,6 +162,7 @@ const DashBoard = () => {
             {/* Legacy alias: Services used to live at /skill */}
             <Route path='skill' element={<Services />} />
             <Route path='experience' element={<Experience />} />
+            <Route path='skills' element={<Skills />} />
           </Routes>
         </section>
       </main>

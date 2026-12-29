@@ -51,12 +51,22 @@ const headingRuleStyle = {
     "linear-gradient(to bottom, var(--accent-mid), var(--accent-strong))",
 };
 
-const About = ({ content }) => {
-  const skillsData = [
+const About = ({ content, skills }) => {
+  const categoryIcons = [
+    <FaLayerGroup key="i0" className="text-[var(--accent-text-color)]" />,
+    <FaDatabase key="i1" className="text-[var(--accent-text-color)]" />,
+    <FaTools key="i2" className="text-[var(--accent-text-color)]" />,
+  ];
+  const bundledSkills = [
     { category: "Frontend", icon: <FaLayerGroup className="text-[var(--accent-text-color)]" />, list: ["React.js", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Bootstrap"] },
     { category: "Backend", icon: <FaDatabase className="text-[var(--accent-text-color)]" />, list: ["Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs"] },
     { category: "Tools & Skills", icon: <FaTools className="text-[var(--accent-text-color)]" />, list: ["Git & GitHub", "Firebase", "Unity", "Jira & Trello", "Slack", "Google Colab", "JWT", "Postman"] },
   ];
+  const skillsData = Array.isArray(skills) && skills.length > 0
+    ? skills
+        .filter((c) => c && typeof c.category === 'string' && Array.isArray(c.items) && c.items.length > 0)
+        .map((c, i) => ({ category: c.category, icon: categoryIcons[i % categoryIcons.length], list: c.items }))
+    : bundledSkills;
 
   const achievements = [
     { icon: <FaLaptopCode size={19} className="text-[var(--accent-text-color)]" />, number: content?.projects ? `${content.projects}+` : "15+", label: "Projects Completed" },
@@ -181,6 +191,6 @@ const About = ({ content }) => {
   );
 };
 
-About.propTypes = { content: PropTypes.object };
+About.propTypes = { content: PropTypes.object, skills: PropTypes.array };
 
 export default About;
