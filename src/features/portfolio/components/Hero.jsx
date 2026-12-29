@@ -294,6 +294,7 @@ ScrollIndicator.propTypes = {
 
 const Hero = ({ accent = 'indigo', setAccent, content }) => {
   const heroName = content?.name?.trim() ? content.name.trim().toUpperCase() : 'ZEESHAN AHMAD';
+  const heroNameTitleCase = heroName.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
   const heroRole = content?.work?.trim() || content?.role?.trim() || 'MERN Stack Developer';
   const heroDescription = content?.description?.trim() || 'I craft intuitive digital solutions combining full-stack development capability with clean design methodologies. Currently building high-performance web products at Xcatalyst.';
   const reduceMotion = useReducedMotion();
@@ -383,7 +384,7 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
           visible span is aria-hidden. */}
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center mt-4">
         <h1
-          aria-label={`I'm ${heroName.charAt(0) + heroName.slice(1).toLowerCase()}, ${heroRole}`}
+          aria-label={`I'm ${heroNameTitleCase}, ${heroRole}`}
           className="font-black tracking-tight text-gray-900 dark:text-white"
         >
           {/* relative z-10 + extra name margin (v5): thrown letters
