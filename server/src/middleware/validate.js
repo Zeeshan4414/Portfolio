@@ -24,7 +24,7 @@ export function mapZodIssues(error, section) {
 }
 
 function validationError(error, section) {
-  return new ApiError(422, 'Some fields need attention. Please fix the highlighted fields and save again.', mapZodIssues(error, section));
+  return new ApiError(422, 'Some fields need attention. Please fix the highlighted fields and save again.', mapZodIssues(error, section), 'VALIDATION_FAILED');
 }
 
 export const validate = (schema) => (req, res, next) => {
@@ -38,7 +38,7 @@ export const validate = (schema) => (req, res, next) => {
 // the schema from the registry (object vs array sections).
 export const validateContent = (req, res, next) => {
   const schema = putContentSchemas[req.params.section];
-  if (!schema) return next(new ApiError(404, `Content section '${req.params.section}' does not exist.`));
+  if (!schema) return next(new ApiError(404, `Content section '${req.params.section}' does not exist.`, undefined, 'NOT_FOUND'));
   const result = schema.safeParse(req.body);
   if (!result.success) return next(validationError(result.error, req.params.section));
   req.body = result.data;
@@ -50,7 +50,7 @@ export const validateParams = (schema) => (req, res, next) => {
   if (!result.success) {
     // Unknown section names are a missing resource, not bad body data.
     const section = req.params?.section;
-    if (section) return next(new ApiError(404, `Content section '${section}' does not exist.`));
+    if (section) return next(new ApiError(404, `Content section '${section}' does not exist.`, undefined, 'NOT_FOUND'));
     return next(validationError(result.error));
   }
   req.params = result.data;

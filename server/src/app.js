@@ -7,11 +7,13 @@ import apiRoutes from './routes/index.js';
 import { healthController } from './controllers/healthController.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import { notFoundHandler, errorHandler } from './middleware/error.js';
+import { requestId } from './middleware/requestId.js';
 
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1); // Vercel proxy; needed for rate-limit IP + secure cookies.
+  app.use(requestId);
   app.use(helmet());
   app.use(cors({
     origin(origin, callback) {
