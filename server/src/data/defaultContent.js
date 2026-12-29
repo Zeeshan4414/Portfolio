@@ -102,7 +102,11 @@ export const defaultContent = {
       "Recruiters assess candidates and manage the workforce with AI-powered recruitment tools.",
   },
 ],
-  skills: [],
+  skills: [
+    { category: 'Frontend', items: ['React.js', 'Next.js', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'Bootstrap'] },
+    { category: 'Backend', items: ['Node.js', 'Express.js', 'MongoDB', 'MySQL', 'REST APIs'] },
+    { category: 'Tools & Skills', items: ['Git & GitHub', 'Firebase', 'Unity', 'Jira & Trello', 'Slack', 'Google Colab', 'JWT', 'Postman'] },
+  ],
   experience: [
     {
       company: 'Xcatalyst Software Company',

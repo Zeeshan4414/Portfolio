@@ -63,9 +63,23 @@ async function ensureContent() {
   return seeded;
 }
 
+// One-time, idempotent migration: production was seeded with
+// skills: [] before the Skills editor existed, and insert-only
+// bootstrap would never fill it. Fill only when still empty, so
+// owner edits are never overwritten. Safe to run on every cold start.
+async function ensureSkills() {
+  const result = await Content.updateOne(
+    { section: 'skills', $or: [{ data: [] }, { data: null }] },
+    { $set: { data: defaultContent.skills }, $inc: { version: 1 } },
+  );
+  return result.modifiedCount;
+}
+
 async function bootstrap() {
   const admin = await ensureAdmin();
   const seeded = await ensureContent();
+  const skillsFilled = await ensureSkills();
+  if (skillsFilled) console.log('bootstrap: skills section filled from defaults (was empty)');
   console.log(`bootstrap: admin ${admin}, content seeded ${seeded} section(s)`);
 }
 

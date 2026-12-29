@@ -3,11 +3,12 @@ import resumeFallback from '../../../assets/Zeeshan_Resume(Updated).pdf';
 import ImageUploadField from '../components/ImageUploadField.jsx';
 import profileFallback from '../../../assets/profile-440.webp';
 import { useSection } from '../hooks/useSection.js';
+import SectionMessage from '../components/SectionMessage.jsx';
 import { motion } from 'framer-motion';
 import { FaUser, FaBriefcase, FaGlobe, FaFileAlt, FaSave } from 'react-icons/fa';
 
 const Home = () => {
-  const { data: formData, setData: setFormData, save, busy } = useSection(
+  const { data: formData, setData: setFormData, status, message, errors, save, reload, busy } = useSection(
     'hero',
     { name: '', work: '', country: '', description: '', profileImage: null, resume: null },
     (s, init) => ({ ...init, name: s.name || '', work: s.work || s.role || '', country: s.country || s.location || '', description: s.description || s.tagline || '', profileImage: s.profileImage ?? null, resume: s.resume ?? null }),
@@ -112,13 +113,14 @@ const Home = () => {
         <ImageUploadField label="Profile Photo" description="Circular hero photo (1:1)." value={formData.profileImage} fallbackSrc={profileFallback} aspectRatio="1 / 1" outputWidth={440} outputHeight={440} maxBytes={200*1024} circular onChange={(profileImage)=>setFormData((f)=>({...f,profileImage}))} />
         <ResumeUploadField value={formData.resume} fallbackHref={resumeFallback} onChange={(resume)=>setFormData((f)=>({...f,resume}))} />
 
+        <SectionMessage status={status} message={message} errors={errors} onReload={reload} />
         {/* Save Button */}
         <div className="pt-4 flex justify-end">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            disabled={busy}
+            disabled={busy} aria-busy={busy}
             className="admin-btn-primary"
           >
             <FaSave size={14} />

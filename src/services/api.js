@@ -6,7 +6,14 @@ let accessToken = null;
 let refreshPromise = null;
 
 export class ApiError extends Error {
-  constructor(message, status) { super(message); this.status = status; }
+  constructor(message, status, { code, details, requestId, currentVersion } = {}) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.details = details;
+    this.requestId = requestId;
+    this.currentVersion = currentVersion;
+  }
 }
 export const setAccessToken = (t) => { accessToken = t; };
 export const clearAccessToken = () => { accessToken = null; };
@@ -15,8 +22,9 @@ async function raw(path, options = {}) {
   const { timeoutMs, ...init } = options;
   const controller = timeoutMs ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  let res;
   try {
-    const res = await fetch(`/api${path}`, {
+    res = await fetch(`/api${path}`, {
       credentials: 'include',
       ...init,
       signal: controller ? controller.signal : init.signal,
@@ -26,12 +34,22 @@ async function raw(path, options = {}) {
         ...(init.headers || {}),
       },
     });
-    const body = await res.json().catch(() => null);
-    if (!res.ok || !body?.success) {
-      throw new ApiError(body?.error?.message || `Request failed (${res.status})`, res.status);
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new ApiError('The request timed out. Check your connection and try again.', 0, { code: 'TIMEOUT' });
     }
-    return body.data;
+    throw new ApiError('Network problem — check your connection and try again.', 0, { code: 'NETWORK' });
   } finally { if (timer) clearTimeout(timer); }
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body?.success) {
+    const error = body?.error || {};
+    throw new ApiError(
+      error.message || `Request failed (${res.status}). Please try again.`,
+      res.status,
+      { code: error.code, details: error.details, requestId: error.requestId, currentVersion: error.currentVersion },
+    );
+  }
+  return body.data;
 }
 
 // Single-flight refresh: concurrent 401s share one /auth/refresh call
@@ -50,7 +68,11 @@ async function request(path, options = {}, retry = true) {
   try { return await raw(path, options); }
   catch (err) {
     if (retry && err.status === 401 && !path.startsWith('/auth/')) {
-      await refreshSession();
+      try {
+        await refreshSession();
+      } catch {
+        throw new ApiError('Your session expired. Please sign in again — your edits on this screen are kept.', 401, { code: 'SESSION_EXPIRED' });
+      }
       return request(path, options, false);
     }
     throw err;
@@ -67,6 +89,11 @@ export async function logout() {
   finally { clearAccessToken(); }
 }
 export const getAllContent = (timeoutMs = 3000) => request('/content', { timeoutMs });
-export const getSection = (section) => request(`/content/${section}`);
-export const putSection = (section, data) =>
-  request(`/content/${section}`, { method: 'PUT', body: JSON.stringify({ data }) });
+// Dashboard loads must never be stale: bypass HTTP cache entirely.
+export const getSection = (section) => request(`/content/${section}`, { cache: 'no-store' });
+export const putSection = (section, data, expectedVersion) =>
+  request(`/content/${section}`, {
+    method: 'PUT',
+    cache: 'no-store',
+    body: JSON.stringify(expectedVersion === undefined ? { data } : { data, expectedVersion }),
+  });

@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "seed:admin": "node server/src/scripts/seedAdmin.js",
-    "seed:content": "node server/src/scripts/seedContent.js"
+    "seed:content": "node server/src/scripts/seedContent.js",
+    "test": "node --test \"server/test/*.test.js\""
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
