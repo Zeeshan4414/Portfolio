@@ -9,7 +9,7 @@ import { Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom'
 import Home from '../pages/Home';
 import Personal from '../pages/Personal';
 import Projects from '../pages/Projects';
-import Skills from '../pages/Skills';
+import Services from '../pages/Services';
 import Experience from '../pages/Experience';
 import Wordmark from '../../../components/ui/Wordmark.jsx';
 import ThemeToggle from '../../../components/ui/ThemeToggle.jsx';
@@ -30,7 +30,7 @@ const DashBoard = () => {
     { name: 'Home', path: 'Home', icon: <FaHome size={17} /> },
     { name: 'Personal Info', path: 'personalInfo', icon: <FaUser size={17} /> },
     { name: 'Projects', path: 'projects', icon: <FaFolderOpen size={17} /> },
-    { name: 'Services', path: 'skill', icon: <FaLaptopCode size={17} /> },
+    { name: 'Services', path: 'services', icon: <FaLaptopCode size={17} /> },
     { name: 'Experience', path: 'experience', icon: <FaBriefcase size={17} /> },
   ];
 
@@ -46,7 +46,7 @@ const DashBoard = () => {
   const getBreadcrumb = () => {
     const path = location.pathname.split('/').pop();
     if (path === 'personalInfo') return 'Personal Info';
-    if (path === 'skill') return 'Services';
+    if (path === 'services' || path === 'skill') return 'Services';
     return path || 'Home';
   };
 
@@ -156,7 +156,9 @@ const DashBoard = () => {
             <Route path='Home' element={<Home />} />
             <Route path='personalInfo' element={<Personal />} />
             <Route path='projects' element={<Projects />} />
-            <Route path='skill' element={<Skills />} />
+            <Route path='services' element={<Services />} />
+            {/* Legacy alias: Services used to live at /skill */}
+            <Route path='skill' element={<Services />} />
             <Route path='experience' element={<Experience />} />
           </Routes>
         </section>
