@@ -62,7 +62,7 @@ const Footer = () => {
             <a href="https://github.com/Zeeshan4414" target="_blank" rel="me noopener noreferrer" aria-label="GitHub" className={socialClass}>
               <FaGithub size={17} />
             </a>
-            <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
+            <a href="https://www.linkedin.com/in/zeeshanahmad4414-dev/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
               <FaLinkedin size={17} />
             </a>
             <a href="https://twitter.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={socialClass}>
