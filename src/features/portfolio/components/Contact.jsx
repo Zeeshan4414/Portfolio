@@ -156,7 +156,7 @@ const ContactForm = () => {
                   <a href="https://github.com/Zeeshan4414" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={contactSocialClass}>
                     <FaGithub size={17} />
                   </a>
-                  <a href="https://linkedin.com/in/zeeshan-ahmad-bb34b92b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={contactSocialClass}>
+                  <a href="https://www.linkedin.com/in/zeeshanahmad4414-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={contactSocialClass}>
                     <FaLinkedin size={17} />
                   </a>
                   <a href="https://facebook.com/profile.php?id=100044468180622" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={contactSocialClass}>
