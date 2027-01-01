@@ -16,7 +16,7 @@
 // (v6 flicker lesson). Cards gain an accent border on hover
 // (--accent-mid, follows the switcher); transition lists
 // transform + border-color explicitly, never transition-all, no
-// backdrop-blur. Text, numbering ("SERVICE {n}") and links
+// backdrop-blur. Text, numbering ("EXPERTISE {n}") and links
 // unchanged.
 // Phase 3 RECONCILED with Phase 1 — PREPARATION ONLY, not applied.
 // Prepared 2026-12-11. Base: Phase 3 Services.jsx + Phase 1 h3 card title.
@@ -80,7 +80,7 @@ const Services = ({ items }) => {
                 {iconMap[card.id] || <FaLaptopCode size={24} className="text-[var(--accent-text-color)]" />}
               </div>
               <span className="text-[11px] font-mono font-medium tracking-[0.14em] text-gray-500 dark:text-gray-400 border border-black/[0.06] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] px-3 py-1.5 rounded-full">
-                SERVICE {card.number}
+                EXPERTISE {card.number}
               </span>
             </div>
 

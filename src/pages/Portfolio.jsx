@@ -131,8 +131,6 @@ const stripJunior=(v,k='')=>typeof v==='string'?(/role|title/i.test(k)?v.split('
 
         <Navbar
           navItems={navItems}
-          buttonText="Get Started"
-          buttonPath='/ZeeshanAhmad4414/Admin'
           isMainNavbar={true}
           isDashboard={false}
           theme={theme}
