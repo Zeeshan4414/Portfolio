@@ -41,6 +41,10 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
         console.error("Error signing out:", err);
       }
     }
+    if (buttonPath.startsWith('#')) {
+      document.getElementById(buttonPath.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     navigate(buttonPath);
   };
 
