@@ -55,7 +55,7 @@ const Services = ({ items }) => {
     : cardData;
   return (
     <div className="mt-14 md:mt-20 mb-14 md:mb-20 flex flex-col justify-center items-center px-4" id="services">
-      <Head name="My Services" number="03" width="md:w-[460px]" />
+      <Head name="What I Build" number="03" width="md:w-[460px]" />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 place-items-center w-full max-w-6xl mt-4">
         {displayCards.map((card, index) => (

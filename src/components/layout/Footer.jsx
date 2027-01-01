@@ -42,7 +42,7 @@ const Footer = () => {
                 <a href="#about" className={linkClass}>About</a>
               </li>
               <li>
-                <a href="#services" className={linkClass}>Services</a>
+                <a href="#services" className={linkClass}>Expertise</a>
               </li>
             </ul>
             <ul className="space-y-3">

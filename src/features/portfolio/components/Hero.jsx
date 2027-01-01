@@ -320,7 +320,7 @@ const Hero = ({ accent = 'indigo', setAccent, content }) => {
           <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
-        Available for Freelance & Remote Work
+        MERN Stack Developer at XCATALYST
       </Reveal>
 
       {/* Avatar — in-flow, gentle idle float, gradient ring.
