@@ -41,10 +41,6 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
         console.error("Error signing out:", err);
       }
     }
-    if (buttonPath.startsWith('#')) {
-      document.getElementById(buttonPath.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
     navigate(buttonPath);
   };
 
@@ -89,6 +85,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
           {/* Action Button for Desktop */}
           <div className="hidden md:flex items-center gap-4">
             <Theme theme={theme} toggleTheme={toggleTheme} />
+            {buttonText && (
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
@@ -97,6 +94,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
             >
               {buttonText}
             </motion.button>
+            )}
           </div>
 
           {/* Mobile Menu Icon */}
@@ -148,6 +146,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
                 ))}
               </ul>
 
+              {buttonText && (
               <div className="mt-2 border-t border-black/5 pt-3 dark:border-white/10">
                 <button
                   type="button"
@@ -160,6 +159,7 @@ const Navbar = ({ navItems, buttonText, buttonPath, theme, toggleTheme, isMainNa
                   {buttonText}
                 </button>
               </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -176,8 +176,8 @@ Navbar.propTypes = {
       path: PropTypes.string,
     })
   ).isRequired,
-  buttonText: PropTypes.string.isRequired,
-  buttonPath: PropTypes.string.isRequired,
+  buttonText: PropTypes.string,
+  buttonPath: PropTypes.string,
   theme: PropTypes.oneOf(["light", "dark"]).isRequired,
   toggleTheme: PropTypes.func.isRequired,
   isMainNavbar: PropTypes.bool,
