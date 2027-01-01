@@ -119,7 +119,7 @@ const ContactForm = () => {
               <h3 className="text-[1.75rem] font-semibold tracking-tight text-gray-900 dark:text-white">Let&rsquo;s Connect</h3>
               <p className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-black/[0.07] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] px-3.5 py-1.5 text-[13px] font-medium text-gray-600 dark:text-gray-300">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-                Available for Freelance &amp; Remote Work
+                MERN Stack Developer at XCATALYST
               </p>
             </div>
 

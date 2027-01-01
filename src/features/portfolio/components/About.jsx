@@ -70,8 +70,8 @@ const About = ({ content, skills }) => {
 
   const achievements = [
     { icon: <FaLaptopCode size={19} className="text-[var(--accent-text-color)]" />, number: content?.projects ? `${content.projects}+` : "15+", label: "Projects Completed" },
-    { icon: <FaCode size={19} className="text-[var(--accent-text-color)]" />, number: content?.services ? `${content.services}+` : "9+", label: "Offered Services" },
-    { icon: <FaUserCheck size={19} className="text-[var(--accent-text-color)]" />, number: content?.clients ? `${content.clients}+` : "5+", label: "Happy Clients" },
+    { icon: <FaCode size={19} className="text-[var(--accent-text-color)]" />, number: content?.services ? `${content.services}+` : "9+", label: "Areas of Expertise" },
+    { icon: <FaUserCheck size={19} className="text-[var(--accent-text-color)]" />, number: content?.clients ? `${content.clients}+` : "5+", label: "Collaborations" },
   ];
 
   return (

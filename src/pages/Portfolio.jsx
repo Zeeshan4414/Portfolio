@@ -111,7 +111,7 @@ const stripJunior=(v,k='')=>typeof v==='string'?(/role|title/i.test(k)?v.split('
     { name: 'Home', ref: '#' },
     { name: 'About', ref: '#about' },
     { name: 'Experience', ref: '#experience' },
-    { name: 'Services', ref: '#services' },
+    { name: 'Expertise', ref: '#services' },
     { name: 'Projects', ref: '#projects' },
     { name: 'Contact', ref: '#contact' },
   ];
